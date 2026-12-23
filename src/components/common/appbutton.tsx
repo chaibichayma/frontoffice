@@ -29,6 +29,7 @@ interface AppButtonProps {
   icon?: ReactNode;
   iconPosition?: 'left' | 'right';
   fullWidth?: boolean;
+  form?: string;
   type?: 'button' | 'submit' | 'reset';
 }
 

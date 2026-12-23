@@ -13,6 +13,11 @@ import { MessagesPage } from '../pages/messages/messages-page';
 import { NotificationsPage } from '../pages/notifications/notifications-page';
 import { FavoritesPage } from '../pages/favorites/favorites-page';
 import { MyEventsPage } from '../pages/my-events/my-events-page';
+import { AdministrationPage } from '../pages/administration/pages/administration-page';
+import { PublicationsSection } from '../pages/publications/components/publications-section';
+import { OrganizedEventsSection } from '../pages/organized-events/components/organized-events-section';
+import { AgendaPublishSection } from '../pages/agenda-publish/components/agenda-publish-section';
+import { EventRequestSection } from '../pages/event-request/components/event-request-section';
 
 
 export function AppRoutingSetup() {
@@ -37,6 +42,27 @@ export function AppRoutingSetup() {
           <Route path="/messages" element={<MessagesPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
+          <Route
+  path="/administration"
+  element={<AdministrationPage />}
+/>
+<Route
+    path="/publications"
+    element={<PublicationsSection />}
+  />
+  <Route
+    path="events/organized"
+    element={<OrganizedEventsSection />}
+  />
+  <Route
+    path="agenda/publish"
+    element={<AgendaPublishSection />}
+  />
+
+  <Route
+  path="/events/request"
+  element={<EventRequestSection />}
+/>
           <Route
         path="/my-events"
         element={<MyEventsPage />}

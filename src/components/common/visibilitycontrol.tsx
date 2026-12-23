@@ -1,16 +1,22 @@
+import { Globe, UsersRound, Lock } from 'lucide-react';
+import { CategoryTabItem, CategoryTabs } from './categorytabs';
 
-import { UsersRound, Lock } from 'lucide-react';
-import { CategoryTabs, type CategoryTabItem } from '@/components/common/categorytabs';
 
-export type VisibilityValue = 'members' | 'private';
+export type VisibilityValue = 'public' | 'members' | 'private';
 
 interface VisibilityControlProps {
   value: VisibilityValue;
   onChange: (value: VisibilityValue) => void;
   className?: string;
+  required?: boolean;
 }
 
 const visibilityOptions: CategoryTabItem[] = [
+  {
+    value: 'public',
+    label: 'Public',
+    icon: Globe,
+  },
   {
     value: 'members',
     label: 'Membres connectés',
@@ -27,12 +33,21 @@ export function VisibilityControl({
   value,
   onChange,
   className,
+  required = false,
 }: VisibilityControlProps) {
   return (
     <CategoryTabs
       items={visibilityOptions}
       value={value}
-      onChange={(newValue) => onChange(newValue as VisibilityValue)}
+      onChange={(newValue) => {
+        if (
+          newValue === 'public' ||
+          newValue === 'members' ||
+          newValue === 'private'
+        ) {
+          onChange(newValue);
+        }
+      }}
       className={className}
     />
   );
