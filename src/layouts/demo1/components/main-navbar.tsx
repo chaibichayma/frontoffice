@@ -26,6 +26,7 @@ import {
   SheetHeader,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { AppButton } from '../../../components/common/appbutton';
 
 // TROUVER UN PARTENAIRE
 const partnerItems = [
@@ -106,24 +107,24 @@ export function MainNavbar() {
 
           {/* LOGO */}
           <Link
-            to="/"
-            className="shrink-0"
-            onClick={closeMenu}
-          >
-            <img
-              src={toAbsoluteUrl('/media/app/logobcd.png')}
-              alt="Business Country Desk"
-              className="h-[45px] w-auto object-contain sm:h-[55px] lg:h-[65px]"
-            />
-          </Link>
+  to="/dashboard"
+  className="shrink-0"
+  onClick={closeMenu}
+>
+  <img
+    src={toAbsoluteUrl('/media/app/logobcd.png')}
+    alt="Business Country Desk"
+    className="h-[45px] w-auto object-contain sm:h-[55px] lg:h-[65px]"
+  />
+</Link>
 
           {/* DESKTOP NAVIGATION */}
           <div className="hidden flex-1 items-center justify-center gap-2 lg:flex xl:gap-4">
 
             {/* ACCUEIL */}
             <Link to="/" className={linkClasses}>
-              Accueil
-            </Link>
+  Accueil
+</Link>
 
             {/* PARTNERS */}
             <MegaDropdown
@@ -150,20 +151,16 @@ export function MainNavbar() {
           </div>
 
           {/* DESKTOP EVENTS BUTTON */}
-          <Link
-            to="/networking-events"
-            className={cn(
-              'hidden xl:flex shrink-0',
-              'items-center justify-center',
-              'whitespace-nowrap rounded-lg',
-              'bg-[#781D1D] px-4 py-3',
-              'text-base xl:text-lg font-bold text-white',
-              'transition-colors duration-200',
-              'hover:bg-[#641717]',
-            )}
-          >
-            Événements de réseautage
-          </Link>
+          <AppButton
+  to="/networking-events"
+  onClick={closeMenu}
+  variant="maroon"
+  size="lg"
+  fullWidth
+  className="mt-4 justify-center py-4 text-lg sm:text-xl"
+>
+  Événements de réseautage
+</AppButton>
 
           {/* MOBILE / TABLET MENU */}
           <div className="flex shrink-0 lg:hidden">
@@ -268,19 +265,16 @@ export function MainNavbar() {
                     </div>
 
                     {/* EVENTS BUTTON */}
-                    <Link
-                      to="/networking-events"
-                      onClick={closeMenu}
-                      className={cn(
-                        'mt-4 flex items-center justify-center',
-                        'rounded-lg px-4 py-4',
-                        'bg-[#781D1D] text-center',
-                        'text-lg sm:text-xl font-bold text-white',
-                        'transition-colors hover:bg-[#641717]',
-                      )}
-                    >
-                      Événements de réseautage
-                    </Link>
+                    <AppButton
+  to="/networking-events"
+  onClick={closeMenu}
+  variant="maroon"
+  size="lg"
+  fullWidth
+  className="mt-4 justify-center py-4 text-lg sm:text-xl"
+>
+  Événements de réseautage
+</AppButton>
 
                   </div>
                 </SheetBody>

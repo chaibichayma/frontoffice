@@ -25,7 +25,7 @@ const colorClasses = {
   primary: 'bg-[#29346F] dark:bg-blue-500',
   success: 'bg-[#258675] dark:bg-emerald-500',
   warning: 'bg-[#D69E2E] dark:bg-amber-500',
-  danger: 'bg-[#DC2626] dark:bg-red-500',
+  danger: 'bg-[#781D1D] dark:bg-red-400',
 };
 
 const sizeClasses = {

@@ -1,0 +1,75 @@
+import type { StructureFiltersData } from '../types/structure-filters.types';
+
+export const structureFiltersData: StructureFiltersData = {
+  types: [
+    { label: 'Entreprise', value: 'entreprise', count: 842 },
+    { label: 'Organisation', value: 'organisation', count: 293 },
+    { label: 'Institution', value: 'institution', count: 164 },
+  ],
+
+  subTypes: [
+    { label: 'Startup', value: 'startup', count: 211 },
+    { label: 'PME', value: 'pme', count: 388 },
+    { label: 'OSE', value: 'ose', count: 96 },
+    { label: 'ONG', value: 'ong', count: 121 },
+    { label: 'Agence gouvernementale', value: 'agence', count: 58 },
+    { label: 'Institution financière', value: 'finance', count: 37 },
+    { label: 'Grande entreprise', value: 'grande-entreprise', count: 45 },
+    { label: 'Association', value: 'association', count: 32 },
+  ],
+
+  countries: [
+    { label: 'Tous les pays', value: 'all' },
+    { label: 'Tunisie', value: 'tunisie' },
+    { label: 'France', value: 'france' },
+    { label: 'Maroc', value: 'maroc' },
+    { label: 'Algérie', value: 'algerie' },
+    { label: 'Italie', value: 'italie' },
+    { label: 'Grèce', value: 'grece' },
+    { label: 'Liban', value: 'liban' },
+  ],
+
+  sectors: [
+    { label: 'Agriculture', value: 'agriculture', count: 96 },
+    { label: 'Agroalimentaire', value: 'agroalimentaire', count: 318 },
+    { label: 'Oléiculture', value: 'oleiculture', count: 64 },
+    { label: 'Produits de la mer', value: 'produits-mer', count: 58 },
+    { label: 'Économie bleue', value: 'economie-bleue', count: 54 },
+    { label: 'Logistique', value: 'logistique', count: 142 },
+    { label: 'Transport', value: 'transport', count: 126 },
+    { label: 'Industrie', value: 'industrie', count: 184 },
+    { label: 'Technologies', value: 'technologies', count: 97 },
+    { label: 'Commerce', value: 'commerce', count: 112 },
+    { label: 'Services', value: 'services', count: 205 },
+    { label: 'Tourisme', value: 'tourisme', count: 78 },
+    { label: 'Énergie', value: 'energie', count: 65 },
+    { label: 'Environnement', value: 'environnement', count: 48 },
+    { label: 'BTP', value: 'btp', count: 72 },
+    { label: 'Finance', value: 'finance', count: 83 },
+    { label: 'Santé', value: 'sante', count: 59 },
+    { label: 'Éducation', value: 'education', count: 42 },
+    { label: 'Pêche', value: 'peche', count: 37 },
+    { label: 'Textile', value: 'textile', count: 51 },
+    { label: 'Artisanat', value: 'artisanat', count: 29 },
+    { label: 'Mines', value: 'mines', count: 18 },
+    { label: 'Autres', value: 'autres', count: 31 },
+    { label: 'Recherche', value: 'recherche', count: 24 },
+    { label: 'Communication', value: 'communication', count: 33 },
+    { label: 'Immobilier', value: 'immobilier', count: 41 },
+    { label: 'Automobile', value: 'automobile', count: 27 },
+    { label: 'Aéronautique', value: 'aeronautique', count: 16 },
+  ],
+
+  sizes: [
+    { label: 'Toutes les tailles', value: 'all' },
+    { label: '1 à 10 employés', value: '1-10' },
+    { label: '11 à 50 employés', value: '11-50' },
+    { label: '51 à 250 employés', value: '51-250' },
+    { label: '251 à 500 employés', value: '251-500' },
+    { label: 'Plus de 500 employés', value: '500+' },
+  ],
+
+  verifiedCount: 412,
+  initialVisibleSubTypes: 6,
+  initialVisibleSectors: 5,
+};

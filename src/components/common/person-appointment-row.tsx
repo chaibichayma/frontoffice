@@ -10,6 +10,7 @@ interface PersonAppointmentRowProps {
   description?: ReactNode;
   avatar?: string;
   initials?: string;
+  action?: ReactNode;
 
   actionLabel?: string;
   actionTo?: string;
@@ -34,6 +35,7 @@ export function PersonAppointmentRow({
   actionTo,
   onActionClick,
   className,
+  action,
   nameClassName,
   descriptionClassName,
   avatarClassName,
@@ -118,24 +120,27 @@ export function PersonAppointmentRow({
       </div>
 
       {/* ACTION */}
-      {actionLabel && (
-        actionTo ? (
-          <Link
-            to={actionTo}
-            className={actionClasses}
-          >
-            {actionLabel}
-          </Link>
-        ) : (
-          <button
-            type="button"
-            onClick={onActionClick}
-            className={actionClasses}
-          >
-            {actionLabel}
-          </button>
-        )
-      )}
+      {/* ACTION */}
+{action ? (
+  <div className="shrink-0">
+    {action}
+  </div>
+) : (
+  actionLabel &&
+  (actionTo ? (
+    <Link to={actionTo} className={actionClasses}>
+      {actionLabel}
+    </Link>
+  ) : (
+    <button
+      type="button"
+      onClick={onActionClick}
+      className={actionClasses}
+    >
+      {actionLabel}
+    </button>
+  ))
+)}
     </div>
   );
 }

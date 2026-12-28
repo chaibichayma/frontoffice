@@ -6,6 +6,8 @@ export interface PastEvent {
   date: string;
   location: string;
   status: string;
+  format: string;
+  closedDate: string;
   confirmedAppointments: number;
   favoriteStructures: number;
   actionLabel: string;

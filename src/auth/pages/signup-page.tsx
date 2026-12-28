@@ -56,7 +56,7 @@ export function SignUpPage() {
 
       // Set success message and metadata
       setSuccessMessage(
-        'Registration successful! Please check your email to confirm your account.',
+        'Inscription réussie ! Veuillez vérifier votre adresse e-mail pour confirmer votre compte.',
       );
 
       // After successful registration, you might want to update the user profile
@@ -71,7 +71,7 @@ export function SignUpPage() {
       setError(
         err instanceof Error
           ? err.message
-          : 'An unexpected error occurred during registration. Please try again.',
+          : 'Une erreur inattendue est survenue lors de l’inscription. Veuillez réessayer.',
       );
     } finally {
       setIsProcessing(false);
@@ -85,10 +85,10 @@ export function SignUpPage() {
         className="block w-full space-y-5"
       >
         <div className="text-center space-y-1 pb-3">
-          <h1 className="text-2xl font-semibold tracking-tight">Sign Up</h1>
-          <p className="text-sm text-muted-foreground">
-            Create your account to get started
-          </p>
+          <h1 className="text-2xl font-semibold tracking-tight">Créer un compte</h1>
+<p className="text-sm text-muted-foreground">
+  Créez votre compte pour commencer
+</p>
         </div>
 
         {error && (
@@ -118,9 +118,9 @@ export function SignUpPage() {
           name="firstName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>First Name</FormLabel>
+              <FormLabel>Prénom</FormLabel>
               <FormControl>
-                <Input placeholder="Enter your first name" {...field} />
+                <Input placeholder="Saisissez votre prénom" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -132,9 +132,9 @@ export function SignUpPage() {
           name="lastName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Last Name</FormLabel>
+              <FormLabel>Nom</FormLabel>
               <FormControl>
-                <Input placeholder="Enter your last name" {...field} />
+                <Input placeholder="Saisissez votre nom" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -149,7 +149,7 @@ export function SignUpPage() {
               <FormLabel>Email</FormLabel>
               <FormControl>
                 <Input
-                  placeholder="Your email address"
+                  placeholder="Saisissez votre adresse e-mail"
                   type="email"
                   {...field}
                 />
@@ -164,10 +164,10 @@ export function SignUpPage() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>Mot de passe</FormLabel>
               <div className="relative">
                 <Input
-                  placeholder="Create a password"
+                  placeholder="Créez un mot de passe"
                   type={passwordVisible ? 'text' : 'password'}
                   {...field}
                 />
@@ -195,10 +195,10 @@ export function SignUpPage() {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Confirm Password</FormLabel>
+              <FormLabel>Confirmer le mot de passe</FormLabel>
               <div className="relative">
                 <Input
-                  placeholder="Confirm your password"
+                  placeholder="Confirmez votre mot de passe"
                   type={confirmPasswordVisible ? 'text' : 'password'}
                   {...field}
                 />
@@ -236,12 +236,12 @@ export function SignUpPage() {
               </FormControl>
               <div className="space-y-1 leading-none">
                 <FormLabel className="text-sm text-muted-foreground">
-                  I agree to the and{' '}
+                  J’accepte la{' '}
                   <Link
                     to="#"
                     className="text-sm font-semibold text-foreground hover:text-primary"
                   >
-                    Privacy Policy
+                    Politique de confidentialité
                   </Link>
                 </FormLabel>
                 <FormMessage />
@@ -253,20 +253,20 @@ export function SignUpPage() {
         <Button type="submit" className="w-full" disabled={isProcessing}>
           {isProcessing ? (
             <span className="flex items-center gap-2">
-              <Spinner className="h-4 w-4 animate-spin" /> Creating account...
+              <Spinner className="h-4 w-4 animate-spin" /> Création du compte...
             </span>
           ) : (
-            'Create Account'
+            'Créer mon compte'
           )}
         </Button>
 
         <div className="text-center text-sm text-muted-foreground">
-          Already have an account?{' '}
+          Vous avez déjà un compte ?{' '}
           <Link
             to="/auth/signin"
             className="text-sm font-semibold text-foreground hover:text-primary"
           >
-            Sign In
+            Se connecter
           </Link>
         </div>
       </form>

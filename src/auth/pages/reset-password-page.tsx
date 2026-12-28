@@ -56,7 +56,7 @@ export function ResetPasswordPage() {
 
       // Set success message
       setSuccessMessage(
-        `Password reset link sent to ${values.email}! Please check your inbox and spam folder.`,
+        `Un lien de réinitialisation du mot de passe a été envoyé à ${values.email} ! Veuillez vérifier votre boîte de réception ainsi que vos courriers indésirables.`,
       );
 
       // Reset form
@@ -65,8 +65,8 @@ export function ResetPasswordPage() {
       console.error('Password reset request error:', err);
       setError(
         err instanceof Error
-          ? `Error: ${err.message}. Please ensure your email is correct and try again.`
-          : 'An unexpected error occurred. Please try again or contact support.',
+          ? `Erreur : ${err.message}. Veuillez vérifier votre adresse e-mail et réessayer.`
+          : "Une erreur inattendue est survenue. Veuillez réessayer ou contacter le support.",
       );
     } finally {
       setIsProcessing(false);
@@ -79,10 +79,10 @@ export function ResetPasswordPage() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
           <div className="text-center space-y-2">
             <h1 className="text-2xl font-bold tracking-tight">
-              Reset Password
+              Réinitialiser le mot de passe
             </h1>
             <p className="text-sm text-muted-foreground">
-              Enter your email to receive a password reset link
+              Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation du mot de passe.
             </p>
           </div>
 
@@ -127,10 +127,10 @@ export function ResetPasswordPage() {
             <Button type="submit" className="w-full" disabled={isProcessing}>
               {isProcessing ? (
                 <span className="flex items-center gap-2">
-                  <Spinner className="h-4 w-4" /> Sending Link...
+                  <Spinner className="h-4 w-4" /> Envoi du lien...
                 </span>
               ) : (
-                'Send Reset Link'
+                'Envoyer le lien de réinitialisation'
               )}
             </Button>
           </div>
@@ -140,7 +140,7 @@ export function ResetPasswordPage() {
               to="/auth/signin"
               className="inline-flex items-center gap-2 text-sm font-semibold text-accent-foreground hover:underline hover:underline-offset-2"
             >
-              <MoveLeft className="size-3.5 opacity-70" /> Back to Sign In
+              <MoveLeft className="size-3.5 opacity-70" /> Retour à la connexion
             </Link>
           </div>
         </form>

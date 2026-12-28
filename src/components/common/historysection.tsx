@@ -46,6 +46,9 @@ export function HistorySection({
   divider = true,
   gap = 'none',
 }: HistorySectionProps) {
+  // Afficher le header uniquement si son contenu existe
+  const hasHeader = Boolean(title || description || action);
+
   return (
     <section
       className={cn(
@@ -57,32 +60,36 @@ export function HistorySection({
       )}
     >
       {/* SECTION HEADER */}
-      <div
-        className={cn(
-          'flex flex-col gap-2',
-          'sm:flex-row sm:items-start sm:justify-between',
-          'pb-3 sm:pb-4',
-          headerClassName,
-        )}
-      >
-        <div className="min-w-0 flex-1">
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#293B70] dark:text-white">
-            {title}
-          </h2>
+      {hasHeader && (
+        <div
+          className={cn(
+            'flex flex-col gap-2',
+            'sm:flex-row sm:items-start sm:justify-between',
+            'pb-3 sm:pb-4',
+            headerClassName,
+          )}
+        >
+          <div className="min-w-0 flex-1">
+            {title && (
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#293B70] dark:text-white">
+                {title}
+              </h2>
+            )}
 
-          {description && (
-            <div className="mt-2 text-lg sm:text-xl font-semibold leading-relaxed text-[#64748B] dark:text-gray-400">
-              {description}
+            {description && (
+              <div className="mt-2 text-lg sm:text-xl font-semibold leading-relaxed text-[#64748B] dark:text-gray-400">
+                {description}
+              </div>
+            )}
+          </div>
+
+          {action && (
+            <div className="flex shrink-0 items-center sm:justify-end">
+              {action}
             </div>
           )}
         </div>
-
-        {action && (
-          <div className="flex shrink-0 items-center sm:justify-end">
-            {action}
-          </div>
-        )}
-      </div>
+      )}
 
       {/* SECTION CONTENT */}
       <div

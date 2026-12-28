@@ -53,7 +53,7 @@ export function ChangePasswordPage() {
         // Token is valid and has been processed by Supabase
         console.log('Password recovery mode activated');
         setTokenValid(true);
-        setSuccessMessage('You can now set your new password');
+        setSuccessMessage('Vous pouvez maintenant définir votre nouveau mot de passe.');
       }
     });
 
@@ -100,7 +100,7 @@ export function ChangePasswordPage() {
       }
 
       // Set success message
-      setSuccessMessage('Password changed successfully!');
+      setSuccessMessage('Votre mot de passe a été modifié avec succès !');
 
       // Reset form
       form.reset();
@@ -114,7 +114,7 @@ export function ChangePasswordPage() {
       setError(
         err instanceof Error
           ? err.message
-          : 'An unexpected error occurred. Please try again.',
+          : 'Une erreur inattendue est survenue. Veuillez réessayer.',
       );
     } finally {
       setIsProcessing(false);
@@ -125,30 +125,30 @@ export function ChangePasswordPage() {
     return (
       <div className="max-w-md mx-auto space-y-5">
         <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight">Reset Password</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Réinitialiser le mot de passe</h1>
           <p className="text-sm text-muted-foreground">
-            You need a valid reset link to change your password
+            Vous devez disposer d'un lien de réinitialisation valide pour modifier votre mot de passe.
           </p>
         </div>
 
         <div className="bg-muted/50 p-4 rounded-lg border border-border">
-          <h3 className="font-medium mb-2">How to reset your password:</h3>
+          <h3 className="font-medium mb-2">Comment réinitialiser votre mot de passe :</h3>
           <ol className="list-decimal ms-4 text-sm space-y-1 text-muted-foreground">
-            <li>Request a password reset link via email</li>
-            <li>Check your email inbox and spam folder</li>
-            <li>Click the reset link in the email you receive</li>
-            <li>Create a new password on the page that opens</li>
+            <li>Demandez un lien de réinitialisation par e-mail.</li>
+<li>Consultez votre boîte de réception et vos courriers indésirables.</li>
+<li>Cliquez sur le lien de réinitialisation reçu par e-mail.</li>
+<li>Créez un nouveau mot de passe sur la page qui s'ouvre.</li>
           </ol>
         </div>
 
         <Button asChild className="w-full">
-          <Link to="/auth/request-reset">Request a Reset Link</Link>
+          <Link to="/auth/request-reset">Demander un lien de réinitialisation</Link>
         </Button>
 
         <div className="text-center text-sm">
-          <span className="text-muted-foreground">Remember your password?</span>{' '}
+          <span className="text-muted-foreground">Vous vous souvenez de votre mot de passe ?</span>{' '}
           <Link to="/auth/signin" className="text-primary hover:underline">
-            Sign In
+            Se connecter
           </Link>
         </div>
       </div>
@@ -161,10 +161,10 @@ export function ChangePasswordPage() {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <div className="text-center space-y-2">
             <h1 className="text-2xl font-bold tracking-tight">
-              Set New Password
+             Définir un nouveau mot de passe
             </h1>
             <p className="text-muted-foreground">
-              Create a strong password for your account
+              Créez un mot de passe sécurisé pour votre compte.
             </p>
           </div>
 
@@ -192,10 +192,10 @@ export function ChangePasswordPage() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>New Password</FormLabel>
+                  <FormLabel>Nouveau mot de passe</FormLabel>
                   <div className="relative">
                     <Input
-                      placeholder="Create a strong password"
+                      placeholder="Créez un mot de passe sécurisé"
                       type={passwordVisible ? 'text' : 'password'}
                       autoComplete="new-password"
                       {...field}
@@ -224,10 +224,10 @@ export function ChangePasswordPage() {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
+                  <FormLabel>Confirmer le mot de passe</FormLabel>
                   <div className="relative">
                     <Input
-                      placeholder="Verify your password"
+                      placeholder="Confirmez votre mot de passe"
                       type={confirmPasswordVisible ? 'text' : 'password'}
                       autoComplete="new-password"
                       {...field}
@@ -257,16 +257,16 @@ export function ChangePasswordPage() {
           <Button type="submit" className="w-full" disabled={isProcessing}>
             {isProcessing ? (
               <span className="flex items-center gap-2">
-                <Spinner className="h-4 w-4" /> Updating Password...
+                <Spinner className="h-4 w-4" /> Modification du mot de passe...
               </span>
             ) : (
-              'Reset Password'
+              'Réinitialiser le mot de passe'
             )}
           </Button>
 
           <div className="text-center text-sm">
             <Link to="/auth/signin" className="text-primary hover:underline">
-              Back to Sign In
+              Retour à la connexion
             </Link>
           </div>
         </form>

@@ -3,7 +3,7 @@ import { Clock3, Info } from 'lucide-react';
 
 import type { PastEvent } from '../types/past-events.types';
 import { pastEvents } from '../data/past-events.data';
-
+import { useNavigate } from 'react-router';
 import { SectionTitle } from '../../../components/common/sectiontitle';
 import { WhiteCard } from '../../../components/common/whitecard';
 import { DateBadge } from '../../../components/common/datebadge';
@@ -21,6 +21,7 @@ export function PastEventsSection({
   events = pastEvents,
   onReviewEvent,
 }: PastEventsSectionProps) {
+  const navigate = useNavigate();
   return (
     <div className="w-full min-w-0 space-y-5">
 
@@ -106,14 +107,17 @@ export function PastEventsSection({
                 {/* ACTION */}
                 <div className="flex w-full items-center lg:justify-end">
                   <AppButton
-                    variant="outline"
-                    size="lg"
-                    fullWidth
-                    className="!min-h-[56px] lg:!w-auto"
-                    onClick={() => onReviewEvent?.(event)}
-                  >
-                    {event.actionLabel}
-                  </AppButton>
+  variant="outline"
+  size="lg"
+  fullWidth
+  className="!min-h-[56px] lg:!w-auto"
+  onClick={() => {
+    onReviewEvent?.(event);
+    navigate(`/my-events/past/${event.id}`);
+  }}
+>
+  {event.actionLabel}
+</AppButton>
                 </div>
 
               </div>

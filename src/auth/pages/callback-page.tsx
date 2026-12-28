@@ -19,7 +19,7 @@ export function CallbackPage() {
     const errorDescription = searchParams.get('error_description');
 
     if (errorParam) {
-      setError(errorDescription || 'Authentication failed');
+      setError(errorDescription || "L'authentification a échoué.");
       // After a delay, redirect to signin page with error params
       setTimeout(() => {
         navigate(
@@ -45,7 +45,7 @@ export function CallbackPage() {
 
         if (!data.session) {
           console.error('No session found after OAuth callback');
-          throw new Error('Authentication session not established');
+          throw new Error("La session d'authentification n'a pas pu être établie.");
         }
 
         console.log('Session obtained successfully from OAuth provider');
@@ -68,7 +68,7 @@ export function CallbackPage() {
         navigate(nextPath);
       } catch (err) {
         console.error('Error processing OAuth callback:', err);
-        setError('An unexpected error occurred during authentication');
+        setError("Une erreur inattendue est survenue lors de l'authentification.");
 
         // Redirect to login page after showing error
         setTimeout(() => {
@@ -87,10 +87,10 @@ export function CallbackPage() {
       {error ? (
         <div className="space-y-4">
           <h2 className="text-xl font-semibold text-destructive">
-            Authentication Error
+            Erreur d'authentification
           </h2>
           <p className="text-muted-foreground">{error}</p>
-          <p className="text-sm">Redirecting to sign-in page...</p>
+          <p className="text-sm">Redirection vers la page de connexion...</p>
         </div>
       ) : null}
     </div>

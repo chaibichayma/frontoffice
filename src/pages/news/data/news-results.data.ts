@@ -1,0 +1,117 @@
+
+import type { NewsResultsData } from '../types/news-results.types';
+
+export const newsResultsData: NewsResultsData = {
+  featured: {
+    id: 'news-featured',
+    image: '/media/events/rencontres-btp.jpeg',
+    imageAlt: 'Transport maritime et conteneurs',
+    category: 'Logistique',
+    categoryVariant: 'primary',
+    date: '27 octobre 2026',
+    day: '27',
+    month: 'OCT',
+    readingTime: 4,
+    title: 'Le corridor maritime Tanger – Marseille double ses rotations hebdomadaires',
+    description:
+      'Deux armateurs ajoutent des départs le mardi et le vendredi. Les exportateurs gagnent jusqu’à trois jours sur leurs délais de livraison.',
+    to: '/news/corridor-maritime-tanger-marseille',
+  },
+
+  articles: [
+    {
+      id: 'news-1',
+      image: '/media/events/rencontres-btp.jpeg',
+      imageAlt: 'Bâtiments et activité économique',
+      category: 'Agroalimentaire',
+      categoryVariant: 'success',
+      date: '22 octobre 2026',
+      day: '22',
+      month: 'OCT',
+      readingTime: 3,
+      title: "Agroalimentaire : 46 rendez-vous d'affaires conclus au forum de Tunis",
+      description:
+        'Producteurs, transformateurs et acheteurs de onze pays se sont rencontrés pendant deux jours. Bilan et prochaines étapes.',
+      to: '/news/forum-agroalimentaire-tunis',
+    },
+    {
+      id: 'news-2',
+      image: '/media/events/rencontres-btp.jpeg',
+      imageAlt: 'Infrastructure énergétique',
+      category: 'Énergie',
+      categoryVariant: 'warning',
+      date: '18 octobre 2026',
+      day: '18',
+      month: 'OCT',
+      readingTime: 5,
+      title: 'Énergie solaire : un fonds régional de 80 M€ pour les PME industrielles',
+      description:
+        'Le dispositif finance jusqu’à 40 % des installations en autoconsommation. Les dossiers sont ouverts jusqu’en mars.',
+      to: '/news/fonds-regional-energie-solaire',
+    },
+    {
+      id: 'news-3',
+      image: '/media/events/rencontres-btp.jpeg',
+      imageAlt: 'Innovation dans le domaine de la santé',
+      category: 'Santé & MedTech',
+      categoryVariant: 'info',
+      date: '14 octobre 2026',
+      day: '14',
+      month: 'OCT',
+      readingTime: 3,
+      title: "Santé numérique : trois start-up méditerranéennes lauréates d'un programme régional",
+      description:
+        'Diagnostic portable, télésuivi et logistique pharmaceutique : les projets retenus recevront un accompagnement de dix-huit mois.',
+      to: '/news/startup-sante-numerique',
+    },
+    {
+      id: 'news-4',
+      image: '/media/events/rencontres-btp.jpeg',
+      imageAlt: 'Production agricole et huile d’olive',
+      category: 'Agroalimentaire',
+      categoryVariant: 'success',
+      date: '9 octobre 2026',
+      day: '9',
+      month: 'OCT',
+      readingTime: 4,
+      title: "Huile d'olive : une récolte 2026 en hausse de 18 % en Tunisie",
+      description:
+        "Les coopératives anticipent une campagne d'export record et cherchent de nouveaux débouchés en Europe du Nord.",
+      to: '/news/recolte-huile-olive-2026',
+    },
+    {
+      id: 'news-5',
+      image: '/media/events/rencontres-btp.jpeg',
+      imageAlt: 'Ville et innovation numérique',
+      category: 'Numérique',
+      categoryVariant: 'primary',
+      date: '2 octobre 2026',
+      day: '2',
+      month: 'OCT',
+      readingTime: 3,
+      title: 'Numérique : Beyrouth accueille la première école régionale de formation',
+      description:
+        'Cent vingt étudiants de cinq pays suivront une formation de deux ans, en partenariat avec des entreprises du secteur.',
+      to: '/news/ecole-regionale-numerique',
+    },
+    {
+      id: 'news-6',
+      image: '/media/events/rencontres-btp.jpeg',
+      imageAlt: 'Port maritime et transport maritime',
+      category: 'Économie bleue',
+      categoryVariant: 'info',
+      date: '25 septembre 2026',
+      day: '25',
+      month: 'SEP',
+      readingTime: 6,
+      title: 'Économie bleue : les ports méditerranéens misent sur la transition énergétique',
+      description:
+        'Brancher les navires à quai réduit le bruit et les émissions. Six ports ont lancé leurs travaux cette année.',
+      to: '/news/ports-transition-energetique',
+    },
+  ],
+
+  totalArticles: 214,
+  initialVisibleCount: 6,
+  loadMoreLabel: 'Afficher plus',
+};

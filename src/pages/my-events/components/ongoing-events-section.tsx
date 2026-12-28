@@ -11,7 +11,7 @@ import { InlineMeta } from '../../../components/common/inline-meta';
 import { AppButton } from '../../../components/common/appbutton';
 import { StatusBadge } from '../../../components/common/statusbadge';
 import { InfoBanner } from '../../../components/common/infobanner';
-
+import { useNavigate } from 'react-router';
 interface OngoingEventsSectionProps {
   events?: OngoingEvent[];
   onOpenEvent?: (event: OngoingEvent) => void;
@@ -21,6 +21,7 @@ export function OngoingEventsSection({
   events = ongoingEvents,
   onOpenEvent,
 }: OngoingEventsSectionProps) {
+  const navigate = useNavigate();
   return (
     <div className="w-full min-w-0 space-y-5">
 
@@ -98,14 +99,17 @@ export function OngoingEventsSection({
                 {/* ACTION */}
                 <div className="flex w-full items-center lg:justify-end">
                   <AppButton
-                    variant="outline"
-                    size="lg"
-                    fullWidth
-                    className="!min-h-[56px] lg:!w-auto"
-                    onClick={() => onOpenEvent?.(event)}
-                  >
-                    {event.actionLabel}
-                  </AppButton>
+  variant="outline"
+  size="lg"
+  fullWidth
+  className="!min-h-[56px] lg:!w-auto"
+  onClick={() => {
+    onOpenEvent?.(event);
+    navigate(`/events/${event.id}`);
+  }}
+>
+  {event.actionLabel}
+</AppButton>
                 </div>
 
               </div>

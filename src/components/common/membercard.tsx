@@ -1,13 +1,18 @@
 
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { AppButton, type AppButtonVariant, type AppButtonSize } from './appbutton';
+import {
+  AppButton,
+  type AppButtonVariant,
+  type AppButtonSize,
+} from './appbutton';
 
 interface MemberCardProps {
   image?: string;
   imageAlt?: string;
   title: ReactNode;
   subtitle?: ReactNode;
+  leading?: ReactNode;
 
   actionLabel?: string;
   actionIcon?: ReactNode;
@@ -35,6 +40,7 @@ export function MemberCard({
   actionLabel,
   actionIcon,
   onAction,
+  leading,
   actionVariant = 'outline',
   actionSize = 'md',
   description,
@@ -61,14 +67,24 @@ export function MemberCard({
         className,
       )}
     >
-      <div className="min-w-0">
-        <div className="flex min-w-0 items-start gap-3">
+      {/* INFORMATIONS + ACTION */}
+      <div className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-4">
+
+        {/* IMAGE / LEADING + TEXT */}
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+
+          {leading && (
+            <div className="flex shrink-0 items-center justify-center">
+              {leading}
+            </div>
+          )}
+
           {image && (
             <img
               src={image}
               alt={imageAlt}
               className={cn(
-                'size-12 sm:size-14 shrink-0 rounded-full object-cover',
+                'size-12 shrink-0 rounded-full object-cover sm:size-14',
                 imageClassName,
               )}
             />
@@ -77,7 +93,7 @@ export function MemberCard({
           <div className="min-w-0 flex-1">
             <h3
               className={cn(
-                'break-words text-lg sm:text-xl font-bold',
+                'break-words text-lg font-bold sm:text-xl',
                 'text-[#293B70] dark:text-white',
                 titleClassName,
               )}
@@ -100,31 +116,37 @@ export function MemberCard({
           </div>
         </div>
 
-        {description && (
-          <div className="mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#64748B] dark:text-gray-400">
-            {description}
-          </div>
-        )}
-
-        {children && (
-          <div className="mt-4">
-            {children}
+        {/* ACTION */}
+        {actionLabel && (
+          <div className="mt-4 shrink-0 sm:mt-0">
+            <AppButton
+              variant={actionVariant}
+              size={actionSize}
+              icon={actionIcon}
+              onClick={onAction}
+              fullWidth
+              className={cn(
+                'sm:w-auto',
+                actionClassName,
+              )}
+            >
+              {actionLabel}
+            </AppButton>
           </div>
         )}
       </div>
 
-      {actionLabel && (
-        <div className="mt-5">
-          <AppButton
-            variant={actionVariant}
-            size={actionSize}
-            icon={actionIcon}
-            onClick={onAction}
-            fullWidth
-            className={cn('sm:w-auto', actionClassName)}
-          >
-            {actionLabel}
-          </AppButton>
+      {/* DESCRIPTION */}
+      {description && (
+        <div className="mt-4 text-base font-medium leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-lg">
+          {description}
+        </div>
+      )}
+
+      {/* CHILDREN */}
+      {children && (
+        <div className="mt-4">
+          {children}
         </div>
       )}
     </article>

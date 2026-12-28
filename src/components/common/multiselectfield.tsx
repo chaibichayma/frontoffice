@@ -56,9 +56,9 @@ export function MultiSelectField({
   const [internalValue, setInternalValue] = useState<string[]>(defaultValue);
 
   const selectedValues = value ?? internalValue;
-
   const fieldTitle = title ?? label;
 
+  // Gérer la sélection
   const handleToggle = (optionValue: string) => {
     if (disabled) return;
 
@@ -70,7 +70,11 @@ export function MultiSelectField({
       nextValues = selectedValues.filter(
         (item) => item !== optionValue,
       );
+    } else if (maxSelections === 1) {
+      // Une seule option : remplacer l'ancienne sélection
+      nextValues = [optionValue];
     } else {
+      // Plusieurs options autorisées
       if (
         maxSelections !== undefined &&
         selectedValues.length >= maxSelections
@@ -106,11 +110,10 @@ export function MultiSelectField({
       {/* TITLE + ACTION */}
       {(fieldTitle || titleAction) && (
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-
           {fieldTitle && (
             <label
               className={cn(
-                'text-xl sm:text-2xl font-bold',
+                'text-xl font-bold sm:text-2xl',
                 'text-[#344054] dark:text-gray-200',
                 labelClassName,
               )}
@@ -153,8 +156,12 @@ export function MultiSelectField({
 
           const isDisabled =
             disabled ||
-            option.disabled ||
-            (!isSelected && limitReached);
+            !!option.disabled ||
+            (
+              !isSelected &&
+              limitReached &&
+              maxSelections !== 1
+            );
 
           return (
             <button
@@ -164,11 +171,9 @@ export function MultiSelectField({
               disabled={isDisabled}
               onClick={() => handleToggle(option.value)}
               className={cn(
-                'inline-flex min-h-[48px] sm:min-h-[56px]',
-                'items-center justify-center',
-                'rounded-full border',
-                'px-3.5 sm:px-4',
-                'text-lg sm:text-xl font-bold',
+                'inline-flex min-h-[48px] items-center justify-center',
+                'rounded-full border px-3.5',
+                'text-lg font-bold sm:min-h-[56px] sm:px-4 sm:text-xl',
                 'transition-all duration-200',
                 'focus-visible:outline-none focus-visible:ring-2',
                 'focus-visible:ring-[#29346F] focus-visible:ring-offset-2',
@@ -205,7 +210,7 @@ export function MultiSelectField({
 
       {/* NOTE */}
       {note && (
-        <p className="text-base sm:text-lg font-semibold leading-relaxed text-[#64748B] dark:text-gray-400">
+        <p className="text-base font-semibold leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-lg">
           {note}
         </p>
       )}
@@ -214,7 +219,7 @@ export function MultiSelectField({
       {selectionError && (
         <p
           role="alert"
-          className="text-base sm:text-lg font-semibold text-red-600 dark:text-red-400"
+          className="text-base font-semibold text-red-600 dark:text-red-400 sm:text-lg"
         >
           {selectionError}
         </p>
@@ -222,7 +227,7 @@ export function MultiSelectField({
 
       {/* SELECTION COUNTER */}
       {showCount && (
-        <p className="text-base sm:text-lg font-semibold text-[#64748B] dark:text-gray-400">
+        <p className="text-base font-semibold text-[#64748B] dark:text-gray-400 sm:text-lg">
           {showLimit && maxSelections !== undefined
             ? `${maxSelections} au maximum. `
             : ''}

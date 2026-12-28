@@ -39,7 +39,7 @@ export function SignInPage() {
 
     if (pwdReset === 'success') {
       setSuccessMessage(
-        'Your password has been successfully reset. You can now sign in with your new password.',
+        'Votre mot de passe a été réinitialisé avec succès. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.',
       );
     }
 
@@ -47,24 +47,24 @@ export function SignInPage() {
       switch (errorParam) {
         case 'auth_callback_failed':
           setError(
-            errorDescription || 'Authentication failed. Please try again.',
+            errorDescription || "L'authentification a échoué. Veuillez réessayer.",
           );
           break;
         case 'auth_callback_error':
           setError(
             errorDescription ||
-              'An error occurred during authentication. Please try again.',
+              "Une erreur est survenue lors de l'authentification. Veuillez réessayer.",
           );
           break;
         case 'auth_token_error':
           setError(
             errorDescription ||
-              'Failed to set authentication session. Please try again.',
+              "Impossible d'établir la session d'authentification. Veuillez réessayer.",
           );
           break;
         default:
           setError(
-            errorDescription || 'Authentication error. Please try again.',
+            errorDescription || "Erreur d'authentification. Veuillez réessayer.",
           );
           break;
       }
@@ -89,7 +89,7 @@ export function SignInPage() {
 
       // Simple validation
       if (!values.email.trim() || !values.password) {
-        setError('Email and password are required');
+        setError("L'adresse e-mail et le mot de passe sont obligatoires.");
         return;
       }
 
@@ -106,7 +106,7 @@ export function SignInPage() {
       setError(
         err instanceof Error
           ? err.message
-          : 'An unexpected error occurred. Please try again.',
+          : "Une erreur inattendue est survenue. Veuillez réessayer.",
       );
     } finally {
       setIsProcessing(false);
@@ -138,7 +138,7 @@ export function SignInPage() {
       setError(
         err instanceof Error
           ? err.message
-          : 'Failed to sign in with Google. Please try again.',
+          : "La connexion avec Google a échoué. Veuillez réessayer.",
       );
       setIsGoogleLoading(false);
     }
@@ -151,21 +151,13 @@ export function SignInPage() {
         className="block w-full space-y-5"
       >
         <div className="text-center space-y-1 pb-3">
-          <h1 className="text-2xl font-semibold tracking-tight">Sign In</h1>
-          <p className="text-sm text-muted-foreground">
-            Welcome back! Log in with your credentials.
-          </p>
+          <h1 className="text-2xl font-semibold tracking-tight">Connexion</h1>
+<p className="text-sm text-muted-foreground">
+  Bon retour parmi nous ! Connectez-vous à votre compte.
+</p>
         </div>
 
-        <Alert appearance="light" size="sm" close={false}>
-          <AlertIcon>
-            <AlertCircle className="text-primary" />
-          </AlertIcon>
-          <AlertTitle className="text-accent-foreground">
-            Use <strong>demo@kt.com</strong> username and {` `}
-            <strong>demo123</strong> password for demo access.
-          </AlertTitle>
-        </Alert>
+        
 
         <div className="flex flex-col gap-3.5">
           <Button
@@ -176,12 +168,11 @@ export function SignInPage() {
           >
             {isGoogleLoading ? (
               <span className="flex items-center gap-2">
-                <Spinner className="size-4! animate-spin" /> Signing in with
-                Google...
+                <Spinner className="size-4! animate-spin" /> Connexion avec Google...
               </span>
             ) : (
               <>
-                <Icons.googleColorful className="size-5!" /> Sign in with Google
+                <Icons.googleColorful className="size-5!" /> Se connecter avec Google
               </>
             )}
           </Button>
@@ -192,7 +183,7 @@ export function SignInPage() {
             <span className="w-full border-t" />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background px-2 text-muted-foreground">or</span>
+            <span className="bg-background px-2 text-muted-foreground">ou</span>
           </div>
         </div>
 
@@ -225,7 +216,7 @@ export function SignInPage() {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input placeholder="Your email" {...field} />
+                <Input placeholder="Votre adresse e-mail" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -238,11 +229,11 @@ export function SignInPage() {
           render={({ field }) => (
             <FormItem>
               <div className="flex justify-between items-center gap-2.5">
-                <FormLabel>Password</FormLabel>
+                <FormLabel>Mot de passe</FormLabel>
               </div>
               <div className="relative">
                 <Input
-                  placeholder="Your password"
+                  placeholder="Votre mot de passe"
                   type={passwordVisible ? 'text' : 'password'} // Toggle input type
                   {...field}
                 />
@@ -279,14 +270,14 @@ export function SignInPage() {
                     />
                   </FormControl>
                   <FormLabel className="text-sm font-normal cursor-pointer">
-                    Remember me
+                    Se souvenir de moi
                   </FormLabel>
                 </div>
                 <Link
                   to="/auth/reset-password"
                   className="text-sm font-semibold text-foreground hover:text-primary"
                 >
-                  Forgot Password?
+                  Mot de passe oublié ?
                 </Link>
               </div>
             </FormItem>
@@ -296,20 +287,20 @@ export function SignInPage() {
         <Button type="submit" className="w-full" disabled={isProcessing}>
           {isProcessing ? (
             <span className="flex items-center gap-2">
-              <Spinner className="h-4 w-4 animate-spin" /> Loading...
+              <Spinner className="h-4 w-4 animate-spin" /> Connexion en cours...
             </span>
           ) : (
-            'Sign In'
+            'Se connecter'
           )}
         </Button>
 
         <div className="text-center text-sm text-muted-foreground">
-          Don't have an account?{' '}
+          Vous n'avez pas encore de compte ?{' '}
           <Link
             to="/auth/signup"
             className="text-sm font-semibold text-foreground hover:text-primary"
           >
-            Sign Up
+            Créer un compte
           </Link>
         </div>
       </form>
