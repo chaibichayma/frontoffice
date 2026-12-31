@@ -4,10 +4,10 @@ import type { NewsResultsData } from '../types/news-results.types';
 export const newsResultsData: NewsResultsData = {
   featured: {
     id: 'news-featured',
-    image: '/media/events/rencontres-btp.jpeg',
+    image: '/media/accueil.png',
     imageAlt: 'Transport maritime et conteneurs',
     category: 'Logistique',
-    categoryVariant: 'primary',
+    categoryVariant: 'info',
     date: '27 octobre 2026',
     day: '27',
     month: 'OCT',
@@ -21,7 +21,7 @@ export const newsResultsData: NewsResultsData = {
   articles: [
     {
       id: 'news-1',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Bâtiments et activité économique',
       category: 'Agroalimentaire',
       categoryVariant: 'success',
@@ -36,7 +36,7 @@ export const newsResultsData: NewsResultsData = {
     },
     {
       id: 'news-2',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Infrastructure énergétique',
       category: 'Énergie',
       categoryVariant: 'warning',
@@ -51,7 +51,7 @@ export const newsResultsData: NewsResultsData = {
     },
     {
       id: 'news-3',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Innovation dans le domaine de la santé',
       category: 'Santé & MedTech',
       categoryVariant: 'info',
@@ -66,7 +66,7 @@ export const newsResultsData: NewsResultsData = {
     },
     {
       id: 'news-4',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Production agricole et huile d’olive',
       category: 'Agroalimentaire',
       categoryVariant: 'success',
@@ -81,10 +81,10 @@ export const newsResultsData: NewsResultsData = {
     },
     {
       id: 'news-5',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Ville et innovation numérique',
       category: 'Numérique',
-      categoryVariant: 'primary',
+      categoryVariant: 'info',
       date: '2 octobre 2026',
       day: '2',
       month: 'OCT',
@@ -96,7 +96,7 @@ export const newsResultsData: NewsResultsData = {
     },
     {
       id: 'news-6',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Port maritime et transport maritime',
       category: 'Économie bleue',
       categoryVariant: 'info',

@@ -8,7 +8,7 @@ export const accueilPageData: AccueilPageData = {
       title: 'Vos partenaires,\npays par pays.',
       description:
         'Rencontrez entreprises, experts et porteurs de projets de toute la Méditerranée, et prenez rendez-vous avec eux.',
-      image: '/media/accueil/hero-partenaires.jpg',
+      image: '/media/accueil.png',
 
       primaryAction: {
         label: "S'inscrire",
@@ -29,7 +29,7 @@ export const accueilPageData: AccueilPageData = {
       title: 'Vos rendez-vous,\nen ligne ou en salle.',
       description:
         "Des rencontres B2B toute l'année : en salle, en ligne ou en hybride, avec un agenda qui se construit tout seul.",
-      image: '/media/accueil/hero-evenements.jpg',
+      image: '/media/accueil.png',
 
       primaryAction: {
         label: 'Voir les événements',
@@ -50,7 +50,7 @@ export const accueilPageData: AccueilPageData = {
       title: '3 540 ressources\npour exporter mieux.',
       description:
         'Études de marché, guides réglementaires et fiches pays, rassemblés et tenus à jour pour les opérateurs des deux rives.',
-      image: '/media/accueil/hero-ressources.jpg',
+      image: '/media/accueil.png',
 
       primaryAction: {
         label: 'Consulter les ressources',
@@ -283,7 +283,7 @@ export const latestNewsData: LatestNewsSectionData = {
   news: [
     {
       id: 'accord-origine-agroalimentaire',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Actualités agroalimentaires méditerranéennes',
       dateLabel: '18 octobre 2026',
       title: "Agroalimentaire : ce que change le nouvel accord d'origine",
@@ -293,7 +293,7 @@ export const latestNewsData: LatestNewsSectionData = {
     },
     {
       id: 'janice-joplin-sahel-agri',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Actualité de la coopérative Sahel Agri Coop',
       dateLabel: '11 octobre 2026',
       title: 'Trois questions à Janice Joplin, Sahel Agri Coop',
@@ -303,7 +303,7 @@ export const latestNewsData: LatestNewsSectionData = {
     },
     {
       id: 'bilan-forum-medtech',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Forum MedTech',
       dateLabel: '2 octobre 2026',
       title: 'Bilan du Forum MedTech : 312 rendez-vous en deux jours',
@@ -337,32 +337,32 @@ export const partnersData: PartnersSectionData = {
     {
       id: 'partner-1',
       name: 'Partenaire 1',
-      logo: '/media/partners/partner-1.png',
+      logo: '/media/accueil.png',
     },
     {
       id: 'partner-2',
       name: 'Partenaire 2',
-      logo: '/media/partners/partner-2.png',
+      logo: '/media/accueil.png',
     },
     {
       id: 'partner-3',
       name: 'Partenaire 3',
-      logo: '/media/partners/partner-3.png',
+      logo: '/media/accueil.png',
     },
     {
       id: 'partner-4',
       name: 'Partenaire 4',
-      logo: '/media/partners/partner-4.png',
+      logo: '/media/accueil.png',
     },
     {
       id: 'partner-5',
       name: 'Partenaire 5',
-      logo: '/media/partners/partner-5.png',
+      logo: '/media/accueil.png',
     },
     {
       id: 'partner-6',
       name: 'Partenaire 6',
-      logo: '/media/partners/partner-6.png',
+      logo: '/media/accueil.png',
     },
   ],
 };

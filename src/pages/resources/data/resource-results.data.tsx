@@ -9,7 +9,7 @@ import type { Resource } from '../types/resource.types';
 export const resourceResultsData: Resource[] = [
   {
     id: 'resource-1',
-    image: '/media/events/rencontres-btp.jpeg',
+    image: '/media/accueil.png',
     imageAlt: 'Guide de l’exportateur',
 
     type: 'Guide',
@@ -45,7 +45,7 @@ export const resourceResultsData: Resource[] = [
 
   {
     id: 'resource-2',
-    image: '/media/events/rencontres-btp.jpeg',
+    image: '/media/accueil.png',
     imageAlt: 'Étude du marché de l’huile d’olive',
 
     type: 'Étude de marché',
@@ -81,7 +81,7 @@ export const resourceResultsData: Resource[] = [
 
   {
     id: 'resource-3',
-    image: '/media/events/rencontres-btp.jpeg',
+    image: '/media/accueil.png',
     imageAlt: 'Tableau de bord des coûts du fret maritime',
 
     type: 'Données',

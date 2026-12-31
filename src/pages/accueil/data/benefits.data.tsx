@@ -59,7 +59,7 @@ export const recentEventsData: RecentEventsSectionData = {
   events: [
     {
       id: 'forum-agroalimentaire-2026',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Forum Agroalimentaire Méditerranée',
       description:'Une journée de rencontres en visioconférence entre start-up de la santé numérique, laboratoires et distributeurs des deux rives.',
 
@@ -95,7 +95,7 @@ export const recentEventsData: RecentEventsSectionData = {
 
     {
       id: 'rencontres-sante-medtech',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Rencontres Santé et MedTech',
       description:'Une journée de rencontres en visioconférence entre start-up de la santé numérique, laboratoires et distributeurs des deux rives.',
 
@@ -131,7 +131,7 @@ export const recentEventsData: RecentEventsSectionData = {
 
     {
       id: 'semaine-economie-bleue',
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: "Semaine de l'Économie Bleue",
       description:'Une journée de rencontres en visioconférence entre start-up de la santé numérique, laboratoires et distributeurs des deux rives.',
 

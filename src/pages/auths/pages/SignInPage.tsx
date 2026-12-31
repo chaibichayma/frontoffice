@@ -32,7 +32,7 @@ export function SignInPage() {
     <AuthLayout>
       <AuthCard
         title="Connexion"
-        subtitle="Accédez à votre espace de gestion UTSS"
+        subtitle="Accédez à votre espace de gestion BCD"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (

@@ -50,7 +50,7 @@ export function SignUpPage() {
     <AuthLayout>
       <AuthCard
         title="Créer un compte"
-        subtitle="Créez votre espace de gestion UTSS"
+        subtitle="Créez votre espace de gestion BCD"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (

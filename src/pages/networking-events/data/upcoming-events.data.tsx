@@ -18,7 +18,7 @@ export const upcomingEventsData: UpcomingEventsSectionData = {
     {
       id: 'forum-agroalimentaire-mediterranee',
 
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Forum Agroalimentaire Méditerranée',
 
       day: 14,
@@ -69,7 +69,7 @@ export const upcomingEventsData: UpcomingEventsSectionData = {
     {
       id: 'rencontres-sante-medtech',
 
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Rencontres Santé et MedTech',
 
       day: 3,
@@ -128,7 +128,7 @@ export const pastEventsData: PastEventsSectionData = {
     {
       id: 'tourisme-durable',
 
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Rencontres du tourisme durable',
 
       day: 7,
@@ -179,7 +179,7 @@ export const pastEventsData: PastEventsSectionData = {
     {
       id: 'digital-med-b2b',
 
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Digital Med B2B',
 
       day: 16,
@@ -230,7 +230,7 @@ export const pastEventsData: PastEventsSectionData = {
     {
       id: 'rencontres-btp-maghreb',
 
-      image: '/media/events/rencontres-btp.jpeg',
+      image: '/media/accueil.png',
       imageAlt: 'Rencontres BTP Maghreb – Europe',
 
       day: 2,
