@@ -40,6 +40,7 @@ import { AgendaPage } from '../pages/agenda/pages/agenda-page';
 
 // Authentification personnalisée
 import { AuthPages } from '../pages/auths/pages/AuthPages';
+import { MemberPage } from '@/pages/member/pages/MemberPage';
 
 export function AppRoutingSetup() {
   return (
@@ -84,6 +85,7 @@ export function AppRoutingSetup() {
         path="/partners/structures"
         element={<StructuresPage />}
       />
+      <Route path="/member" element={<MemberPage />} />
 
       <Route
         path="/partners/experts"

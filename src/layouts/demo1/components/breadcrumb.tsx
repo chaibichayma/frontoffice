@@ -42,7 +42,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
                 item.path ? (
                   <Link
                     to={item.path}
-                    className="text-white/70 transition-colors hover:text-white"
+                    className="text-[#64748B] transition-colors hover:text-[#293B70] dark:text-gray-400 dark:hover:text-white"
                   >
                     <House size={17} />
                   </Link>
@@ -52,14 +52,16 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               ) : item.path && !last ? (
                 <Link
                   to={item.path}
-                  className="text-white/70 transition-colors hover:text-white"
+                  className="text-[#64748B] transition-colors hover:text-[#293B70] dark:text-gray-400 dark:hover:text-white"
                 >
                   {item.title}
                 </Link>
               ) : (
                 <span
                   className={cn(
-                    last ? 'text-white' : 'text-white/70',
+                    last
+  ? 'font-medium text-[#293B70] dark:text-white'
+  : 'text-[#64748B] dark:text-gray-400',
                   )}
                 >
                   {item.title}
@@ -69,7 +71,7 @@ export function Breadcrumb({ items, className }: BreadcrumbProps) {
               {!last && (
                 <ChevronRight
                   size={15}
-                  className="shrink-0 text-white/50"
+                  className="shrink-0 text-[#94A3B8] dark:text-gray-500"
                 />
               )}
             </Fragment>

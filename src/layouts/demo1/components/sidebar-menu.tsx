@@ -15,6 +15,8 @@ import {
   Flag,
   KeyRound,
   ShieldCheck,
+  Eye,
+  LogOut,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -33,24 +35,31 @@ const menuSections = [
       { title: 'Mes événements B2B', path: '/my-events', icon: Handshake },
     ],
   },
+ {
+  title: 'MA STRUCTURE',
+  subtitle: 'Sahel Agri Coop',
+  items: [
+    { title: 'Administration', path: '/administration', icon: Sun, badge: '2' },
+    { title: 'Publications', path: '/publications', icon: Box },
+    { title: "Publier dans l’Agenda", path: '/agenda/publish', icon: CalendarDays },
+    { title: 'Demander un événement B2B', path: '/events/request', icon: Handshake },
+    { title: 'Événements organisés', path: '/events/organized', icon: Flag, badge: '12' },
+  ],
+},
   {
-    title: 'MA STRUCTURE',
-    subtitle: 'Sahel Agri Coop',
-    items: [
-      { title: 'Administration', path: '/administration', icon: Sun, badge: '2' },
-      { title: 'Publications', path: '/publications', icon: Box },
-      { title: "Publier dans l’Agenda", path: '/agenda/publish', icon: CalendarDays },
-      { title: 'Demander un événement B2B', path: '/events/request', icon: Handshake },
-      { title: 'Événements organisés', path: '/events/organized', icon: Flag, badge: '12' },
-    ],
-  },
-  {
-    title: 'PARAMÈTRES',
-    items: [
-      { title: 'Sécurité', path: '/security', icon: KeyRound },
-      { title: 'Mes données personnelles', path: '/personal-data', icon: ShieldCheck },
-    ],
-  },
+  title: 'PARAMÈTRES',
+  items: [
+    { title: 'Sécurité', path: '/security', icon: KeyRound },
+    { title: 'Mes données personnelles', path: '/personal-data', icon: ShieldCheck },
+  ],
+},
+{
+  title: '',
+  items: [
+    { title: 'Voir ma page membre', path: '/member', icon: Eye },
+    { title: 'Se déconnecter', path: '/logout', icon: LogOut },
+  ],
+},
 ];
 
 export function SidebarMenu() {
