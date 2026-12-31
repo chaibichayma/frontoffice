@@ -31,18 +31,17 @@ export function AgendaPublishSection({
         action={
           <AppButton
             variant="outline"
+            label={data.actionLabel}
             size="lg"
             icon={<Handshake size={20} />}
             onClick={onRequestB2B}
-          >
-            {data.actionLabel}
-          </AppButton>
+          />
         }
         className="!gap-4"
       />
 
 {/* PUBLICATION FORM + PUBLISHED EVENTS */}
-<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+<div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-6 items-start">
   <PublishAgendaSection />
   <PublishedEventsSection />
 </div>

@@ -132,7 +132,7 @@ export function ImageUploadField({
       {/* UPLOAD INFORMATION */}
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="text-xl sm:text-2xl font-bold text-[#293B70] dark:text-white">
+          <h3 className="text-xl sm:text-xl font-bold text-[#293B70] dark:text-white">
             {label}
           </h3>
 
@@ -143,7 +143,7 @@ export function ImageUploadField({
           )}
         </div>
 
-        <p className="text-lg sm:text-xl font-medium leading-relaxed text-[#64748B] dark:text-gray-400">
+        <p className="text-base sm:text-lg font-normal leading-relaxed text-[#64748B] dark:text-gray-400">
           {description}
         </p>
 
@@ -175,7 +175,7 @@ export function ImageUploadField({
             {file ? 'Changer l’image' : 'Choisir une image'}
           </button>
 
-          <span className="text-base sm:text-lg font-semibold text-[#64748B] dark:text-gray-400">
+          <span className="text-base sm:text-lg font-normal text-[#64748B] dark:text-gray-400">
             ou glissez-la ici
           </span>
 

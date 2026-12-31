@@ -52,16 +52,13 @@ export function OpportunitiesSection({
         <PageHeader
           title={data.title}
           description={data.description}
-          className="mb-8 sm:mb-10"
           actions={
             <AppButton
               to={data.buttonTo}
+              label={data.buttonLabel}
               variant="outline"
               size="lg"
-              className="!min-h-[52px]"
-            >
-              {data.buttonLabel}
-            </AppButton>
+            />
           }
         />
 
@@ -90,10 +87,6 @@ export function OpportunitiesSection({
               ]}
               to={opportunity.to}
               urgency={opportunity.urgency ?? 'default'}
-              className={cn(
-                'min-h-[170px]',
-                cardClassName,
-              )}
             />
           ))}
         </div>

@@ -1,4 +1,4 @@
-import { Check, Circle } from 'lucide-react';
+import { Check, Circle, CircleCheck } from 'lucide-react';
 
 import type { PreparationData } from '../types/preparation.types';
 import { preparationData } from '../data/preparation.data';
@@ -43,38 +43,33 @@ export function PreparationSection({
 
         {/* PREPARATION */}
         <WhiteCard
-          padding="lg"
-          className="min-w-0"
-          showHeader={false}
-          contentClassName="!pt-0"
-        >
-          {/* HEADER */}
-          <div className="mb-6">
-            <h2 className="mt-5 flex items-center gap-3 text-xl font-bold text-[#171F45] dark:text-white sm:text-2xl lg:text-3xl">
-              <Check
-                size={25}
-                className="shrink-0 text-[#258675] dark:text-emerald-400"
-              />
-              {data.title}
-            </h2>
-
-            <p className="mt-2 text-base font-medium text-[#64748B] dark:text-gray-400 sm:text-lg lg:text-xl">
-              {data.description}
-            </p>
-          </div>
+  padding="lg"
+  className="min-w-0"
+  title={data.title}
+  icon={
+  <CircleCheck
+    size={25}
+   className="text-[#356A9A] dark:text-blue-400"
+  />
+}
+  description={data.description}
+  headerClassName="!pb-3"
+  contentClassName="!pt-0"
+>
 
           {/* PROGRESS */}
-          <ProgressField
-            value={completedCount}
-            max={totalCount}
-            title={`${completedCount} étapes sur ${totalCount}`}
-            showPercentage
-            color="success"
-            size="md"
-            className="mb-6"
-            percentageClassName="!text-[#258675] dark:!text-emerald-400"
-            barClassName="!h-3"
-          />
+         <ProgressField
+  value={completedCount}
+  max={totalCount}
+  title={`${completedCount} étapes sur ${totalCount}`}
+  showPercentage
+  color="success"
+  size="lg"
+  className="!gap-2"
+  percentageClassName="[&>span:first-child]:!text-3xl [&>span:last-child]:!text-lg"
+  titleClassName="!text-base"
+  barClassName="!h-2.5"
+/>
 
           {/* PREPARATION STEPS */}
           <HistorySection
@@ -114,16 +109,12 @@ export function PreparationSection({
                   !step.completed && step.actionLabel ? (
                     <AppButton
                       variant="outline"
+                      label={step.actionLabel}
                       size="md"
                       onClick={() => onCompleteStep?.(step.id)}
-                      className="!min-h-12 !px-4 !text-base sm:!text-lg"
-                    >
-                      {step.actionLabel}
-                    </AppButton>
+                    />
                   ) : undefined
                 }
-                className="!items-start !gap-3 !py-4 sm:!gap-4"
-                contentClassName="min-w-0"
               />
             ))}
           </HistorySection>

@@ -1,4 +1,4 @@
-import { ParticipantCardProps } from "../../../components/common/participant-card";
+import { ParticipantCardProps } from "../../../../components/common/participant-card";
 
 
 

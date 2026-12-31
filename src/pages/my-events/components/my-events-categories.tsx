@@ -15,7 +15,6 @@ export function MyEventsCategories({
       onChange={(newValue) =>
         onChange(newValue as MyEventsCategoriesProps['value'])
       }
-      className="w-fit max-w-full"
     />
   );
 }

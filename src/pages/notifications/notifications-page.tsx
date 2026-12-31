@@ -32,13 +32,12 @@ export function NotificationsPage() {
 
         <AppButton
           variant="outline"
+          label="Tout marquer comme lu"
           size="md"
           icon={<Check size={21} />}
           onClick={handleMarkAllAsRead}
           className="shrink-0"
-        >
-          Tout marquer comme lu
-        </AppButton>
+        />
       </div>
 
       {/* MAIN CONTENT */}

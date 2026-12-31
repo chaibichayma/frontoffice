@@ -30,7 +30,6 @@ export function BenefitsSection({
         <PageHeader
           title={data.title}
           description={data.description}
-          className="mb-8 sm:mb-10"
         />
 
         {/* BENEFITS */}
@@ -67,9 +66,9 @@ export function BenefitsSection({
                 {/* TITLE */}
                 <h3
                   className={cn(
-                    'text-xl font-bold leading-snug',
+                    'text-lg font-bold leading-snug',
                     'text-[#171F45] dark:text-white',
-                    'sm:text-2xl',
+                    'sm:text-lg',
                   )}
                 >
                   {item.title}

@@ -53,8 +53,7 @@ export function UpcomingEventsSection({
                     day={event.day}
                     month={event.month}
                     variant="primary"
-                    size="md"
-                    className="!size-[72px] sm:!size-[78px]"
+                    size="lg"
                   />
                 </div>
 
@@ -69,7 +68,6 @@ export function UpcomingEventsSection({
 
                     <InlineMeta
                       items={[event.date, event.location]}
-                      className="text-base sm:text-lg font-medium"
                     />
                   </div>
 
@@ -79,7 +77,6 @@ export function UpcomingEventsSection({
                       variant={event.statusVariant}
                       size="sm"
                       icon={<CheckCircle2 size={16} />}
-                      className="!min-h-8 !px-3 !text-sm sm:!text-base"
                     >
                       {event.status}
                     </StatusBadge>
@@ -91,15 +88,11 @@ export function UpcomingEventsSection({
                     <NumberTitle
                       number={event.confirmedAppointments}
                       title="rendez-vous confirmés"
-                      numberClassName="!text-2xl sm:!text-3xl"
-                      titleClassName="!text-base sm:!text-lg !font-medium"
                     />
 
                     <NumberTitle
                       number={event.pendingAppointments}
                       title="en attente de réponse"
-                      numberClassName="!text-2xl sm:!text-3xl"
-                      titleClassName="!text-base sm:!text-lg !font-medium"
                     />
 
                   </div>
@@ -109,8 +102,6 @@ export function UpcomingEventsSection({
                     <NumberTitle
                       number={event.availableSlots}
                       title="créneaux encore libres"
-                      numberClassName="!text-2xl sm:!text-3xl"
-                      titleClassName="!text-base sm:!text-lg !font-medium"
                     />
                   </div>
 
@@ -119,8 +110,6 @@ export function UpcomingEventsSection({
                     <InfoBanner
                       icon={<Info size={18} />}
                       message={event.reservationDeadline}
-                      className="!w-fit !gap-2"
-                      textClassName="!text-base sm:!text-lg !font-medium"
                     />
                   </div>
 
@@ -130,13 +119,10 @@ export function UpcomingEventsSection({
                 <div className="flex items-center lg:justify-end">
                   <AppButton
                     variant="secondary"
+                    label={event.actionLabel}
                     size="lg"
                     onClick={() => onOpenEvent?.(event)}
-                    fullWidth
-                    className="!min-h-[56px] !px-5 !text-lg lg:!w-auto"
-                  >
-                    {event.actionLabel}
-                  </AppButton>
+                  />
                 </div>
 
               </div>

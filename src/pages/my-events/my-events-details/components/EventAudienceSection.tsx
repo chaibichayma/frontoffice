@@ -53,7 +53,7 @@ export function EventAudienceSection({
                   </span>
                 </div>
               }
-              className="!rounded-xl !border !border-[#E1E6F0] !bg-[#F8F9FC] !p-4 shadow-none dark:!border-gray-700 dark:!bg-gray-800/60"
+              
             >
               <p className="mt-0 !text-base !font-medium !leading-relaxed !text-[#64748B] dark:!text-gray-400 sm:!text-lg">
                 {audience.description}
@@ -82,7 +82,6 @@ export function EventAudienceSection({
               key={sector}
               variant="neutral"
               size="lg"
-              className="!rounded-full !border-0 !bg-[#EEF1F6] !px-4 !py-2 !text-base !font-semibold !text-[#52617D] dark:!bg-gray-700 dark:!text-gray-200"
             >
               {sector}
             </StatusBadge>

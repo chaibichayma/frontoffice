@@ -51,23 +51,13 @@ export function StructuresPage() {
           <PageHeader
             title={data.title}
             description={data.description}
-            className="mb-5 sm:mb-6 lg:mb-7"
-            titleClassName={cn(
-              'text-3xl font-extrabold leading-tight',
-              'text-[#171F45] dark:text-white',
-              'sm:text-4xl lg:text-5xl',
-            )}
-            descriptionClassName={cn(
-              'mt-2 text-base font-medium leading-relaxed',
-              'text-[#52617D] dark:text-gray-300',
-              'sm:mt-3 sm:text-lg lg:text-xl',
-            )}
+            
           />
 
           {/* RESULTS COUNT + SORT */}
           <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="min-w-0 text-sm font-medium leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-base lg:text-lg">
-              <span className="font-extrabold text-[#171F45] dark:text-white">
+              <span className="font-bold text-[#171F45] dark:text-white">
                 {data.totalStructures.toLocaleString('fr-FR')}
               </span>{' '}
               structures correspondent à votre recherche
@@ -82,9 +72,6 @@ export function StructuresPage() {
                 options={data.sortOptions}
                 icon={<List size={20} strokeWidth={2} />}
                 placeholder="Trier par"
-                containerClassName="gap-0"
-                className="min-h-[48px] sm:min-h-[52px] lg:min-h-[60px]"
-                selectClassName="text-base font-medium sm:text-lg"
               />
             </div>
           </div>

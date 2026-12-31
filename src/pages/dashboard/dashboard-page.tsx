@@ -51,7 +51,7 @@ export function DashboardPage() {
       <ProfileCompletionCard />
 
       {/* DASHBOARD - LEFT AND RIGHT */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[60%_38%] gap-5 items-start">
 
         {/* LEFT COLUMN - MESSAGES */}
         <div className="min-w-0 space-y-5">

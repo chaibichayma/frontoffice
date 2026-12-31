@@ -56,8 +56,6 @@ function AgendaEventItem({ event }: { event: AgendaEvent }) {
       title={event.title}
       metaItems={metaItems}
       to={event.to}
-      className="min-h-[180px]"
-      dateClassName="w-[90px] sm:w-[105px] lg:w-[110px]"
     />
   );
 }
@@ -74,7 +72,7 @@ export function AgendaEventsSection({
           <div key={group.id} className="flex min-w-0 flex-col gap-4">
             {/* MONTH HEADER */}
             <div className="flex min-w-0 flex-wrap items-center gap-3">
-              <h2 className="text-xl font-extrabold text-[#171F45] dark:text-white sm:text-2xl">
+              <h2 className="text-xl font-bold text-[#171F45] dark:text-white sm:text-2xl">
                 {group.title}
               </h2>
 
@@ -103,7 +101,7 @@ export function AgendaEventsSection({
               <SectionTitle
                 icon={<Clock3 size={25} />}
                 title={data.pastEventsTitle}
-                className="[&_h2]:text-2xl sm:[&_h2]:text-3xl"
+                className="[&_h2]:text-lg sm:[&_h2]:text-2xl"
               />
 
               <p className="text-sm font-medium text-[#64748B] dark:text-gray-400 sm:text-base">

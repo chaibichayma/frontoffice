@@ -16,8 +16,8 @@ export function InlineMeta({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-x-2 gap-y-1',
-        'text-base sm:text-lg font-medium',
+        'flex flex-wrap items-center gap-x-4 gap-y-2',
+        'text-base font-normal leading-none sm:text-lg',
         'text-[#64748B] dark:text-gray-400',
         className,
       )}
@@ -25,15 +25,22 @@ export function InlineMeta({
       {items.map((item, index) => (
         <span
           key={index}
-          className="inline-flex items-center gap-2"
+          className="inline-flex min-w-0 items-center gap-2"
         >
           {index > 0 && (
-            <span className="text-[#94A3B8] dark:text-gray-500">
+            <span className="shrink-0 text-[#94A3B8] dark:text-gray-500">
               ·
             </span>
           )}
 
-          <span className={itemClassName}>
+          <span
+            className={cn(
+              'inline-flex min-w-0 items-center gap-2',
+              '[&>svg]:size-[18px] [&>svg]:shrink-0',
+              '[&>svg]:self-center',
+              itemClassName,
+            )}
+          >
             {item}
           </span>
         </span>

@@ -87,13 +87,11 @@ export function PastEventAppointmentsSection({
 
                       <AppButton
                         variant="link"
+                        label="Écrire"
                         size="md"
                         icon={<MessageSquare size={19} />}
                         onClick={() => onWriteMessage?.(appointment)}
-                        className="!px-1 !text-base sm:!text-lg"
-                      >
-                        Écrire
-                      </AppButton>
+                      />
                     </div>
                   </div>
                 }

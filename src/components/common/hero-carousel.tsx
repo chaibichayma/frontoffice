@@ -156,7 +156,7 @@ export function HeroCarousel({
           contentClassName,
         )}
       >
-        <div className="w-full max-w-5xl">
+        <div className="w-full max-w-3xl">
           <div className="mb-5">
   {activeSlide.eyebrow && (
     <p className="mb-5 text-xs font-bold uppercase tracking-wider text-blue-100 sm:text-sm">
@@ -165,12 +165,12 @@ export function HeroCarousel({
   )}
 
   <PageHeader
-    title={activeSlide.title}
-    description={activeSlide.description}
-    className="!mb-0 !flex-col !gap-0"
-    titleClassName="!max-w-4xl !whitespace-pre-line !text-4xl !font-extrabold !leading-[1.08] !tracking-tight !text-white sm:!text-5xl lg:!text-7xl"
-    descriptionClassName="!mt-6 !max-w-4xl !text-base !font-normal !leading-relaxed !text-slate-200 sm:!text-xl lg:!text-[28px]"
-  />
+  title={activeSlide.title}
+  description={activeSlide.description}
+  className="!mb-0 !flex-col !gap-0"
+  titleClassName="!max-w-4xl !whitespace-pre-line !text-3xl !font-bold !leading-[1.08] !tracking-tight !text-white sm:!text-4xl lg:!text-6xl"
+  descriptionClassName="!mt-4 !max-w-4xl !text-sm !font-normal !leading-relaxed !text-slate-200 sm:!text-lg lg:!text-2xl"
+/>
 </div>
 
           {/* ACTIONS */}
@@ -184,54 +184,60 @@ export function HeroCarousel({
       </div>
 
       {/* CONTROLS */}
-      {slides.length > 1 && (
-        <div className="absolute bottom-6 left-5 flex items-center gap-3 sm:bottom-8 sm:left-8 lg:left-[max(40px,calc((100vw-1360px)/2))]">
-          <button
-            type="button"
-            onClick={() => setIsPaused((paused) => !paused)}
-            aria-label={isPaused ? 'Reprendre le carrousel' : 'Mettre en pause'}
-            className={cn(
-              'flex size-11 shrink-0 items-center justify-center',
-              'rounded-full border border-white/40 text-white',
-              'transition-colors hover:bg-white/15 sm:size-14',
-            )}
+{slides.length > 1 && (
+  <div className="absolute bottom-6 left-5 flex items-center gap-3 sm:bottom-8 sm:left-8 lg:left-[max(40px,calc((100vw-1360px)/2))]">
+
+    {/* PAUSE / PLAY */}
+    <AppButton
+      variant="outline"
+      size="md"
+      onClick={() => setIsPaused((paused) => !paused)}
+      aria-label={isPaused ? 'Reprendre le carrousel' : 'Mettre en pause'}
+      icon={
+        isPaused ? <Play size={19} /> : <Pause size={19} />
+      }
+      className="
+        !size-11 !min-h-11 !rounded-full !border-white/40
+        !bg-transparent !p-0 !text-white
+        hover:!bg-white/15
+        sm:!size-14 sm:!min-h-14
+      "
+    />
+
+    {/* SLIDE INDICATORS */}
+    <div className="flex items-center gap-2.5">
+      {slides.map((slide, index) => {
+        const isActive = index === activeIndex;
+
+        return (
+          <AppButton
+            key={slide.id}
+            variant="ghost"
+            size="sm"
+            onClick={() => goToSlide(index)}
+            aria-label={`Afficher la slide ${index + 1}`}
+            
           >
-            {isPaused ? <Play size={19} /> : <Pause size={19} />}
-          </button>
-
-          <div className="flex items-center gap-2.5">
-            {slides.map((slide, index) => {
-              const isActive = index === activeIndex;
-
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => goToSlide(index)}
-                  aria-label={`Afficher la slide ${index + 1}`}
-                  aria-current={isActive ? 'true' : undefined}
-                  className="flex h-8 items-center"
-                >
-                  <span
-                    className={cn(
-                      'relative block h-2 overflow-hidden rounded-full',
-                      'bg-white/30 transition-all duration-300',
-                      isActive ? 'w-16 sm:w-20' : 'w-8 sm:w-10',
-                    )}
-                  >
-                    {isActive && (
-                      <span
-                        className="absolute inset-y-0 left-0 rounded-full bg-white"
-                        style={{ width: `${progress}%` }}
-                      />
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
+            <span
+              className={cn(
+                'relative block h-2 overflow-hidden rounded-full',
+                'bg-white/30 transition-all duration-300',
+                isActive ? 'w-16 sm:w-20' : 'w-8 sm:w-10',
+              )}
+            >
+              {isActive && (
+                <span
+                  className="absolute inset-y-0 left-0 rounded-full bg-white"
+                  style={{ width: `${progress}%` }}
+                />
+              )}
+            </span>
+          </AppButton>
+        );
+      })}
+    </div>
+  </div>
+)}
     </section>
   );
 }

@@ -1,11 +1,8 @@
-
 import { useState } from 'react';
 import {
   UserRound,
   Globe,
   BriefcaseBusiness,
-  Lock,
-  UsersRound,
   Check,
   CircleAlert,
 } from 'lucide-react';
@@ -31,11 +28,8 @@ import type {
   ProfileVisibility,
 } from '../types/identity.types';
 
-import { cn } from '@/lib/utils';
 import { VisibilityControl } from '../../../components/common/visibilitycontrol';
 import { ColoredText } from '../../../components/common/coloredtext';
-
-
 
 export function IdentitySection({
   initialData,
@@ -99,16 +93,17 @@ export function IdentitySection({
         />
       }
       padding="md"
+      contentClassName="-mt-8 flex flex-col gap-4"
       footer={
         <ColoredText
-  variant={isDirty ? 'warning' : 'success'}
-  icon={<CircleAlert size={19} />}
-  text={
-    isDirty
-      ? 'Modifications non enregistrées'
-      : 'Toutes les modifications sont enregistrées'
-  }
-/>
+          variant={isDirty ? 'warning' : 'success'}
+          icon={<CircleAlert size={19} />}
+          text={
+            isDirty
+              ? 'Modifications non enregistrées'
+              : 'Toutes les modifications sont enregistrées'
+          }
+        />
       }
       footerAction={
         <AppButton
@@ -122,7 +117,6 @@ export function IdentitySection({
         />
       }
       footerClassName="bg-[#F8FAFC] dark:bg-[#182230]"
-      contentClassName="space-y-7"
     >
       {/* PHOTO */}
       <ImageUploadField
@@ -134,7 +128,7 @@ export function IdentitySection({
       />
 
       {/* FIRST NAME + LAST NAME */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <InputField
           id="firstName"
           label="Prénom"
@@ -187,66 +181,65 @@ export function IdentitySection({
       />
 
       {/* DESCRIPTION */}
-      <div className="space-y-3">
-  <TextareaField
-  id="description"
-  title="Description"
-  titleAction={
-    <VisibilityControl
-      value={descriptionVisibility}
-      onChange={setDescriptionVisibility}
-    />
-  }
-  value={formData.description}
-  onChange={(event) =>
-    updateField('description', event.target.value)
-  }
-  maxLength={600}
-  showCount
-  placeholder="Présentez-vous aux autres membres..."
-  containerClassName="gap-3"
-  textareaClassName="min-h-[145px]"
-/>
-</div>
+      <TextareaField
+        id="description"
+        title="Description"
+        titleAction={
+          <VisibilityControl
+            value={descriptionVisibility}
+            onChange={setDescriptionVisibility}
+          />
+        }
+        value={formData.description}
+        onChange={(event) =>
+          updateField('description', event.target.value)
+        }
+        maxLength={600}
+        showCount
+        placeholder="Présentez-vous aux autres membres..."
+        containerClassName="gap-3"
+        textareaClassName="min-h-[145px]"
+      />
 
       {/* LANGUAGES */}
-<MultiSelectField
-  title="Langues parlées"
-  titleAction={
-    <VisibilityControl
-  value={languagesVisibility}
-  onChange={setLanguagesVisibility}
-/>
-  }
-  options={languageOptions}
-  value={formData.languages}
-  onChange={(values) => updateField('languages', values)}
-  showCount={false}
-  showLimit={false}
-  optionsClassName="gap-2.5"
-  className="gap-3"
-/>
+      <MultiSelectField
+        title="Langues parlées"
+        titleAction={
+          <VisibilityControl
+            value={languagesVisibility}
+            onChange={setLanguagesVisibility}
+          />
+        }
+        options={languageOptions}
+        value={formData.languages}
+        onChange={(values) => updateField('languages', values)}
+        showCount={false}
+        showLimit={false}
+        optionsClassName="gap-2.5"
+        className="gap-3"
+      />
 
-<p className="text-sm text-[#64748B] dark:text-gray-400">
-  L’anglais manque ? Ajoutez-le : il compte dans la complétion.
-</p>
-     {/* SECTORS */}
-<MultiSelectField
-  title="Secteurs d’activité"
-  titleAction={
-    <VisibilityControl
-  value={sectorsVisibility}
-  onChange={setSectorsVisibility}
-/>
-  }
-  options={sectorOptions}
-  value={formData.sectors}
-  onChange={(values) => updateField('sectors', values)}
-  showCount={false}
-  showLimit={false}
-  optionsClassName="gap-2.5"
-  className="gap-3"
-/>
+      <p className="-mt-2 text-sm text-[#64748B] dark:text-gray-400">
+        L’anglais manque ? Ajoutez-le : il compte dans la complétion.
+      </p>
+
+      {/* SECTORS */}
+      <MultiSelectField
+        title="Secteurs d’activité"
+        titleAction={
+          <VisibilityControl
+            value={sectorsVisibility}
+            onChange={setSectorsVisibility}
+          />
+        }
+        options={sectorOptions}
+        value={formData.sectors}
+        onChange={(values) => updateField('sectors', values)}
+        showCount={false}
+        showLimit={false}
+        optionsClassName="gap-2.5"
+        className="gap-3"
+      />
     </DetailsCard>
   );
 }

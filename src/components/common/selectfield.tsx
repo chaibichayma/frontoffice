@@ -61,8 +61,8 @@ export function SelectField({
             <label
               htmlFor={id}
               className={cn(
-                'text-xl sm:text-2xl font-bold',
-                'text-[#344054] dark:text-gray-200',
+                'text-base font-semibold sm:text-lg',
+                'text-[#293B50] dark:text-gray-200',
                 labelClassName,
               )}
             >
@@ -70,7 +70,7 @@ export function SelectField({
 
               {required && (
                 <span
-                  className="ml-1 text-[#DC2626] dark:text-red-400"
+                  className="ml-1 text-red-600 dark:text-red-400"
                   aria-hidden="true"
                 >
                   *
@@ -80,8 +80,8 @@ export function SelectField({
           )}
 
           {visibilityLabel && (
-            <span className="inline-flex shrink-0 items-center gap-2 text-base sm:text-lg font-bold text-[#64748B] dark:text-gray-400">
-              <Globe size={19} />
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#64748B] dark:text-gray-400 sm:text-base">
+              <Globe size={15} strokeWidth={1.8} />
               {visibilityLabel}
             </span>
           )}
@@ -91,12 +91,13 @@ export function SelectField({
       {/* SELECT CONTAINER */}
       <div
         className={cn(
-          'relative flex min-w-0 items-center',
-          'min-h-[48px] sm:min-h-[60px]',
+          'relative flex min-h-[42px] min-w-0 items-center',
           'rounded-lg border',
           'bg-white dark:bg-[#1F2937]',
           'transition-all duration-200',
           'focus-within:ring-2',
+
+          'sm:min-h-[52px]',
 
           error
             ? [
@@ -117,9 +118,9 @@ export function SelectField({
           className,
         )}
       >
-        {/* OPTIONAL ICON */}
+        {/* ICON */}
         {icon && (
-          <span className="ml-4 flex shrink-0 items-center text-[#64748B] dark:text-gray-400 sm:ml-5">
+          <span className="ml-3 flex shrink-0 items-center text-[#64748B] dark:text-gray-400 sm:ml-4">
             {icon}
           </span>
         )}
@@ -138,15 +139,15 @@ export function SelectField({
                 : undefined
           }
           className={cn(
-            'min-h-[46px] w-full min-w-0 flex-1',
+            'h-[40px] min-w-0 w-full flex-1',
             'appearance-none border-0 bg-transparent',
-            'px-4 pr-10 outline-none ring-0',
-            'text-lg sm:text-xl font-semibold',
-            'text-[#344054]',
+            'px-3 pr-9 outline-none ring-0',
+            'text-base font-medium text-[#344054]',
             'focus:outline-none focus:ring-0',
             'dark:text-white',
+            'sm:h-[50px] sm:text-lg',
             'disabled:cursor-not-allowed',
-            icon && 'pl-3',
+            icon && 'pl-2',
             selectClassName,
           )}
         >
@@ -172,9 +173,9 @@ export function SelectField({
 
         {/* DROPDOWN ICON */}
         <ChevronDown
-          size={25}
+          size={20}
           strokeWidth={1.8}
-          className="pointer-events-none absolute right-4 shrink-0 text-[#64748B] dark:text-gray-400"
+          className="pointer-events-none absolute right-3 shrink-0 text-[#64748B] dark:text-gray-400"
         />
       </div>
 
@@ -182,7 +183,7 @@ export function SelectField({
       {note && (
         <p
           id={`${id}-note`}
-          className="text-base sm:text-lg font-semibold leading-relaxed text-[#64748B] dark:text-gray-400"
+          className="text-sm font-medium leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-base"
         >
           {note}
         </p>
@@ -193,7 +194,7 @@ export function SelectField({
         <p
           id={`${id}-error`}
           role="alert"
-          className="text-base sm:text-lg font-semibold text-red-600 dark:text-red-400"
+          className="text-sm font-medium text-red-600 dark:text-red-400 sm:text-base"
         >
           {error}
         </p>

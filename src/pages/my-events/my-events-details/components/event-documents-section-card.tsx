@@ -1,4 +1,3 @@
-
 import { Download, FileText } from 'lucide-react';
 
 import type { EventDocument } from '../types/event-detail.types';
@@ -17,25 +16,21 @@ export function EventDocumentsSection({
   return (
     <WhiteCard
       padding="lg"
-      showHeader={false}
-      contentClassName="!px-5 !pb-6 !pt-8 sm:!px-6 sm:!pb-7 sm:!pt-9 lg:!px-7"
-    >
-      {/* HEADER */}
-      <div className="mb-6 flex items-center gap-3">
+      className="border-[#E1E6F0] dark:border-gray-700"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0"
+      title="Documents"
+      icon={
         <Download
           size={27}
           strokeWidth={2}
-          className="shrink-0 text-[#356A9A] dark:text-blue-400"
+          className="text-[#356A9A] dark:text-blue-400"
         />
-
-        <h2 className="text-2xl font-bold text-[#293B70] dark:text-white sm:text-3xl">
-          Documents
-        </h2>
-      </div>
-
+      }
+    >
       {/* DOCUMENTS LIST */}
       {documents.length === 0 ? (
-        <p className="text-base font-medium text-[#64748B] dark:text-gray-400">
+        <p className="text-sm font-medium text-[#64748B] dark:text-gray-400">
           Aucun document disponible pour le moment.
         </p>
       ) : (
@@ -60,10 +55,6 @@ export function EventDocumentsSection({
               onAction={() => {
                 window.open(document.fileUrl, '_blank');
               }}
-              className="!min-h-0 !flex-row !items-center !gap-3 !rounded-2xl !p-3 sm:!gap-4 sm:!p-4"
-              titleClassName="!text-lg sm:!text-xl"
-              subtitleClassName="!mt-1 !text-base sm:!text-lg"
-              actionClassName="!min-h-[52px] !px-4 sm:!px-5"
             />
           ))}
         </div>

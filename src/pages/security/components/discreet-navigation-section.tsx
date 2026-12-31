@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Eye } from 'lucide-react';
 
@@ -27,12 +28,13 @@ export function DiscreetNavigationSection({
       title={data.title}
       icon={
         <Eye
-          size={26}
+          size={24}
           className="text-[#29346F] dark:text-blue-400"
         />
       }
-      padding="lg"
-      contentClassName="space-y-4"
+      padding="md"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0 !space-y-3"
     >
       <ToggleField
         id="discreet-navigation"

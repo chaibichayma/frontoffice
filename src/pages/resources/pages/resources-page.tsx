@@ -49,17 +49,6 @@ export function ResourcesPage() {
           <PageHeader
             title={data.title}
             description={data.description}
-            className="mb-5 sm:mb-6 lg:mb-7"
-            titleClassName={cn(
-              'text-3xl font-extrabold leading-tight',
-              'text-[#171F45] dark:text-white',
-              'sm:text-4xl lg:text-5xl',
-            )}
-            descriptionClassName={cn(
-              'mt-2 text-base font-medium leading-relaxed',
-              'text-[#52617D] dark:text-gray-300',
-              'sm:mt-3 sm:text-lg lg:text-xl',
-            )}
           />
 
           {/* RESULTS COUNT + SORT */}
@@ -80,9 +69,6 @@ export function ResourcesPage() {
                 options={data.sortOptions}
                 icon={<List size={20} strokeWidth={2} />}
                 placeholder="Trier par"
-                containerClassName="gap-0"
-                className="min-h-[48px] sm:min-h-[52px] lg:min-h-[60px]"
-                selectClassName="text-base font-medium sm:text-lg"
               />
             </div>
           </div>

@@ -1,3 +1,4 @@
+
 import { ShieldCheck } from 'lucide-react';
 
 import { WhiteCard } from '../../../components/common/whitecard';
@@ -19,19 +20,20 @@ export function PersonalDataInfoSection({
       title={data.title}
       icon={
         <ShieldCheck
-          size={24}
+          size={23}
           className="text-[#29346F] dark:text-blue-400"
         />
       }
-      padding="lg"
-      contentClassName="pt-2"
+      padding="md"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {data.items.map((item) => (
           <MemberCard
             key={item.id}
             title={
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 <span className="shrink-0 text-[#29346F] dark:text-blue-400">
                   {item.icon}
                 </span>
@@ -39,21 +41,17 @@ export function PersonalDataInfoSection({
               </div>
             }
             description={item.description}
-            className="!min-h-0 !justify-start !rounded-xl !p-4 sm:!p-5"
-            titleClassName="text-lg sm:text-xl"
           />
         ))}
       </div>
 
-      <div className="mt-4">
+      <div className="mt-3">
         <AppButton
           variant="link"
+          label={data.privacyPolicyLabel}
           size="md"
           onClick={onOpenPrivacyPolicy}
-          className="!h-auto !whitespace-normal !text-left"
-        >
-          {data.privacyPolicyLabel}
-        </AppButton>
+        />
       </div>
     </WhiteCard>
   );

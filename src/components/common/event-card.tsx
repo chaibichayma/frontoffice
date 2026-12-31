@@ -30,11 +30,8 @@ interface EventCardInfo {
 interface EventCardProps {
   image: string;
   imageAlt?: string;
+  description?: string;
 
-  day: string | number;
-  month: string;
-
-  showDateBadge?: boolean;
   showButton?: boolean;
 
   imageStatus?: EventCardBadge;
@@ -58,11 +55,9 @@ interface EventCardProps {
 export function EventCard({
   image,
   imageAlt = '',
-  day,
-  month,
-  showDateBadge = true,
   showButton = true,
   imageStatus,
+  description,
   status,
   format,
   title,
@@ -101,30 +96,7 @@ export function EventCard({
           className="size-full object-cover"
         />
 
-        {/* DATE BADGE + STATUS */}
-        {(showDateBadge || imageStatus) && (
-          <div className="absolute left-4 top-4 flex flex-col items-center overflow-hidden rounded-xl shadow-md">
-            {showDateBadge && (
-              <DateBadge
-                day={day}
-                month={month}
-                variant="light"
-                size="md"
-                className="rounded-none"
-              />
-            )}
-
-            {imageStatus && (
-              <StatusBadge
-                variant={imageStatus.variant}
-                size="sm"
-                className="w-full justify-center rounded-none px-2"
-              >
-                {imageStatus.label}
-              </StatusBadge>
-            )}
-          </div>
-        )}
+        
       </div>
 
       {/* CARD CONTENT */}
@@ -173,10 +145,17 @@ export function EventCard({
               message={item.message}
               className="gap-3 text-base sm:text-lg"
               iconClassName="text-[#667085] dark:text-gray-400"
-              textClassName="text-[#52617D] dark:text-gray-300"
+              textClassName="font-semibold text-[#52617D] dark:text-gray-300"
             />
           ))}
         </div>
+
+        {/* DESCRIPTION */}
+{description && (
+  <p className="mb-4 text-base font-normal leading-relaxed text-[#52617D] dark:text-gray-300 sm:text-lg">
+    {description}
+  </p>
+)}
 
         {/* BUTTON */}
         {showButton && (

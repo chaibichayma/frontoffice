@@ -34,32 +34,27 @@ export function MySpaceSection({
 
       {/* NEXT APPOINTMENT */}
       <WhiteCard
-        padding="md"
-        className="border-[#E1E6F0] dark:border-gray-700"
-        headerClassName="!pb-3"
-        contentClassName="!pt-0"
-        title={
-          <div className="flex items-center gap-3">
-            <Clock3
-              size={25}
-              className="shrink-0 text-[#781D1D] dark:text-[#C47A7A]"
-            />
-            <span>Prochain rendez-vous</span>
-          </div>
-        }
-        action={
-          <AppButton
-            variant="link"
-            size="lg"
-            icon={<ChevronRight size={21} />}
-            iconPosition="right"
-            onClick={onOpenAgenda}
-            className="!text-lg sm:!text-xl"
-          >
-            Mon agenda
-          </AppButton>
-        }
-      >
+  padding="md"
+  title="Prochain rendez-vous"
+  icon={
+    <Clock3
+      size={25}
+      className="text-[#781D1D] dark:text-[#C47A7A]"
+    />
+  }
+  headerClassName="!pb-3"
+  contentClassName="!pt-0"
+  action={
+    <AppButton
+      variant="link"
+      label="Mon agenda"
+      size="lg"
+      icon={<ChevronRight size={21} />}
+      iconPosition="right"
+      onClick={onOpenAgenda}
+    />
+  }
+>
         {/* NEXT APPOINTMENT DETAILS */}
         <PersonAppointmentRow
           name={data.nextAppointment.name}
@@ -68,16 +63,6 @@ export function MySpaceSection({
           initials={data.nextAppointment.initials}
           actionLabel={data.nextAppointment.detailLabel}
           onActionClick={onOpenAppointment}
-          className="!rounded-xl"
-          nameClassName="!text-lg sm:!text-xl"
-          descriptionClassName="!text-base sm:!text-lg !font-medium"
-          actionClassName="
-            !text-lg sm:!text-xl
-            !text-[#52617D] dark:!text-gray-200
-            !border !border-[#CBD2DF]
-            !rounded-lg !px-4 !py-2
-            hover:!bg-gray-50 dark:hover:!bg-gray-700
-          "
         />
 
         {/* APPOINTMENT STATISTICS */}
@@ -85,28 +70,22 @@ export function MySpaceSection({
           <NumberTitle
             number={data.confirmedAppointments}
             title="confirmés"
-            numberClassName="!text-2xl sm:!text-3xl"
-            titleClassName="!text-base sm:!text-lg !font-medium"
           />
 
           <NumberTitle
             number={data.pendingAppointments}
             title="en attente"
-            numberClassName="!text-2xl sm:!text-3xl"
-            titleClassName="!text-base sm:!text-lg !font-medium"
           />
 
           <NumberTitle
             number={data.availableSlots}
             title="créneaux libres"
-            numberClassName="!text-2xl sm:!text-3xl"
-            titleClassName="!text-base sm:!text-lg !font-medium"
           />
         </div>
       </WhiteCard>
 
       {/* TWO-COLUMN LAYOUT */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-6 items-start">
 
         {/* LEFT COLUMN */}
         <div className="min-w-0 space-y-6">

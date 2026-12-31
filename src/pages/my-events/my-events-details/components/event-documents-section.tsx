@@ -68,15 +68,6 @@ export function EventDocumentsSection({
             actionVariant="link"
             actionSize="lg"
             onAction={() => onDownload?.(document.id)}
-            className="
-              !min-h-0 !flex-row !items-center !gap-3
-              !rounded-xl !p-3 sm:!p-4
-              [&>div:first-child]:flex-1
-              [&>div:first-child]:min-w-0
-            "
-            titleClassName="!text-lg sm:!text-xl"
-            subtitleClassName="!text-base sm:!text-lg"
-            actionClassName="!mt-0 !shrink-0 !text-base sm:!text-lg"
           />
         ))}
 

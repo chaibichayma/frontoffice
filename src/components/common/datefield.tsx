@@ -66,8 +66,8 @@ export function DateField({
       <div
         className={cn(
           'flex min-w-0 items-center',
-          'min-h-[48px] sm:min-h-[64px]',
-          'rounded-lg border',
+          'min-h-[42px] sm:min-h-[52px]',
+          'rounded-md border',
           'bg-white dark:bg-[#1F2937]',
           'transition-all duration-200',
           'focus-within:ring-2',
@@ -93,7 +93,7 @@ export function DateField({
       >
         {/* LEFT ICON */}
         <span className="ml-4 flex shrink-0 items-center text-[#64748B] dark:text-gray-400 sm:ml-5">
-          {icon ?? <CalendarDays size={21} strokeWidth={1.8} />}
+          {icon ?? <CalendarDays size={19} strokeWidth={1.7} />}
         </span>
 
         {/* INPUT */}
@@ -112,7 +112,7 @@ export function DateField({
                 : undefined
           }
           className={cn(
-            'min-h-[46px] min-w-0 w-full flex-1',
+            'h-full min-w-0 w-full flex-1',
             'border-0 bg-transparent',
             'px-3 sm:px-4',
             'text-base sm:text-lg font-semibold',

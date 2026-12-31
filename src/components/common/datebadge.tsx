@@ -17,9 +17,9 @@ const variantClasses = {
 };
 
 const sizeClasses = {
-  sm: 'size-[56px] rounded-lg',
-  md: 'size-[72px] sm:size-[78px] rounded-xl',
-  lg: 'size-[84px] sm:size-[90px] rounded-xl',
+  sm: '!h-[30px] !w-[30px] rounded-md',
+  md: '!h-[38px] !w-[38px] rounded-lg',
+  lg: '!h-[70px] !w-[70px] rounded-lg',
 };
 
 export function DateBadge({
@@ -44,9 +44,10 @@ export function DateBadge({
         {day}
       </span>
 
-      <span className="mt-0.5 text-sm sm:text-base font-bold tracking-wide">
-        {month}
-      </span>
+      <div className="mt-0.5 flex items-center justify-center text-sm sm:text-base font-bold tracking-wide">
+  <span>{month.replace(/\.$/, '')}</span>
+  <span className="ml-[1px]">.</span>
+</div>
     </div>
   );
 }

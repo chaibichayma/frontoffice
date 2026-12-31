@@ -42,8 +42,6 @@ export function EventDescriptionSection({
               key={`${data.id}-${index}`}
               icon={null}
               message={paragraph}
-              className="!items-start !gap-0"
-              textClassName="!text-base !font-medium !leading-[1.8] sm:!text-lg lg:!text-xl"
             />
           ))}
         </div>

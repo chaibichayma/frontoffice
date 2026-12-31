@@ -36,13 +36,11 @@ export function AdministrationPage({
         actions={
           <AppButton
             variant="outline"
+            label="Voir la fiche publique"
             size="md"
             icon={<Eye size={21} />}
             onClick={onOpenPublicProfile}
-            className="shrink-0"
-          >
-            Voir la fiche publique
-          </AppButton>
+          />
         }
       />
 

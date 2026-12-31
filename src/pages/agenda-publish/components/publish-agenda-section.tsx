@@ -35,6 +35,7 @@ import type {
   PublishAgendaFormData,
   PublishAgendaSectionProps,
 } from '../types/publish-agenda.types';
+import { CheckboxField } from '../../../components/common/checkbox-field';
 
 export function PublishAgendaSection({
   onSubmit,
@@ -80,7 +81,6 @@ export function PublishAgendaSection({
               <InfoBanner
                 icon={<Globe size={18} />}
                 message={publishAgendaData.reviewMessage}
-                className="text-base sm:text-lg"
               />
 
               <div className="flex flex-wrap items-center gap-3">
@@ -111,7 +111,6 @@ export function PublishAgendaSection({
               optional={false}
               maxSizeMB={8}
               onFileChange={(file) => updateField('banner', file)}
-              className="sm:flex-col sm:items-stretch"
             />
             <StatusBadge variant="warning" size="sm">
               Image obligatoire
@@ -194,24 +193,12 @@ export function PublishAgendaSection({
             />
           </div>
 
-          {/* ONLINE EVENT */}
-          <label className="flex cursor-pointer items-start gap-3 text-base sm:text-lg font-semibold text-[#52617D] dark:text-gray-300">
-            <input
-              type="checkbox"
-              checked={formData.isOnline}
-              onChange={(event) =>
-                updateField('isOnline', event.target.checked)
-              }
-              className="mt-1 size-5 shrink-0 accent-[#29346F]"
-            />
-            <span>
-              <strong className="text-[#344054] dark:text-white">
-                Événement en ligne
-              </strong>
-              {' '} : le lieu devient facultatif et la fiche affiche
-              « En ligne ».
-            </span>
-          </label>
+          <CheckboxField
+  label="Événement en ligne : le lieu devient facultatif et la fiche affiche « En ligne »."
+  checked={formData.isOnline}
+  onChange={(checked) => updateField('isOnline', checked)}
+  labelClassName="whitespace-normal leading-relaxed"
+/>
 
           {/* LOCATION AND COUNTRY */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

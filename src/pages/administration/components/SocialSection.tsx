@@ -1,7 +1,5 @@
-import {
-  useState,
-  type ReactNode,
-} from 'react';
+
+import { useState } from 'react';
 
 import {
   Phone,
@@ -12,15 +10,13 @@ import {
   Link2,
   CheckCircle2,
   Check,
-  FileType,
 } from 'lucide-react';
-
-
 
 import type {
   SocialFormData,
   SocialSectionProps,
 } from '../types/social.types';
+
 import { InputField } from '../../../components/common/inputfield';
 import { VisibilityControl } from '../../../components/common/visibilitycontrol';
 import { DetailsCard } from '../../../components/common/detailscard';
@@ -52,64 +48,6 @@ export function SocialSection({
     setSavedMessage('Modifications enregistrées');
   };
 
-  const field = (
-    id: string,
-    label: string,
-    fieldName: keyof SocialFormData,
-    icon: ReactNode,
-    options?: {
-      type?: string;
-      required?: boolean;
-      note?: string;
-      placeholder?: string;
-      visibility?: ReactNode;
-    },
-  ) => (
-    <div className="flex min-w-0 flex-col gap-2">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <label
-          htmlFor={id}
-          className="text-xl sm:text-2xl font-bold text-[#344054] dark:text-gray-200"
-        >
-          {label}
-          {options?.required && (
-            <span className="ml-1 text-red-600">*</span>
-          )}
-        </label>
-
-        {options?.visibility}
-      </div>
-
-      <InputField
-        id={id}
-        type={options?.type ?? 'text'}
-        value={String(value[fieldName] ?? '')}
-        onChange={(event) =>
-          updateField(
-            fieldName,
-            event.target.value as SocialFormData[typeof fieldName],
-          )
-        }
-        icon={icon}
-        placeholder={options?.placeholder}
-        note={options?.note}
-        required={options?.required}
-      />
-    </div>
-  );
-
-  const visibility = (
-    fieldName: 'websiteVisibility' | 'addressVisibility',
-  ) => (
-    <VisibilityControl
-      value={value[fieldName]}
-      onChange={(nextValue) =>
-        updateField(fieldName, nextValue)
-      }
-      className="w-fit"
-    />
-  );
-
   return (
     <DetailsCard
       title="Coordonnées, documents et réseaux sociaux"
@@ -121,13 +59,13 @@ export function SocialSection({
         />
       }
       padding="md"
-      contentClassName="flex flex-col gap-8"
+      headerClassName="!pb-4"
+      contentClassName="flex flex-col gap-6 sm:gap-7"
       footer={
         <ColoredText
           variant="success"
           icon={<CheckCircle2 size={20} />}
           size="md"
-          textClassName="font-semibold"
           text={savedMessage}
         />
       }
@@ -143,87 +81,119 @@ export function SocialSection({
     >
       {/* COORDONNÉES */}
 
-      <div className="grid grid-cols-1 gap-x-5 gap-y-7 lg:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-6 lg:grid-cols-2">
 
-        {field(
-          'website',
-          'Site web',
-          'website',
-          <Globe size={21} />,
-          {
-            type: 'url',
-            visibility: visibility('websiteVisibility'),
-            placeholder: 'https://...',
-          },
-        )}
+        {/* SITE WEB */}
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+            <label
+              htmlFor="website"
+              className="text-base font-semibold text-[#202B45] dark:text-gray-200 sm:text-lg"
+            >
+              Site web
+            </label>
 
-        {field(
-          'email',
-          'Email de contact',
-          'email',
-          <Mail size={21} />,
-          {
-            type: 'email',
-            note: 'Jamais affiché : les membres connectés ont un bouton « Écrire un email ». Illisible pour les robots.',
-          },
-        )}
+            <VisibilityControl
+              value={value.websiteVisibility}
+              onChange={(visibility) =>
+                updateField('websiteVisibility', visibility)
+              }
+            />
+          </div>
 
-        {field(
-          'phone',
-          'Téléphone',
-          'phone',
-          <Phone size={21} />,
-          {
-            type: 'tel',
-            required: true,
-            visibility: (
-              <span className="text-base sm:text-lg font-bold text-[#64748B] dark:text-gray-400">
-                <Globe size={18} className="mr-2 inline" />
-                Membres connectés
-              </span>
-            ),
-          },
-        )}
+          <InputField
+            id="website"
+            type="url"
+            value={value.website}
+            onChange={(event) =>
+              updateField('website', event.target.value)
+            }
+            icon={<Globe size={21} />}
+            placeholder="https://..."
+          />
+        </div>
 
-        {field(
-          'address',
-          'Adresse',
-          'address',
-          <MapPin size={21} />,
-          {
-            visibility: visibility('addressVisibility'),
-          },
-        )}
+        {/* EMAIL */}
+        <InputField
+          id="email"
+          label="Email de contact"
+          type="email"
+          value={value.email}
+          onChange={(event) =>
+            updateField('email', event.target.value)
+          }
+          icon={<Mail size={21} />}
+          note="Jamais affiché : les membres connectés ont un bouton « Écrire un email ». Illisible pour les robots."
+        />
 
-        {field(
-          'registrationNumber',
-          'Numéro d’immatriculation',
-          'registrationNumber',
-          <FileText size={21} />,
-          {
-            note: 'Jamais affiché. Le modifier suspend le badge « Vérifié » le temps d’un nouveau contrôle.',
-            visibility: (
-              <span className="text-base sm:text-lg font-bold text-[#64748B] dark:text-gray-400">
-                <Globe size={18} className="mr-2 inline" />
-                Privé · sert à la vérification
-              </span>
-            ),
-          },
-        )}
+        {/* TÉLÉPHONE */}
+        <InputField
+          id="phone"
+          label="Téléphone"
+          type="tel"
+          required
+          value={value.phone}
+          onChange={(event) =>
+            updateField('phone', event.target.value)
+          }
+          icon={<Phone size={21} />}
+          visibilityLabel="Membres connectés"
+        />
+
+        {/* ADRESSE */}
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+            <label
+              htmlFor="address"
+              className="text-base font-semibold text-[#202B45] dark:text-gray-200 sm:text-lg"
+            >
+              Adresse
+            </label>
+
+            <VisibilityControl
+              value={value.addressVisibility}
+              onChange={(visibility) =>
+                updateField('addressVisibility', visibility)
+              }
+            />
+          </div>
+
+          <InputField
+            id="address"
+            value={value.address}
+            onChange={(event) =>
+              updateField('address', event.target.value)
+            }
+            icon={<MapPin size={21} />}
+            placeholder="Adresse de la structure"
+          />
+        </div>
+
+        {/* NUMÉRO D'IMMATRICULATION */}
+        <InputField
+          id="registrationNumber"
+          label="Numéro d’immatriculation"
+          value={value.registrationNumber}
+          onChange={(event) =>
+            updateField('registrationNumber', event.target.value)
+          }
+          icon={<FileText size={21} />}
+          visibilityLabel="Privé · sert à la vérification"
+          note="Jamais affiché. Le modifier suspend le badge « Vérifié » le temps d’un nouveau contrôle."
+        />
+
       </div>
 
       {/* BROCHURE */}
 
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-xl sm:text-2xl font-bold text-[#344054] dark:text-gray-200">
+          <h3 className="text-base font-semibold text-[#202B45] dark:text-gray-200 sm:text-lg">
             Brochure
           </h3>
 
-          <span className="text-base sm:text-lg font-bold text-[#64748B] dark:text-gray-400">
-            <span className="mr-2 inline-flex">
-              <Globe size={18} />
-            </span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#64748B] dark:text-gray-400 sm:text-sm">
+            <Globe size={15} />
             Membres connectés
           </span>
         </div>
@@ -234,71 +204,62 @@ export function SocialSection({
           description={`${value.brochureSize} · ${value.brochureDate}`}
           actionLabel="Remplacer"
           onActionClick={() => {
-            // À connecter avec ton champ de téléversement de fichier.
+            // À connecter avec le champ de téléversement.
           }}
-          className="rounded-xl border-[#E1E6F0] px-4 py-4"
-          avatarClassName="size-12 rounded-lg"
-          actionClassName="text-[#356A9A]"
+          className="rounded-xl border-[#E1E6F0] px-3 py-3 sm:px-4 sm:py-3.5"
+          avatarClassName="size-10 rounded-lg sm:size-11"
+          actionClassName="text-sm font-semibold text-[#356A9A] sm:text-base"
         />
       </div>
 
       {/* RÉSEAUX SOCIAUX */}
 
-      <div className="flex flex-col gap-6">
-        <h3 className="text-xl sm:text-2xl font-bold text-[#344054] dark:text-gray-200">
+      <div className="flex min-w-0 flex-col gap-4">
+        <h3 className="text-base font-semibold text-[#202B45] dark:text-gray-200 sm:text-lg">
           Réseaux sociaux
         </h3>
 
-        {field(
-          'facebook',
-          'Facebook',
-          'facebook',
-          <Link2 size={21} />,
-          {
-            type: 'url',
-            visibility: (
-              <span className="text-base sm:text-lg font-bold text-[#64748B] dark:text-gray-400">
-                <Globe size={18} className="mr-2 inline" />
-                Membres connectés
-              </span>
-            ),
-            placeholder: 'https://www.facebook.com/...',
-          },
-        )}
+        {/* FACEBOOK */}
+        <InputField
+          id="facebook"
+          label="Facebook"
+          type="url"
+          value={value.facebook}
+          onChange={(event) =>
+            updateField('facebook', event.target.value)
+          }
+          icon={<Link2 size={21} />}
+          visibilityLabel="Membres connectés"
+          placeholder="https://www.facebook.com/..."
+        />
 
-        {field(
-          'linkedin',
-          'LinkedIn',
-          'linkedin',
-          <Link2 size={21} />,
-          {
-            type: 'url',
-            visibility: (
-              <span className="text-base sm:text-lg font-bold text-[#64748B] dark:text-gray-400">
-                <Globe size={18} className="mr-2 inline" />
-                Membres connectés
-              </span>
-            ),
-            placeholder: 'https://www.linkedin.com/...',
-          },
-        )}
+        {/* LINKEDIN */}
+        <InputField
+          id="linkedin"
+          label="LinkedIn"
+          type="url"
+          value={value.linkedin}
+          onChange={(event) =>
+            updateField('linkedin', event.target.value)
+          }
+          icon={<Link2 size={21} />}
+          visibilityLabel="Membres connectés"
+          placeholder="https://www.linkedin.com/..."
+        />
 
-        {field(
-          'x',
-          'X',
-          'x',
-          <Link2 size={21} />,
-          {
-            type: 'url',
-            visibility: (
-              <span className="text-base sm:text-lg font-bold text-[#64748B] dark:text-gray-400">
-                <Globe size={18} className="mr-2 inline" />
-                Membres connectés
-              </span>
-            ),
-            placeholder: 'https://x.com/...',
-          },
-        )}
+        {/* X */}
+        <InputField
+          id="x"
+          label="X"
+          type="url"
+          value={value.x}
+          onChange={(event) =>
+            updateField('x', event.target.value)
+          }
+          icon={<Link2 size={21} />}
+          visibilityLabel="Membres connectés"
+          placeholder="https://x.com/..."
+        />
       </div>
     </DetailsCard>
   );

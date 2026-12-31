@@ -1,7 +1,7 @@
+
 import { Mail, Pencil, Info } from 'lucide-react';
 
 import { WhiteCard } from '../../../components/common/whitecard';
-import { HistorySection } from '../../../components/common/historysection';
 import { AppButton } from '../../../components/common/appbutton';
 import { InfoBanner } from '../../../components/common/infobanner';
 
@@ -15,50 +15,46 @@ export function LoginEmailSection({
 }: LoginEmailSectionProps) {
   return (
     <WhiteCard
-      showHeader={false}
-      padding="lg"
-      contentClassName="!pt-5"
+      title={data.title}
+      icon={
+        <Mail
+          size={24}
+          className="text-[#29346F] dark:text-blue-400"
+        />
+      }
+      padding="md"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0"
     >
-      <HistorySection
-        title={
-          <div className="flex items-center gap-3">
-            <Mail
-              size={25}
-              className="shrink-0 text-[#29346F] dark:text-blue-400"
-            />
-            <span>{data.title}</span>
-          </div>
-        }
-        description={
-          <span className="text-lg sm:text-xl font-medium">
-            <span className="font-bold text-[#29346F] dark:text-blue-400">
-  {data.email}
-</span>
-            <span className="block mt-1 text-[#64748B] dark:text-gray-400">
-              {data.description}
-            </span>
-          </span>
-        }
-        action={
+      <div className="flex min-w-0 flex-col gap-4">
+        {/* EMAIL AND DESCRIPTION */}
+        <div className="min-w-0">
+          <p className="break-words text-base font-bold leading-relaxed text-[#29346F] dark:text-blue-400 sm:text-lg">
+            {data.email}
+          </p>
+
+          <p className="mt-1 text-base font-normal leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-lg">
+            {data.description}
+          </p>
+        </div>
+
+        {/* CHANGE EMAIL BUTTON */}
+        <div>
           <AppButton
             variant="outline"
+            label={data.buttonLabel}
             size="lg"
             icon={<Pencil size={19} />}
             onClick={onChangeEmail}
-          >
-            {data.buttonLabel}
-          </AppButton>
-        }
-        divider={false}
-        gap="none"
-        headerClassName="pb-5"
-      >
+          />
+        </div>
+
+        {/* INFORMATION */}
         <InfoBanner
           message={data.info}
-          icon={<Info size={20} />}
-          className="items-start"
+          icon={<Info size={18} />}
         />
-      </HistorySection>
+      </div>
     </WhiteCard>
   );
 }

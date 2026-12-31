@@ -33,16 +33,13 @@ export function RecentExpertsSection({
         <PageHeader
           title={data.title}
           description={data.description}
-          className="mb-8"
           actions={
             <AppButton
               to={data.buttonTo}
+              label={data.buttonLabel}
               variant="outline"
               size="lg"
-              className="!min-h-[52px]"
-            >
-              {data.buttonLabel}
-            </AppButton>
+            />
           }
         />
 

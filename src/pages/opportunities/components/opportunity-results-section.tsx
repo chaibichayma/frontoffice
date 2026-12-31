@@ -100,6 +100,8 @@ export function OpportunityResultSection({
               key={item.id}
               countdown={item.countdown}
               closingDate={item.closingDate}
+              closingYear={item.closingYear}
+              etat={item.etat}
               closingLabel={item.closingLabel}
               urgency={item.urgency}
               category={item.category}
@@ -107,17 +109,6 @@ export function OpportunityResultSection({
               categoryIcon={item.categoryIcon}
               title={item.title}
               to={item.to}
-              className={cn(
-                'min-h-[180px]',
-                item.isClosed && 'opacity-75',
-              )}
-              dateClassName={
-                item.isClosed
-                  ? '!bg-[#EEF0F4] !text-[#858D9B] dark:!bg-gray-800 dark:!text-gray-400'
-                  : item.urgency === 'warning'
-                    ? '!bg-[#FCEBEC] !text-[#8B1725] dark:!bg-red-950 dark:!text-red-300'
-                    : ''
-              }
               metaItems={[
                 <span
                   key="company"
@@ -212,7 +203,6 @@ export function OpportunityResultSection({
               )
             }
             icon={<Plus size={21} />}
-            className="min-w-[220px] justify-center border-[#C8CED9] px-6 py-3 text-base font-semibold text-[#52617D] hover:bg-white dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 sm:text-lg"
           >
             {data.loadMoreLabel}
           </AppButton>

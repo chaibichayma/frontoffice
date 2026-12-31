@@ -19,7 +19,6 @@ interface PersonAppointmentRowProps {
   className?: string;
   nameClassName?: string;
   descriptionClassName?: string;
-
   avatarClassName?: string;
   actionClassName?: string;
 
@@ -49,7 +48,7 @@ export function PersonAppointmentRow({
       className="size-full rounded-full object-cover"
     />
   ) : initials ? (
-    <span className="text-lg sm:text-xl font-bold text-[#52617D] dark:text-gray-200">
+    <span className="text-base font-semibold text-[#52617D] dark:text-gray-200">
       {initials}
     </span>
   ) : (
@@ -62,10 +61,12 @@ export function PersonAppointmentRow({
   );
 
   const actionClasses = cn(
-    'shrink-0 text-lg sm:text-xl font-bold',
+    'shrink-0 whitespace-nowrap',
+    'text-base font-semibold sm:text-lg',
     'text-[#356A9A] hover:text-[#29346F]',
     'dark:text-blue-400 dark:hover:text-blue-300',
-    'transition-colors',
+    'transition-colors duration-200',
+    'focus-visible:outline-none focus-visible:underline',
     actionClassName,
   );
 
@@ -74,18 +75,19 @@ export function PersonAppointmentRow({
       className={cn(
         'flex w-full min-w-0 items-center gap-3 sm:gap-4',
         'rounded-xl border border-[#E1E6F0]',
-        'bg-white dark:bg-[#1F2937]',
-        'px-3 py-3 sm:px-4',
-        'transition-colors',
+        'bg-[#FCFDFE] dark:border-gray-700 dark:bg-[#1F2937]',
+        'px-3 py-3 sm:px-4 sm:py-3.5',
+        'transition-colors duration-200',
         className,
       )}
     >
       {/* AVATAR */}
       <div
         className={cn(
-          'flex size-10 sm:size-11 shrink-0',
-          'items-center justify-center overflow-hidden',
-          'rounded-full bg-[#EEF1F6] dark:bg-gray-700',
+          'flex size-10 shrink-0 items-center justify-center',
+          'overflow-hidden rounded-full',
+          'bg-[#EEF1F6] dark:bg-gray-700',
+          'sm:size-11',
           avatarClassName,
         )}
       >
@@ -96,8 +98,8 @@ export function PersonAppointmentRow({
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span
           className={cn(
-            'truncate text-lg sm:text-xl lg:text-2xl font-bold',
-            'text-[#171F45] dark:text-white',
+            'truncate text-base font-bold sm:text-lg',
+            'leading-snug text-[#171F45] dark:text-white',
             nameClassName,
           )}
         >
@@ -107,7 +109,7 @@ export function PersonAppointmentRow({
         {description && (
           <div
             className={cn(
-              'text-base sm:text-lg lg:text-xl font-semibold',
+              'text-sm font-medium sm:text-base',
               'leading-relaxed text-[#64748B] dark:text-gray-400',
               descriptionClassName,
             )}
@@ -120,27 +122,26 @@ export function PersonAppointmentRow({
       </div>
 
       {/* ACTION */}
-      {/* ACTION */}
-{action ? (
-  <div className="shrink-0">
-    {action}
-  </div>
-) : (
-  actionLabel &&
-  (actionTo ? (
-    <Link to={actionTo} className={actionClasses}>
-      {actionLabel}
-    </Link>
-  ) : (
-    <button
-      type="button"
-      onClick={onActionClick}
-      className={actionClasses}
-    >
-      {actionLabel}
-    </button>
-  ))
-)}
+      {action ? (
+        <div className="shrink-0">
+          {action}
+        </div>
+      ) : (
+        actionLabel &&
+        (actionTo ? (
+          <Link to={actionTo} className={actionClasses}>
+            {actionLabel}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={onActionClick}
+            className={actionClasses}
+          >
+            {actionLabel}
+          </button>
+        ))
+      )}
     </div>
   );
 }

@@ -61,7 +61,6 @@ export function EventDetailsSection({
               month={data.month}
               variant="primary"
               size="lg"
-              className="!size-[72px] sm:!size-[80px]"
             />
 
             <div className="min-w-0 space-y-3">
@@ -73,11 +72,11 @@ export function EventDetailsSection({
               {/* DATE + LOCATION */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
 
-                <IconText icon={<CalendarDays size={19} />}>
+                <IconText icon={<CalendarDays size={17} />}>
                   {data.date}
                 </IconText>
 
-                <IconText icon={<MapPin size={19} />}>
+                <IconText icon={<MapPin size={17} />}>
                   {data.location}
                 </IconText>
 
@@ -86,7 +85,7 @@ export function EventDetailsSection({
               {/* FORMAT + STATUS */}
               <div className="flex flex-wrap items-center gap-4">
 
-                <IconText icon={<Monitor size={19} />}>
+                <IconText icon={<Monitor size={17} />}>
                   {data.format}
                 </IconText>
 
@@ -106,14 +105,11 @@ export function EventDetailsSection({
           <div className="shrink-0">
             <AppButton
               variant="secondary"
+              label={data.appointmentLabel}
               size="lg"
               icon={<Handshake size={20} />}
               onClick={onTakeAppointment}
-              fullWidth
-              className="lg:!w-auto"
-            >
-              {data.appointmentLabel}
-            </AppButton>
+            />
           </div>
 
         </div>
@@ -123,8 +119,6 @@ export function EventDetailsSection({
           items={data.tabs}
           value={selectedTab}
           onChange={handleTabChange}
-          fullWidth
-          className="lg:w-fit"
         />
 
       </div>

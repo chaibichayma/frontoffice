@@ -1,6 +1,5 @@
 
 import { useMemo, useState } from 'react';
-import { publicationsData } from '../data/publications.data';
 import {
   Box,
   Sun,
@@ -16,13 +15,14 @@ import {
   FileText,
 } from 'lucide-react';
 
-
+import { publicationsData } from '../data/publications.data';
 
 import type {
   Publication,
   PublicationStatus,
   PublicationsSectionProps,
 } from '../types/publications.types';
+
 import { CategoryTabItem, CategoryTabs } from '../../../components/common/categorytabs';
 import { StatusBadge } from '../../../components/common/statusbadge';
 import { PageHeader } from '../../../components/common/pageheader';
@@ -68,7 +68,10 @@ const typeOptions = [
 
 const statusConfig: Record<
   PublicationStatus,
-  { label: string; variant: 'success' | 'info' | 'warning' | 'danger' | 'neutral' }
+  {
+    label: string;
+    variant: 'success' | 'info' | 'warning' | 'danger' | 'neutral';
+  }
 > = {
   online: {
     label: 'En ligne',
@@ -164,8 +167,7 @@ export function PublicationsSection({
   };
 
   return (
-    <div className="w-full min-w-0 space-y-6">
-
+    <div className="w-full min-w-0 flex flex-col gap-4">
       {/* PAGE HEADER */}
       <PageHeader
         title={data.title}
@@ -173,12 +175,11 @@ export function PublicationsSection({
         actions={
           <AppButton
             variant="primary"
+            label="Nouvelle publication"
             size="lg"
             icon={<Plus size={21} />}
             onClick={onCreate}
-          >
-            Nouvelle publication
-          </AppButton>
+          />
         }
       />
 
@@ -193,19 +194,16 @@ export function PublicationsSection({
           />
         }
         description={data.statsDescription}
-        contentClassName="space-y-5"
+        headerClassName="!pb-3"
+        contentClassName="!pt-0 flex flex-col gap-4"
       >
-
         {/* FILTERS */}
-        <div className="flex min-w-0 flex-col gap-3">
-
-          <div className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-[1.35fr_1fr]">
-
+        <div className="flex min-w-0 flex-col gap-2.5">
+          <div className="grid min-w-0 grid-cols-1 gap-2.5 xl:grid-cols-[1.35fr_1fr]">
             <CategoryTabs
               items={publicationTabs}
               value={activeFilter}
               onChange={setActiveFilter}
-              className="w-full"
             />
 
             <AppSearch
@@ -213,16 +211,14 @@ export function PublicationsSection({
               onChange={setSearch}
               placeholder="Rechercher un titre"
             />
-
           </div>
 
           <div className="flex justify-end">
             <SelectField
-  value={selectedType}
-  onChange={(event) => setSelectedType(event.target.value)}
-  options={typeOptions}
-  className="w-full sm:w-[250px]"
-/>
+              value={selectedType}
+              onChange={(event) => setSelectedType(event.target.value)}
+              options={typeOptions}
+            />
           </div>
         </div>
 
@@ -234,111 +230,105 @@ export function PublicationsSection({
           contentClassName="divide-y divide-[#E1E6F0] dark:divide-gray-700"
         >
           {filteredPublications.length > 0 ? (
-            filteredPublications.map((publication) => {
-              const isPending = publication.status === 'pending';
+            filteredPublications.map((publication) => (
+              <HistoryItem
+                key={publication.id}
+                title={publication.title}
+                avatar={
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[#E8EEDB] text-[#65764A] dark:bg-gray-700 dark:text-gray-200 sm:size-16">
+                    {publication.type === 'Produit' ? (
+                      <Box size={27} strokeWidth={1.5} />
+                    ) : publication.type === 'Service' ? (
+                      <Sun size={27} strokeWidth={1.5} />
+                    ) : (
+                      <BriefcaseBusiness size={27} strokeWidth={1.5} />
+                    )}
+                  </div>
+                }
+                badge={
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {getTypeBadge(publication)}
+                    {getStatusBadge(publication.status)}
+                  </div>
+                }
+                description={
+                  <div className="flex flex-col gap-1.5">
+                    <p>
+                      Au nom de {publication.organization} · {publication.modified}
+                    </p>
 
-              return (
-                <HistoryItem
-                  key={publication.id}
-                  title={publication.title}
-                  avatar={
-                    <div className="flex size-[72px] shrink-0 items-center justify-center rounded-xl bg-[#E8EEDB] text-[#65764A] dark:bg-gray-700 dark:text-gray-200">
-                      {publication.type === 'Produit' ? (
-                        <Box size={30} strokeWidth={1.5} />
-                      ) : publication.type === 'Service' ? (
-                        <Sun size={30} strokeWidth={1.5} />
-                      ) : (
-                        <BriefcaseBusiness size={30} strokeWidth={1.5} />
-                      )}
-                    </div>
-                  }
-                  badge={
-                    <div className="flex flex-wrap items-center gap-2">
-                      {getTypeBadge(publication)}
-                      {getStatusBadge(publication.status)}
-                    </div>
-                  }
-                  description={
-                    <div className="space-y-2">
-                      <p>
-                        Au nom de {publication.organization} · {publication.modified}
-                      </p>
+                    {publication.notice && (
+                      <div className="flex items-start gap-2 rounded-lg bg-[#F5F7FB] px-3 py-2 text-sm font-medium text-[#64748B] dark:bg-gray-800 dark:text-gray-300">
+                        <AlertCircle
+                          size={16}
+                          className="mt-0.5 shrink-0"
+                        />
+                        <span>{publication.notice}</span>
+                      </div>
+                    )}
+                  </div>
+                }
+                trailing={
+                  <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1.5 text-sm text-[#64748B] dark:text-gray-400">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Eye size={17} />
+                      <strong>{publication.views}</strong> vues
+                    </span>
 
-                      {publication.notice && (
-                        <div className="flex items-start gap-2 rounded-lg bg-[#F5F7FB] px-3 py-2 text-sm font-medium text-[#64748B] dark:bg-gray-800 dark:text-gray-300">
-                          <AlertCircle
-                            size={17}
-                            className="mt-0.5 shrink-0"
-                          />
-                          <span>{publication.notice}</span>
-                        </div>
-                      )}
-                    </div>
-                  }
-                  trailing={
-                    <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-                      <span className="inline-flex items-center gap-2">
-                        <Eye size={18} />
-                        <strong>{publication.views}</strong> vues
-                      </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="text-base">▢</span>
+                      <strong>{publication.contacts}</strong> contacts
+                    </span>
+                  </div>
+                }
+                action={
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <AppButton
+                      variant="outline"
+                      size="sm"
+                      icon={<Pencil size={17} />}
+                      onClick={() => onEdit?.(publication)}
+                    />
 
-                      <span className="inline-flex items-center gap-2">
-                        <span className="text-lg">▢</span>
-                        <strong>{publication.contacts}</strong> contacts
-                      </span>
-                    </div>
-                  }
-                  action={
-                    <div className="flex shrink-0 items-center gap-2">
+                    {publication.status === 'hidden' ? (
                       <AppButton
                         variant="outline"
                         size="sm"
-                        icon={<Pencil size={18} />}
-                        onClick={() => onEdit?.(publication)}
-                        className="size-11 !min-h-11 !px-0"
+                        icon={<Eye size={17} />}
+                        onClick={() => onHide?.(publication)}
                       />
-
-                      {publication.status === 'hidden' ? (
-                        <AppButton
-                          variant="outline"
-                          size="sm"
-                          icon={<Eye size={18} />}
-                          onClick={() => onHide?.(publication)}
-                          className="size-11 !min-h-11 !px-0"
-                        />
-                      ) : (
-                        <AppButton
-                          variant="outline"
-                          size="sm"
-                          icon={<EyeOff size={18} />}
-                          onClick={() => onHide?.(publication)}
-                          className="size-11 !min-h-11 !px-0"
-                        />
-                      )}
-
+                    ) : (
                       <AppButton
                         variant="outline"
                         size="sm"
-                        icon={<X size={19} />}
-                        onClick={() => onDelete?.(publication)}
-                        className="size-11 !min-h-11 !px-0"
+                        icon={<EyeOff size={17} />}
+                        onClick={() => onHide?.(publication)}
                       />
-                    </div>
-                  }
-                  className="flex-col items-stretch gap-3 py-5 sm:flex-row sm:items-center"
-                  contentClassName="min-w-0"
-                />
-              );
-            })
+                    )}
+
+                    <AppButton
+                      variant="outline"
+                      size="sm"
+                      icon={<X size={18} />}
+                      onClick={() => onDelete?.(publication)}
+                    />
+                  </div>
+                }
+                className="flex-col items-stretch gap-2.5 py-3 sm:flex-row sm:items-center sm:gap-3.5"
+                contentClassName="min-w-0"
+              />
+            ))
           ) : (
-            <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+            <div className="flex flex-col items-center justify-center gap-2 py-7 text-center">
               <FileText
-                size={35}
+                size={30}
                 className="text-[#94A3B8]"
               />
-              <p className="text-lg font-semibold text-[#64748B] dark:text-gray-300">
+
+              <p className="text-base font-semibold text-[#64748B] dark:text-gray-300">
                 Aucune publication trouvée.
               </p>
+
               <p className="text-sm text-[#94A3B8]">
                 Essayez de modifier vos filtres ou votre recherche.
               </p>

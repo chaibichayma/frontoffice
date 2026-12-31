@@ -53,9 +53,6 @@ export function EventParticipantsSection({
               Vous voyez ici un extrait des structures inscrites.
             </>
           }
-          className="!items-start !rounded-xl !bg-[#F0F4FA] !p-4 sm:!p-5 dark:!bg-gray-800"
-          iconClassName="mt-1"
-          textClassName="!text-base !font-medium leading-relaxed sm:!text-lg"
         />
 
         {/* PARTICIPANTS LIST */}
@@ -82,7 +79,6 @@ export function EventParticipantsSection({
                 displayMode="event"
                 viewLabel="Voir la fiche"
                 onView={() => onViewParticipant?.(participant)}
-                className="!min-h-[420px] !p-5 sm:!p-6"
               />
             ))}
 

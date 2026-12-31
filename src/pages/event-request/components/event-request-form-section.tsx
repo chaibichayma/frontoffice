@@ -64,24 +64,21 @@ export function EventRequestFormSection({
       description="Décrivez votre besoin afin que l’équipe BCD puisse étudier votre demande."
       icon={<Handshake size={22} />}
       footer={
-        <div className="flex flex-col gap-4">
-          <InfoBanner
-            message="Réponse habituelle sous 15 jours."
-            icon={<Info size={20} />}
-          />
+        <div className="flex flex-col items-start gap-5">
+  <InfoBanner
+    message="Réponse habituelle sous 15 jours."
+    icon={<Info size={18} />}
+  />
 
-          <div className="flex justify-end">
-            <AppButton
-              type="submit"
-              form="event-request-form"
-              variant="primary"
-              size="lg"
-              icon={<Send size={20} />}
-            >
-              Envoyer ma demande
-            </AppButton>
-          </div>
-        </div>
+  <AppButton
+    type="submit"
+    label="Envoyer ma demande"
+    form="event-request-form"
+    variant="primary"
+    size="lg"
+    icon={<Send size={20} />}
+  />
+</div>
       }
     >
       <form
@@ -112,19 +109,19 @@ export function EventRequestFormSection({
         />
 
         {/* FORMAT */}
-        <div className="space-y-3">
-          <label className="text-xl font-bold text-[#344054] dark:text-gray-200">
-            Format souhaité
-            <span className="ml-1 text-red-600">*</span>
-          </label>
+       <div>
+  <label className="mb-3 block text-xl font-semibold text-[#344054] dark:text-gray-200">
+    Format souhaité
+    <span className="ml-1 text-red-600">*</span>
+  </label>
 
-          <CategoryTabs
-            items={eventFormatOptions}
-            value={formData.format}
-            onChange={(value) => updateField('format', value)}
-            fullWidth
-          />
-        </div>
+  <CategoryTabs
+    items={eventFormatOptions}
+    value={formData.format}
+    onChange={(value) => updateField('format', value)}
+    fullWidth
+  />
+</div>
 
         {/* PERIOD + DURATION */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -172,19 +169,23 @@ export function EventRequestFormSection({
           />
         </div>
 
-        {/* SECTORS */}
-        <MultiSelectField
-          title="Secteurs visés"
-          options={sectorOptions}
-          value={formData.sectors}
-          onChange={(values) => updateField('sectors', values)}
-          showCount={false}
-          className="space-y-3"
-        />
+        <div className="space-y-5 border-t border-[#E4E7EC] pt-6 dark:border-gray-700">
+  <h3 className="text-lg font-bold text-[#344054] dark:text-gray-200">
+    Secteurs visés
+  </h3>
+
+  <MultiSelectField
+    options={sectorOptions}
+    value={formData.sectors}
+    onChange={(values) => updateField('sectors', values)}
+    showCount={false}
+    className="space-y-3"
+  />
+</div>
 
         {/* CONTACT INFORMATION */}
         <div className="space-y-5 border-t border-[#E4E7EC] pt-6 dark:border-gray-700">
-          <h3 className="text-xl font-bold text-[#344054] dark:text-gray-200">
+          <h3 className="text-lg font-bold text-[#344054] dark:text-gray-200">
             Vos coordonnées pour l’instruction
           </h3>
 

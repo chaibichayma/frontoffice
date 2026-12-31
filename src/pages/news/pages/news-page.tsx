@@ -37,17 +37,6 @@ export function NewsPage() {
           <PageHeader
             title={data.title}
             description={data.description}
-            className="mb-6 sm:mb-8"
-            titleClassName={cn(
-              'text-3xl font-extrabold leading-tight',
-              'text-[#171F45] dark:text-white',
-              'sm:text-4xl lg:text-5xl',
-            )}
-            descriptionClassName={cn(
-              'mt-2 text-base font-medium leading-relaxed',
-              'text-[#52617D] dark:text-gray-300',
-              'sm:mt-3 sm:text-lg lg:text-xl',
-            )}
           />
 
           {/* FILTERS */}

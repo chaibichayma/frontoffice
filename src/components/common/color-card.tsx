@@ -32,25 +32,26 @@ export function ColorCard({
   return (
     <div
       className={cn(
-        'w-full rounded-2xl border border-[#E5E7EB]',
-        'bg-white p-5 shadow-sm sm:p-6',
-        'dark:border-gray-700 dark:bg-gray-900',
+        'w-full min-w-0 rounded-2xl border',
+        'border-[#EBD5D5] bg-[#F8EEEE]',
+        'p-4 shadow-none sm:p-5',
+        'dark:border-red-900/50 dark:bg-red-950/25',
         className,
       )}
     >
       {/* HEADER */}
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-3.5">
         {icon && (
           <div
             className={cn(
-              'flex size-11 shrink-0 items-center justify-center',
-              'rounded-xl bg-[#F0F3FA]',
-              'text-[#293B70]',
-              'dark:bg-gray-800 dark:text-blue-300',
+              'flex size-[52px] shrink-0 items-center justify-center',
+              'rounded-xl bg-[#781D1D]',
+              'text-white',
+              'dark:bg-red-900 dark:text-white',
               iconContainerClassName,
             )}
           >
-            <span className={cn(iconClassName)}>
+            <span className={cn('[&>svg]:size-[23px]', iconClassName)}>
               {icon}
             </span>
           </div>
@@ -59,8 +60,8 @@ export function ColorCard({
         <div className="min-w-0 flex-1">
           <h3
             className={cn(
-              'text-lg font-bold text-[#171F45]',
-              'dark:text-white sm:text-xl',
+              'text-lg font-bold leading-snug',
+              'text-[#25324B] dark:text-white',
               titleClassName,
             )}
           >
@@ -70,9 +71,8 @@ export function ColorCard({
           {description && (
             <p
               className={cn(
-                'mt-1 text-sm font-medium leading-relaxed',
-                'text-[#64748B] dark:text-gray-400',
-                'sm:text-base',
+                'mt-0.5 text-base font-normal leading-relaxed',
+                'text-[#52617D] dark:text-gray-300',
                 descriptionClassName,
               )}
             >
@@ -84,7 +84,7 @@ export function ColorCard({
 
       {/* CHILDREN */}
       {children && (
-        <div className={cn('mt-5', contentClassName)}>
+        <div className={cn('mt-4', contentClassName)}>
           {children}
         </div>
       )}

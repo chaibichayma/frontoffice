@@ -15,6 +15,9 @@ import type {
   NetworkingEventFormat,
   NetworkingEventsFilterValues,
 } from '../types/networking-events-filters.types';
+import { AppButton } from '../../../components/common/appbutton';
+import { RadioFilterField } from '../../../components/common/radio-filter-field';
+import { CheckboxField } from '../../../components/common/checkbox-field';
 
 interface NetworkingEventsFiltersProps {
   filters: NetworkingEventsFilterValues;
@@ -64,9 +67,10 @@ export function NetworkingEventsFilters({
   return (
     <aside
       className="
-        w-full rounded-2xl border border-[#DCE2EA]
-        bg-white p-5 shadow-sm
-        dark:border-gray-700 dark:bg-gray-900
+        w-full min-w-0 rounded-2xl
+        border border-[#DCE2EA]
+        bg-white p-5
+        dark:border-gray-700 dark:bg-[#1F2937]
         sm:p-6
       "
     >
@@ -75,7 +79,8 @@ export function NetworkingEventsFilters({
         <div className="flex items-center gap-3">
           <ListFilter
             size={21}
-            className="text-[#344054] dark:text-gray-200"
+            strokeWidth={1.9}
+            className="shrink-0 text-[#344054] dark:text-gray-200"
           />
 
           <h2 className="text-xl font-bold text-[#171F45] dark:text-white">
@@ -83,73 +88,57 @@ export function NetworkingEventsFilters({
           </h2>
         </div>
 
-        <button
-          type="button"
-          onClick={clearFilters}
-          className="
-            whitespace-nowrap text-base font-semibold
-            text-[#416B96] transition-colors
-            hover:text-[#781D1D]
-            dark:text-blue-300 dark:hover:text-red-300
-          "
-        >
-          Tout effacer
-        </button>
+        <AppButton
+  type="button"
+  variant="link"
+  label="Tout effacer"
+  size="md"
+  onClick={clearFilters}
+/>
       </div>
 
       {/* FORMAT */}
       <section className="mb-8">
-        <div className="mb-5 flex items-center gap-3">
+        <div className="mb-5 flex items-center gap-2.5">
           <MonitorSmartphone
-            size={19}
-            className="text-[#39739A] dark:text-blue-300"
+            size={17}
+            strokeWidth={1.9}
+            className="shrink-0 text-[#39739A] dark:text-blue-300"
           />
 
-          <h3 className="text-base font-bold uppercase tracking-[0.12em] text-[#667085] dark:text-gray-300">
+          <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#667085] dark:text-gray-300">
             Format
           </h3>
         </div>
 
-        <div className="space-y-4">
-          {networkingEventsFiltersData.formatOptions.map((option) => (
-            <label
-              key={option.value}
-              className="flex cursor-pointer items-center justify-between gap-3"
-            >
-              <span className="flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  checked={filters.formats.includes(option.value)}
-                  onChange={() => toggleFormat(option.value)}
-                  className="
-                    size-5 cursor-pointer rounded
-                    border-[#98A2B3] accent-[#29346F]
-                    dark:border-gray-500
-                  "
-                />
-
-                <span className="text-lg font-medium text-[#475467] dark:text-gray-300">
-                  {option.label}
-                </span>
-              </span>
-
-              <span className="text-lg font-medium text-[#667085] dark:text-gray-400">
-                {option.count}
-              </span>
-            </label>
-          ))}
-        </div>
+        <div className="space-y-3.5">
+  {networkingEventsFiltersData.formatOptions.map((option) => (
+    <CheckboxField
+      key={option.value}
+      id={`format-${option.value}`}
+      label={option.label}
+      count={option.count}
+      checked={filters.formats.includes(option.value)}
+      onChange={() => toggleFormat(option.value)}
+      className="!items-center"
+      checkboxClassName="!size-5"
+      labelClassName="!truncate !text-lg !text-[#475467] dark:!text-gray-300"
+      countClassName="!text-lg !font-normal !text-[#667085] dark:!text-gray-400"
+    />
+  ))}
+</div>
       </section>
 
       {/* COUNTRY */}
       <section className="mb-8">
-        <div className="mb-5 flex items-center gap-3">
+        <div className="mb-5 flex items-center gap-2.5">
           <Globe
-            size={19}
-            className="text-[#39739A] dark:text-blue-300"
+            size={17}
+            strokeWidth={1.9}
+            className="shrink-0 text-[#39739A] dark:text-blue-300"
           />
 
-          <h3 className="text-base font-bold uppercase tracking-[0.12em] text-[#667085] dark:text-gray-300">
+          <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#667085] dark:text-gray-300">
             Pays
           </h3>
         </div>
@@ -160,20 +149,19 @@ export function NetworkingEventsFilters({
           value={filters.country}
           onChange={(event) => updateFilter('country', event.target.value)}
           placeholder="Tous les pays"
-          className="!min-h-[60px]"
-          selectClassName="!text-lg !font-medium"
         />
       </section>
 
       {/* SECTOR */}
       <section className="mb-8">
-        <div className="mb-5 flex items-center gap-3">
+        <div className="mb-5 flex items-center gap-2.5">
           <Layers3
-            size={19}
-            className="text-[#39739A] dark:text-blue-300"
+            size={17}
+            strokeWidth={1.9}
+            className="shrink-0 text-[#39739A] dark:text-blue-300"
           />
 
-          <h3 className="text-base font-bold uppercase tracking-[0.12em] text-[#667085] dark:text-gray-300">
+          <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[#667085] dark:text-gray-300">
             Secteur d'activité
           </h3>
         </div>
@@ -184,48 +172,23 @@ export function NetworkingEventsFilters({
           value={filters.sector}
           onChange={(event) => updateFilter('sector', event.target.value)}
           placeholder="Tous les secteurs"
-          className="!min-h-[60px]"
-          selectClassName="!text-lg !font-medium"
         />
       </section>
 
-      {/* DATE */}
-      <section>
-        <div className="mb-5 flex items-center gap-3">
-          <CalendarDays
-            size={19}
-            className="text-[#39739A] dark:text-blue-300"
-          />
 
-          <h3 className="text-base font-bold uppercase tracking-[0.12em] text-[#667085] dark:text-gray-300">
-            Date
-          </h3>
-        </div>
-
-        <div className="space-y-4">
-          {dateOptions.map((option) => (
-            <label
-              key={option.value}
-              className="flex cursor-pointer items-center gap-3"
-            >
-              <input
-                type="radio"
-                name="networking-event-date"
-                value={option.value}
-                checked={filters.date === option.value}
-                onChange={() => updateFilter('date', option.value)}
-                className="
-                  size-5 cursor-pointer accent-[#29346F]
-                "
-              />
-
-              <span className="text-lg font-medium text-[#475467] dark:text-gray-300">
-                {option.label}
-              </span>
-            </label>
-          ))}
-        </div>
-      </section>
+        <RadioFilterField
+  title="Date"
+  icon={<CalendarDays />}
+  name="networking-event-date"
+  options={dateOptions}
+  value={filters.date}
+  onChange={(value) =>
+    updateFilter('date', value as NetworkingEventDateFilter)
+  }
+  showCounts={false}
+  className="!space-y-0"
+  titleClassName="!mb-5"
+/>
     </aside>
   );
 }

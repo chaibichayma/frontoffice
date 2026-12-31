@@ -19,29 +19,25 @@ export function EventReminderSection({
 }: EventReminderSectionProps) {
   return (
     <WhiteCard
-      padding="md"
-      className="border-[#E1E6F0] dark:border-gray-700"
-      contentClassName="!pt-0"
-      title={
-        <div className="flex items-center gap-3">
-          <Info
-            size={25}
-            className="shrink-0 text-[#29346F] dark:text-blue-400"
-          />
-          <span>{data.title}</span>
-        </div>
-      }
+  padding="md"
+  className="border-[#E1E6F0] dark:border-gray-700"
+  contentClassName="!pt-0"
+  title={data.title}
+  icon={
+    <Info
+      size={25}
+      className="text-[#29346F] dark:text-blue-400"
+    />
+  }
       action={
         <AppButton
           variant="link"
+          label={data.publicPageLabel}
           size="lg"
           icon={<ChevronRight size={21} />}
           iconPosition="right"
           onClick={onOpenPublicPage}
-          className="!text-lg sm:!text-xl"
-        >
-          {data.publicPageLabel}
-        </AppButton>
+        />
       }
     >
       {/* EVENT INFORMATION */}
@@ -60,8 +56,6 @@ export function EventReminderSection({
               </div>
             }
             description={item.description}
-            className="!min-h-0 !justify-start !rounded-xl !p-4 sm:!p-5"
-            titleClassName="!text-lg sm:!text-xl"
           />
         ))}
 

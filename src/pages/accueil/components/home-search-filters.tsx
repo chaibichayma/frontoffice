@@ -56,19 +56,20 @@ export function HomeSearchFilters({
             className="grid grid-cols-1 items-end gap-4 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-6 lg:gap-4 lg:p-7"
           >
             {/* SEARCH */}
-            <div className="min-w-0 lg:col-span-2">
-              <label className="mb-2 block text-base font-bold text-[#344054] dark:text-gray-200">
-                Que cherchez-vous ?
-              </label>
+<div className="min-w-0 lg:col-span-2">
+  <label className="mb-2 block text-base font-bold text-[#344054] dark:text-gray-200">
+    Que cherchez-vous ?
+  </label>
 
-              <AppSearch
-                value={query}
-                onChange={setQuery}
-                placeholder="Nom, activité, mot-clé..."
-                className="min-h-[48px] sm:min-h-[60px]"
-                inputClassName="text-base sm:text-lg"
-              />
-            </div>
+  <div className="flex min-w-0 items-center">
+    <AppSearch
+      value={query}
+      onChange={setQuery}
+      placeholder="Nom, activité, mot-clé..."
+      className="w-full"
+    />
+  </div>
+</div>
 
             {/* TYPE */}
             <SelectField
@@ -78,8 +79,6 @@ export function HomeSearchFilters({
               options={data.types ?? []}
               placeholder="Tous les contenus"
               containerClassName="gap-2"
-              labelClassName="!text-base sm:!text-lg"
-              selectClassName="!text-base sm:!text-lg !font-medium"
             />
 
             {/* COUNTRY */}
@@ -90,8 +89,6 @@ export function HomeSearchFilters({
               options={data.countries ?? []}
               placeholder="Tous les pays"
               containerClassName="gap-2"
-              labelClassName="!text-base sm:!text-lg"
-              selectClassName="!text-base sm:!text-lg !font-medium"
             />
 
             {/* SECTOR */}
@@ -102,21 +99,17 @@ export function HomeSearchFilters({
               options={data.sectors ?? []}
               placeholder="Tous les secteurs"
               containerClassName="gap-2"
-              labelClassName="!text-base sm:!text-lg"
-              selectClassName="!text-base sm:!text-lg !font-medium"
             />
 
             {/* SEARCH BUTTON */}
             <div className="min-w-0">
               <AppButton
                 type="submit"
+                label="Rechercher"
                 variant="success"
                 size="lg"
                 fullWidth
-                className="min-h-[48px] rounded-lg px-4 text-base sm:min-h-[60px] sm:text-lg"
-              >
-                Rechercher
-              </AppButton>
+              />
             </div>
           </form>
         </WhiteCard>

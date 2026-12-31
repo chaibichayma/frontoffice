@@ -107,7 +107,6 @@ export function MessagesCard({
             icon={<ChevronRight size={18} />}
             iconPosition="right"
             to={data.allMessagesUrl}
-            className="!text-base"
           />
         </div>
 

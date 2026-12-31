@@ -80,7 +80,6 @@ export function PublicProfileVisibility({
             <InfoBanner
               message={title.message}
               icon={<Icon size={19} />}
-              className="text-base sm:text-lg font-bold"
             />
           );
         })()}
@@ -94,7 +93,6 @@ export function PublicProfileVisibility({
                 key={item.id}
                 message={item.message}
                 icon={<Icon size={19} />}
-                className="w-fit text-base sm:text-lg font-medium"
               />
             );
           })}
@@ -107,8 +105,6 @@ export function PublicProfileVisibility({
             <InfoBanner
               message={notice.message}
               icon={<Icon size={19} />}
-              className="items-start text-base sm:text-lg"
-              textClassName="leading-relaxed"
             />
           );
         })()}

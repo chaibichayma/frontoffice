@@ -25,20 +25,11 @@ export function ServicesSection({
         <PageHeader
           title={data.title}
           description={data.description}
-          className="!mb-8 sm:!mb-10 lg:!mb-12"
-          titleClassName="!text-3xl sm:!text-4xl lg:!text-5xl"
-          descriptionClassName="!mt-3 !text-lg sm:!text-xl"
         />
 
         {/* SERVICES */}
         <FeatureColumns
           items={data.items}
-          className="xl:grid-cols-3"
-          itemClassName="px-5 py-8 sm:px-8 sm:py-10 lg:px-8"
-          iconClassName="mb-7"
-          titleClassName="text-2xl sm:text-3xl"
-          descriptionClassName="text-base sm:text-lg"
-          linkClassName="text-base sm:text-lg"
         />
       </div>
     </section>

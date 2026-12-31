@@ -62,14 +62,12 @@ export function ActivitySection({
 
           <AppButton
             variant="primary"
+            label={isSaving ? 'Enregistrement...' : 'Enregistrer cette section'}
             size="lg"
             icon={<CheckCircle2 size={20} />}
             onClick={onSave}
             disabled={isSaving}
-            className="w-full sm:w-auto"
-          >
-            {isSaving ? 'Enregistrement...' : 'Enregistrer cette section'}
-          </AppButton>
+          />
         </div>
       }
     >
@@ -97,13 +95,6 @@ export function ActivitySection({
           }
           maxLength={2000}
           showCount
-          titleAction={
-            <span className="flex items-center gap-2 text-base sm:text-lg font-semibold text-[#64748B] dark:text-gray-400">
-              <span className="text-lg">◎</span>
-              Toujours public
-            </span>
-          }
-          textareaClassName="min-h-[145px]"
           placeholder="Présentez votre structure, son activité et ses particularités..."
         />
 
@@ -125,7 +116,6 @@ export function ActivitySection({
               }
             />
           }
-          textareaClassName="min-h-[120px]"
           placeholder="Une présentation courte de votre structure..."
         />
 

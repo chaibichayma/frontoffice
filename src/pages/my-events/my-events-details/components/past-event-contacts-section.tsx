@@ -84,21 +84,17 @@ export function PastEventContactsSection({
         <div className="flex flex-col gap-4">
           <InfoBanner
             message="Vos notes ne sont visibles que de vous."
-            className="!items-center !gap-2 !text-base sm:!text-lg"
-            iconClassName="!hidden"
-            textClassName="!font-medium !text-[#64748B] dark:!text-gray-300"
           />
 
           <div>
             <AppButton
               variant="outline"
+              label="Exporter (Excel)"
               size="lg"
               icon={<Download size={19} />}
               onClick={handleExport}
               className="!min-h-[52px]"
-            >
-              Exporter (Excel)
-            </AppButton>
+            />
           </div>
         </div>
       }
@@ -146,23 +142,19 @@ export function PastEventContactsSection({
               <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <AppButton
                   variant="link"
+                  label="Écrire"
                   size="md"
                   icon={<MessageSquare size={19} />}
                   onClick={() => onWriteContact?.(contact)}
-                  className="!px-0 !text-base sm:!text-lg"
-                >
-                  Écrire
-                </AppButton>
+                />
 
                 <AppButton
                   variant="link"
+                  label="Note"
                   size="md"
                   icon={<Pencil size={19} />}
                   onClick={() => onEditNote?.(contact)}
-                  className="!px-0 !text-base sm:!text-lg"
-                >
-                  Note
-                </AppButton>
+                />
               </div>
             </div>
           </div>

@@ -85,14 +85,12 @@ export function IdentitySection({
 
           <AppButton
             variant="primary"
+            label={isSaving ? 'Enregistrement...' : 'Enregistrer cette section'}
             size="lg"
             icon={<CheckCircle2 size={20} />}
             onClick={onSave}
             disabled={isSaving}
-            className="w-full sm:w-auto"
-          >
-            {isSaving ? 'Enregistrement...' : 'Enregistrer cette section'}
-          </AppButton>
+          />
         </div>
       }
     >
@@ -144,29 +142,35 @@ export function IdentitySection({
 
         {/* TAILLE + ANNÉE DE CRÉATION */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-3">
-            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-              <label className="text-xl sm:text-2xl font-bold text-[#344054] dark:text-gray-200">
-                Taille
-              </label>
+          <div className="flex min-w-0 flex-col gap-2">
+  {/* LABEL + VISIBILITY */}
+  <div className="flex min-w-0 items-center justify-between gap-3">
+    <label
+      htmlFor="identity-size"
+      className="shrink-0 text-base font-semibold text-[#293B70] dark:text-white"
+    >
+      Taille
+    </label>
 
-              <VisibilityPicker
-                value={value.sizeVisibility}
-                onChange={(visibility) =>
-                  updateField('sizeVisibility', visibility)
-                }
-              />
-            </div>
+    <VisibilityPicker
+      value={value.sizeVisibility}
+      onChange={(visibility) =>
+        updateField('sizeVisibility', visibility)
+      }
+    />
+  </div>
 
-            <SelectField
-              id="identity-size"
-              value={value.size}
-              onChange={(event) => updateField('size', event.target.value)}
-              options={organizationSizeOptions}
-              icon={<UsersRound size={21} />}
-              placeholder="Sélectionner la taille"
-            />
-          </div>
+  {/* SELECT */}
+  <SelectField
+    id="identity-size"
+    label=""
+    value={value.size}
+    onChange={(event) => updateField('size', event.target.value)}
+    options={organizationSizeOptions}
+    icon={<UsersRound size={21} />}
+    placeholder="Sélectionner la taille"
+  />
+</div>
 
           <InputField
             id="identity-creation-year"
@@ -194,31 +198,31 @@ export function IdentitySection({
             visibilityLabel="Toujours public"
           />
 
-          <div className="flex min-w-0 flex-col gap-3">
-            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-              <label
-                htmlFor="identity-city"
-                className="text-xl sm:text-2xl font-bold text-[#344054] dark:text-gray-200"
-              >
-                Ville
-              </label>
+          <div className="flex min-w-0 flex-col gap-2">
+  <div className="flex min-w-0 items-center justify-between gap-3">
+    <label
+      htmlFor="identity-city"
+      className="shrink-0 text-base font-semibold text-[#344054] dark:text-gray-200"
+    >
+      Ville
+    </label>
 
-              <VisibilityPicker
-                value={value.cityVisibility}
-                onChange={(visibility) =>
-                  updateField('cityVisibility', visibility)
-                }
-              />
-            </div>
+    <VisibilityPicker
+      value={value.cityVisibility}
+      onChange={(visibility) =>
+        updateField('cityVisibility', visibility)
+      }
+    />
+  </div>
 
-            <InputField
-              id="identity-city"
-              value={value.city}
-              onChange={(event) => updateField('city', event.target.value)}
-              icon={<MapPin size={21} />}
-              placeholder="Nom de la ville"
-            />
-          </div>
+  <InputField
+    id="identity-city"
+    value={value.city}
+    onChange={(event) => updateField('city', event.target.value)}
+    icon={<MapPin size={21} />}
+    placeholder="Nom de la ville"
+  />
+</div>
         </div>
       </div>
     </DetailsCard>

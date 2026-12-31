@@ -1,4 +1,3 @@
-
 import {
   Link2,
   BadgeCheck,
@@ -7,7 +6,6 @@ import {
   KeyRound,
   LogOut,
 } from 'lucide-react';
-
 
 import type { CurrentAffiliation } from '../types/affiliation.types';
 import { DetailsCard } from '../../../components/common/detailscard';
@@ -31,9 +29,9 @@ export function AffiliationCurrentCard({
       title="Affiliation actuelle"
       icon={<Link2 size={26} />}
       padding="md"
-      contentClassName="space-y-6"
+      contentClassName="-mt-8 flex flex-col gap-4"
       footer={
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <ColoredText
             variant="muted"
             size="lg"
@@ -55,7 +53,7 @@ export function AffiliationCurrentCard({
       }
     >
       {/* ORGANISATION */}
-      <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center">
+      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
         {/* LOGO */}
         <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#293B70] text-white">
           {affiliation.organizationLogo ? (
@@ -72,8 +70,8 @@ export function AffiliationCurrentCard({
         </div>
 
         {/* ORGANISATION DETAILS */}
-        <div className="min-w-0 flex-1 space-y-2">
-          <h3 className="break-words text-xl sm:text-2xl font-bold text-[#293B70] dark:text-white">
+        <div className="min-w-0 flex-1 space-y-1.5">
+          <h3 className="break-words text-lg font-bold text-[#293B70] dark:text-white sm:text-xl">
             {affiliation.organizationName}
           </h3>
 
@@ -84,7 +82,11 @@ export function AffiliationCurrentCard({
               ...(affiliation.isVerified
                 ? [
                     <span className="inline-flex items-center gap-1.5 font-semibold text-[#168267]">
-                      <BadgeCheck size={24} fill="currentColor" className="text-[#168267]" />
+                      <BadgeCheck
+                        size={20}
+                        fill="currentColor"
+                        className="text-[#168267]"
+                      />
                       <span>vérifiée</span>
                     </span>,
                   ]
@@ -123,8 +125,8 @@ export function AffiliationCurrentCard({
           value={affiliation.role}
           readOnly
           icon={<BriefcaseBusiness size={21} />}
-          labelClassName="!text-lg sm:!text-xl"
-          inputClassName="!text-base sm:!text-lg"
+          labelClassName="!text-base sm:!text-lg"
+          inputClassName="!text-sm sm:!text-base"
         />
 
         <ColoredText

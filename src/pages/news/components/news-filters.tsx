@@ -31,8 +31,6 @@ export function NewsFilters({
           maxSelections={1}
           showCount={false}
           showLimit={false}
-          className="gap-0"
-          optionsClassName="gap-2"
         />
       </div>
 
@@ -45,9 +43,6 @@ export function NewsFilters({
           onChange={(event) => onDateChange(event.target.value)}
           options={data.dateOptions}
           icon={<CalendarDays size={20} />}
-          containerClassName="gap-0"
-          className="min-h-[48px] sm:min-h-[56px]"
-          selectClassName="text-base sm:text-lg"
         />
       </div>
     </div>

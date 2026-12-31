@@ -52,9 +52,9 @@ const variantClasses: Record<StatusBadgeVariant, string> = {
 };
 
 const sizeClasses = {
-  sm: 'min-h-8 px-3 text-sm font-semibold gap-1.5',
-  md: 'min-h-10 px-4 text-base sm:text-lg font-bold gap-2',
-  lg: 'min-h-12 px-5 text-lg sm:text-xl font-bold gap-2.5',
+  sm: 'min-h-[24px] px-2 text-[11px] font-bold gap-1',
+  md: 'min-h-[29px] px-2.5 text-xs font-bold gap-1.5',
+  lg: 'min-h-[34px] px-3 text-sm font-bold gap-1.5',
 };
 
 export function StatusBadge({
@@ -62,15 +62,14 @@ export function StatusBadge({
   variant = 'success',
   icon,
   className,
-  size = 'md',
+  size = 'sm',
 }: StatusBadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex max-w-full w-fit',
-        'items-center justify-center',
-        'rounded-full font-semibold',
-        'leading-tight',
+        'inline-flex w-fit max-w-full shrink-0',
+        'items-center justify-center gap-1.5',
+        'rounded-full font-bold leading-none',
         'transition-colors duration-200',
         variantClasses[variant],
         sizeClasses[size],
@@ -78,12 +77,17 @@ export function StatusBadge({
       )}
     >
       {icon && (
-        <span className="flex shrink-0 items-center justify-center">
+        <span
+          className={cn(
+            'inline-flex shrink-0 items-center justify-center',
+            '[&>svg]:block [&>svg]:size-3',
+          )}
+        >
           {icon}
         </span>
       )}
 
-      <span className="min-w-0 break-words">
+      <span className="inline-flex min-w-0 items-center leading-none">
         {children}
       </span>
     </span>

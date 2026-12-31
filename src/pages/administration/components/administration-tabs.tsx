@@ -18,7 +18,6 @@ export function AdministrationTabs({
       onChange={(newValue) =>
         onChange(newValue as AdministrationTabValue)
       }
-      className="w-fit max-w-full"
     />
   );
 }

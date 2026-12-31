@@ -110,14 +110,12 @@ export function OrganizerCard({
         {/* BOUTON CONTACT */}
         <AppButton
           variant="outline"
+          label="Contacter l’organisateur"
           size="lg"
           fullWidth
           icon={<MessageCircle size={19} />}
           onClick={handleContact}
-          className="!mt-4 !min-h-[56px] !border-[#D1D5DB] !bg-transparent !text-[#52617D] hover:!bg-gray-50 dark:!border-gray-600 dark:!text-gray-200 dark:hover:!bg-gray-800"
-        >
-          Contacter l’organisateur
-        </AppButton>
+        />
 
         {/* MESSAGE D'INFORMATION */}
         <InfoBanner

@@ -59,7 +59,7 @@ export function TextareaField({
             <label
               htmlFor={id}
               className={cn(
-                'text-xl sm:text-2xl font-bold',
+                'text-base font-semibold sm:text-lg',
                 'text-[#344054] dark:text-gray-200',
                 labelClassName,
               )}
@@ -85,29 +85,23 @@ export function TextareaField({
         </div>
       )}
 
-      {/* TEXTAREA CONTAINER */}
+      {/* TEXTAREA */}
       <div
         className={cn(
           'w-full min-w-0 rounded-lg border',
-          'bg-white dark:bg-[#1F2937]',
+          'border-[#C8CED9] bg-white',
           'transition-all duration-200',
-          'focus-within:ring-2',
-
-          error
-            ? [
-                'border-red-500',
-                'focus-within:ring-red-500/10',
-                'dark:border-red-400',
-              ]
-            : [
-                'border-[#C8CED9]',
-                'focus-within:border-[#29346F]',
-                'focus-within:ring-[#29346F]/10',
-                'dark:border-gray-700',
-                'dark:focus-within:border-blue-400',
-                'dark:focus-within:ring-blue-400/10',
-              ],
-
+          'focus-within:border-[#29346F]',
+          'focus-within:ring-2 focus-within:ring-[#29346F]/10',
+          'dark:border-gray-700 dark:bg-[#1F2937]',
+          'dark:focus-within:border-blue-400',
+          'dark:focus-within:ring-blue-400/10',
+          error && [
+            'border-red-500',
+            'focus-within:border-red-500',
+            'focus-within:ring-red-500/10',
+            'dark:border-red-400',
+          ],
           textareaProps.disabled && 'cursor-not-allowed opacity-60',
           className,
         )}
@@ -131,12 +125,12 @@ export function TextareaField({
           }
           className={cn(
             'block w-full min-w-0',
-            'min-h-[120px] sm:min-h-[145px]',
-            'rounded-lg border-0',
-            'bg-transparent',
+            'min-h-[140px] sm:min-h-[145px]',
+            'rounded-lg border-0 bg-transparent',
             'px-4 py-3 sm:px-4 sm:py-4',
-            'text-lg sm:text-xl font-semibold leading-relaxed',
-            'text-[#344054] placeholder:text-lg placeholder:font-medium placeholder:text-[#98A2B3]',
+            'text-base font-normal leading-relaxed sm:text-lg',
+            'text-[#344054]',
+            'placeholder:font-normal placeholder:text-[#98A2B3]',
             'outline-none ring-0',
             'focus:outline-none focus:ring-0',
             'dark:text-white dark:placeholder:text-gray-500',
@@ -151,7 +145,7 @@ export function TextareaField({
       {note && (
         <p
           id={`${id}-note`}
-          className="text-base sm:text-lg font-semibold leading-relaxed text-[#64748B] dark:text-gray-400"
+          className="text-sm font-medium leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-base"
         >
           {note}
         </p>
@@ -162,7 +156,7 @@ export function TextareaField({
         <p
           id={`${id}-error`}
           role="alert"
-          className="text-base sm:text-lg font-semibold text-red-600 dark:text-red-400"
+          className="text-sm font-semibold text-red-600 dark:text-red-400 sm:text-base"
         >
           {error}
         </p>
@@ -172,7 +166,7 @@ export function TextareaField({
       {showCount && (
         <div
           id={`${id}-count`}
-          className="flex justify-end text-base sm:text-lg font-semibold text-[#64748B] dark:text-gray-400"
+          className="flex justify-end text-sm font-medium text-[#64748B] dark:text-gray-400 sm:text-base"
         >
           {characterCount} / {maxLength}
         </div>

@@ -10,6 +10,7 @@ import type {
   TeamMember,
   TeamMembersSectionProps,
 } from '../types/team-members.types';
+import { AppButton } from '../../../components/common/appbutton';
 
 export function TeamMembersSection({
   members = teamMembers,
@@ -95,14 +96,15 @@ export function TeamMembersSection({
               {/* REMOVE ROLE BUTTON */}
               {member.canRemoveRole && (
                 <div className="mt-auto pt-6">
-                  <button
-                    type="button"
-                    onClick={() => onRemoveRole?.(member)}
-                    className="inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-lg border border-[#CBD1DB] bg-white px-4 py-2.5 text-base font-semibold text-[#52617D] transition-colors hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-200 dark:hover:bg-gray-800 sm:w-auto"
-                  >
-                    <X size={19} />
-                    Retirer le rôle
-                  </button>
+                  <AppButton
+  type="button"
+  variant="secondary"
+  label="Retirer le rôle"
+  size="lg"
+  icon={<X size={19} />}
+  onClick={() => onRemoveRole?.(member)}
+  fullWidth
+/>
                 </div>
               )}
             </div>
@@ -120,30 +122,24 @@ export function TeamMembersSection({
                 accepte l'invitation.
               </p>
 
-              <button
-                type="button"
-                onClick={onInviteAdmin}
-                className="mt-auto inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-lg bg-[#293B70] px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-[#1F2E59] dark:bg-blue-700 dark:hover:bg-blue-600"
-              >
-                <Plus size={20} />
-                Inviter un administrateur
-              </button>
+              <AppButton
+  type="button"
+  variant="primary"
+  label="Inviter un administrateur"
+  size="lg"
+  icon={<Plus size={20} />}
+  onClick={onInviteAdmin}
+  fullWidth
+  className="mt-auto"
+/>
             </div>
           )}
         </div>
 
-        {/* INFORMATION */}
-        <div className="flex items-start gap-3 pt-0.5 text-[#52617D] dark:text-gray-300">
-          <Info
-            size={19}
-            className="mt-0.5 shrink-0 text-[#293B70] dark:text-blue-400"
-          />
-
-          <p className="text-sm leading-6 sm:text-base">
-            Seuls les administrateurs publient au nom de la structure, gèrent
-            sa fiche, valident les affiliations et partagent sa messagerie.
-          </p>
-        </div>
+        <InfoBanner
+  icon={<Info size={19} />}
+  message="Seuls les administrateurs publient au nom de la structure, gèrent sa fiche, valident les affiliations et partagent sa messagerie."
+/>
       </div>
     </WhiteCard>
   );

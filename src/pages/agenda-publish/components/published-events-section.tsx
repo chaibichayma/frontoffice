@@ -1,3 +1,4 @@
+
 import { CalendarDays, CheckCircle2, Pencil } from 'lucide-react';
 
 import type { PublishedEventsProps } from '../types/published-events.types';
@@ -22,8 +23,8 @@ export function PublishedEventsSection({
       title={event.title}
       description={`${event.date} · ${event.location}`}
       avatar={
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#F9EEEE] text-[#7B2929] dark:bg-red-950/40 dark:text-red-300">
-          <CalendarDays size={21} strokeWidth={1.8} />
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F9EEEE] text-[#7B2929] dark:bg-red-950/40 dark:text-red-300 sm:size-11">
+          <CalendarDays size={20} strokeWidth={1.8} />
         </div>
       }
       badge={
@@ -32,9 +33,9 @@ export function PublishedEventsSection({
           size="sm"
           icon={
             event.statusVariant === 'success' ? (
-              <CheckCircle2 size={15} />
+              <CheckCircle2 size={14} />
             ) : (
-              <Pencil size={14} />
+              <Pencil size={13} />
             )
           }
         >
@@ -43,9 +44,10 @@ export function PublishedEventsSection({
       }
       onClick={onEventClick ? () => onEventClick(event) : undefined}
       className={cn(
-        'py-4 sm:py-5',
+        '!items-center !gap-3 !py-3 sm:!gap-4 sm:!py-4',
         onEventClick && 'cursor-pointer',
       )}
+      contentClassName="!min-w-0"
     />
   );
 
@@ -55,19 +57,21 @@ export function PublishedEventsSection({
       description="Un événement masqué par BCD se corrige, puis vous demandez sa remise en ligne."
       icon={
         <CalendarDays
-          size={25}
+          size={24}
           className="text-[#7B2929] dark:text-red-300"
         />
       }
       className={className}
       padding="md"
-      contentClassName="pt-0"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0"
     >
       <HistorySection
         divider
         gap="none"
+        className="!rounded-none !bg-transparent dark:!bg-transparent"
         headerClassName="hidden"
-        contentClassName="divide-y divide-[#E1E6F0] dark:divide-gray-700"
+        contentClassName="!gap-0 !divide-y !divide-[#E1E6F0] dark:!divide-gray-700"
       >
         {events.map(renderEvent)}
       </HistorySection>

@@ -30,8 +30,9 @@ export function DeleteStructureSection({
     <DetailsCard
       title={data.title}
       icon={<AlertTriangle size={23} />}
+      contentClassName="!pt-0"
       footer={
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <ColoredText>
             {data.footerMessage}
           </ColoredText>
@@ -46,31 +47,27 @@ export function DeleteStructureSection({
         </div>
       }
     >
-      <div className="space-y-5">
-
+      <div className="flex flex-col gap-3">
         {/* DESCRIPTION */}
-        <p className="text-base font-medium leading-relaxed text-[#52617D] dark:text-gray-300 sm:text-lg">
+        <p className="text-sm font-medium leading-relaxed text-[#52617D] dark:text-gray-300 sm:text-base">
           {data.description}
         </p>
 
         {/* CONSEQUENCES */}
-        <div className="space-y-3">
+        <div className="flex flex-col gap-2">
           {data.consequences.map((item) => {
-            const Icon = consequenceIcons[item.id as keyof typeof consequenceIcons];
+            const Icon =
+              consequenceIcons[item.id as keyof typeof consequenceIcons];
 
             return (
               <InfoBanner
                 key={item.id}
                 message={item.message}
-                icon={<Icon size={19} />}
-                className="items-start text-base sm:text-lg"
-                iconClassName="text-[#36749A] dark:text-blue-400"
-                textClassName="font-medium"
+                icon={<Icon size={18} />}
               />
             );
           })}
         </div>
-
       </div>
     </DetailsCard>
   );

@@ -36,7 +36,6 @@ export function NumberCard({
         1,
       );
 
-      // Animation fluide avec ralentissement progressif
       const easedProgress = 1 - Math.pow(1 - progress, 3);
 
       setCount(Math.floor(easedProgress * value));
@@ -65,16 +64,19 @@ export function NumberCard({
         'flex h-full min-h-[125px] items-center justify-center',
         'rounded-2xl border border-[#E1E6F0]',
         'shadow-sm transition-all duration-200',
-        'hover:-translate-y-1 hover:shadow-md',
+        'hover:-translate-y-0.5 hover:shadow-md',
         className,
       )}
     >
-      <div className="flex w-full items-center gap-5">
+      <div className="flex w-full min-w-0 items-center gap-5 sm:gap-6">
+
         {/* ICON */}
         <div
           className={cn(
             'flex shrink-0 items-center justify-center',
             'text-[#34729F] dark:text-blue-400',
+            '[&>svg]:size-12 sm:[&>svg]:size-14',
+            '[&>svg]:stroke-[1.7]',
             iconClassName,
           )}
         >
@@ -85,9 +87,9 @@ export function NumberCard({
         <div className="min-w-0">
           <p
             className={cn(
-              'text-3xl font-extrabold leading-none',
+              'text-3xl font-bold leading-none tracking-tight',
               'text-[#29346F] dark:text-white',
-              'sm:text-4xl lg:text-5xl',
+              'sm:text-4xl lg:text-[50px]',
               valueClassName,
             )}
           >
@@ -96,15 +98,16 @@ export function NumberCard({
 
           <p
             className={cn(
-              'mt-2 text-base font-medium',
+              'mt-2 text-sm font-normal leading-snug',
               'text-[#52617D] dark:text-gray-300',
-              'sm:text-lg',
+              'sm:text-base',
               labelClassName,
             )}
           >
             {label}
           </p>
         </div>
+
       </div>
     </WhiteCard>
   );

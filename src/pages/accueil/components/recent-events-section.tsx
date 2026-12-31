@@ -30,24 +30,13 @@ export function RecentEventsSection({
         <PageHeader
           title={data.title}
           description={data.description}
-          className="mb-8 sm:mb-10"
-          titleClassName="text-3xl font-extrabold leading-tight text-[#171F45] dark:text-white sm:text-4xl lg:text-5xl"
-          descriptionClassName="mt-3 text-lg font-medium text-[#52617D] dark:text-gray-300 sm:text-xl"
           actions={
             <AppButton
               to={data.buttonTo}
+              label={data.buttonLabel}
               variant="outline"
               size="lg"
-              className={cn(
-                'min-h-[52px] whitespace-nowrap',
-                'border-[#CBD3E0] text-[#52617D]',
-                'hover:bg-white hover:text-[#293B70]',
-                'dark:border-gray-600 dark:text-gray-200',
-                'dark:hover:bg-gray-800',
-              )}
-            >
-              {data.buttonLabel}
-            </AppButton>
+            />
           }
         />
 
@@ -58,12 +47,11 @@ export function RecentEventsSection({
               key={event.id}
               image={event.image}
               imageAlt={event.imageAlt}
-              day={event.day}
-              month={event.month}
               status={event.status}
               format={event.format}
               title={event.title}
               information={event.information}
+              description={event.description}
               buttonLabel={event.buttonLabel}
               buttonTo={event.buttonTo}
               buttonVariant={event.buttonVariant}

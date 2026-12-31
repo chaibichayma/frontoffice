@@ -1,11 +1,9 @@
+
 import { useMemo, useState } from 'react';
 import { Bell, ChevronRight } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
-import { WhiteCard } from '@/components/common/whitecard';
-import { CategoryTabs } from '@/components/common/categorytabs';
-import { HistorySection, HistoryItem } from '@/components/common/historysection';
 
 import { notificationTabs, notifications } from '../data/notifications.data';
 
@@ -14,6 +12,9 @@ import type {
   NotificationItem,
   NotificationTone,
 } from '../types/notifications.types';
+import { WhiteCard } from '../../../components/common/whitecard';
+import { CategoryTabs } from '../../../components/common/categorytabs';
+import { HistoryItem, HistorySection } from '../../../components/common/historysection';
 
 interface NotificationsListProps {
   items?: NotificationItem[];
@@ -22,9 +23,9 @@ interface NotificationsListProps {
 }
 
 const toneClasses: Record<NotificationTone, string> = {
-  primary: 'bg-[#EAF1FA] text-[#293B70] dark:bg-blue-900/30 dark:text-blue-300',
+  primary: 'bg-[#EEF2FA] text-[#293B70] dark:bg-blue-900/30 dark:text-blue-300',
   success: 'bg-[#E9F5F0] text-[#168267] dark:bg-emerald-900/30 dark:text-emerald-300',
-  danger: 'bg-[#FCEEEE] text-[#781D1D] dark:bg-red-900/30 dark:text-red-300',
+  danger: 'bg-[#F9EEEE] text-[#781D1D] dark:bg-red-900/30 dark:text-red-300',
   warning: 'bg-[#FFF5DF] text-[#9A6B16] dark:bg-amber-900/30 dark:text-amber-300',
 };
 
@@ -66,7 +67,6 @@ export function NotificationsList({
       contentClassName="!pt-0"
     >
       <div className="flex min-w-0 flex-col gap-5">
-        {/* CATEGORY TABS */}
         <CategoryTabs
           items={tabs}
           value={activeCategory}
@@ -76,7 +76,6 @@ export function NotificationsList({
           className="w-fit max-w-full"
         />
 
-        {/* NOTIFICATION GROUPS */}
         {groups.length > 0 ? (
           groups.map((group) => (
             <HistorySection
@@ -84,14 +83,6 @@ export function NotificationsList({
               title={group.label}
               divider={false}
               gap="sm"
-              className="!rounded-none !bg-transparent"
-              headerClassName={cn(
-                'pb-2',
-                '[&>div>h2]:!text-sm',
-                '[&>div>h2]:!font-bold',
-                '[&>div>h2]:!tracking-wider',
-                '[&>div>h2]:!text-[#64748B]',
-              )}
             >
               {group.items.map((notification) => {
                 const Icon = notification.icon;
@@ -108,36 +99,36 @@ export function NotificationsList({
                       </>
                     }
                     avatar={
-                      <div className="relative flex size-12 shrink-0 items-center justify-center">
+                      <div className="relative flex size-10 shrink-0 items-center justify-center">
                         {notification.unread && (
-                          <span className="absolute -left-2 top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-[#258675]" />
+                          <span className="absolute -left-3 top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-[#258675]" />
                         )}
 
                         <span
                           className={cn(
-                            'flex size-12 items-center justify-center rounded-xl',
+                            'flex size-10 items-center justify-center rounded-lg',
                             toneClasses[notification.tone],
                           )}
                         >
-                          <Icon size={22} strokeWidth={1.9} />
+                          <Icon size={17} strokeWidth={1.8} />
                         </span>
                       </div>
                     }
                     trailing={
                       <ChevronRight
                         size={23}
-                        className="text-[#64748B] dark:text-gray-400"
+                        strokeWidth={1.8}
+                        className="shrink-0 text-[#64748B] dark:text-gray-400"
                       />
                     }
                     onClick={() => onNotificationClick?.(notification)}
                     className={cn(
-                      'rounded-xl px-3 sm:px-4',
+                      'w-full rounded-2xl px-3 sm:px-5',
                       notification.unread
-                        ? 'bg-[#F1F7FB] dark:bg-gray-800'
+                        ? 'bg-[#F0F6FB] dark:bg-gray-800'
                         : 'bg-transparent',
-                      'hover:bg-[#EAF1FA] dark:hover:bg-gray-700',
+                      'hover:bg-[#E7F0F8] dark:hover:bg-gray-700',
                     )}
-                    contentClassName="min-w-0"
                   />
                 );
               })}

@@ -111,7 +111,6 @@ export function EventDetailPage() {
                 variant="danger"
                 size="sm"
                 icon={<Handshake size={16} />}
-                className="!rounded-md !bg-[#781D1D] !text-white dark:!bg-[#781D1D]"
               >
                 {event.category}
               </StatusBadge>
@@ -120,7 +119,6 @@ export function EventDetailPage() {
                 variant="neutral"
                 size="sm"
                 icon={<MonitorSmartphone size={16} />}
-                className="!rounded-md !bg-white/10 !text-white dark:!bg-white/10 dark:!text-white"
               >
                 {event.format}
               </StatusBadge>
@@ -129,7 +127,6 @@ export function EventDetailPage() {
                 variant={event.requestStatusVariant}
                 size="sm"
                 icon={<Hourglass size={16} />}
-                className="!rounded-md !bg-white/10 !text-white dark:!bg-white/10 dark:!text-white"
               >
                 {event.requestStatus}
               </StatusBadge>
@@ -152,9 +149,6 @@ export function EventDetailPage() {
               <IconText
                 icon={<CalendarDays size={22} />}
                 variant="primary"
-                className="!text-white"
-                iconClassName="!text-blue-200 [&>svg]:!text-blue-200"
-                textClassName="!text-white"
               >
                 {event.date}
               </IconText>
@@ -162,9 +156,6 @@ export function EventDetailPage() {
               <IconText
                 icon={<MapPin size={22} />}
                 variant="primary"
-                className="!text-white"
-                iconClassName="!text-blue-200 [&>svg]:!text-blue-200"
-                textClassName="!text-white"
               >
                 {event.location}
               </IconText>
@@ -172,9 +163,6 @@ export function EventDetailPage() {
               <IconText
                 icon={<Users size={22} />}
                 variant="primary"
-                className="!text-white"
-                iconClassName="!text-blue-200 [&>svg]:!text-blue-200"
-                textClassName="!text-white"
               >
                 {event.registered} inscrits sur {event.capacity} places
               </IconText>
@@ -186,23 +174,19 @@ export function EventDetailPage() {
 
               <AppButton
                 variant="maroon"
+                label="Suivre ma demande"
                 size="lg"
                 icon={<Hourglass size={20} />}
                 onClick={() => navigate('/my-requests')}
-                className="!min-h-[68px] !px-7 !text-lg sm:!text-xl"
-              >
-                Suivre ma demande
-              </AppButton>
+              />
 
               <AppButton
                 variant="outline"
+                label="Partager"
                 size="lg"
                 icon={<Share2 size={20} />}
                 onClick={handleShare}
-                className="!min-h-[68px] !border-white/40 !bg-transparent !px-7 !text-lg !text-white hover:!bg-white/10 sm:!text-xl"
-              >
-                Partager
-              </AppButton>
+              />
 
             </div>
 

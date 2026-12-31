@@ -12,25 +12,26 @@ const visibilityIcons = {
 export function ProfileVisibilityInfo() {
   return (
     <div className="w-full min-w-0 space-y-3">
-      {/* SECTION TITLE */}
-      <div className="flex items-center gap-2">
-        <Eye size={19} className="shrink-0 text-[#29346F] dark:text-blue-400" />
 
-        <h3 className="text-sm sm:text-base font-bold text-[#293B70] dark:text-white">
-          Qui voit votre page ?
-        </h3>
-      </div>
+  {/* SECTION TITLE */}
+  <InfoBanner
+    icon={<Eye size={19} />}
+    message="Qui voit votre page ?"
+    iconClassName="!text-[#29346F] dark:!text-blue-400 [&>svg]:!size-[19px]"
+    textClassName="!text-sm sm:!text-base !font-bold !leading-normal !text-[#293B70] dark:!text-white"
+  />
 
-      {/* VISIBILITY INFORMATION */}
-      <div className="space-y-3 pl-0">
-        {profileVisibilityData.map((item) => (
-          <InfoBanner
-            key={item.id}
-            icon={visibilityIcons[item.icon]}
-            message={item.message}
-          />
-        ))}
-      </div>
-    </div>
+  {/* VISIBILITY INFORMATION */}
+  <div className="space-y-3">
+    {profileVisibilityData.map((item) => (
+      <InfoBanner
+        key={item.id}
+        icon={visibilityIcons[item.icon]}
+        message={item.message}
+      />
+    ))}
+  </div>
+
+</div>
   );
 }

@@ -24,8 +24,8 @@ export function ProcessStepCard({
   return (
     <article
       className={cn(
-        'flex h-full min-w-0 flex-col gap-3',
-        'rounded-2xl border p-4 sm:p-5',
+        'flex h-full min-w-0 flex-col gap-2',
+        'rounded-2xl border p-3.5 sm:p-4',
         'transition-colors duration-200',
         variant === 'highlight'
           ? 'border-[#D6DFEF] bg-[#F4F7FC] dark:border-blue-900 dark:bg-blue-950/30'
@@ -34,26 +34,26 @@ export function ProcessStepCard({
       )}
     >
       {/* TITLE */}
-      <div className="flex min-w-0 items-start gap-2.5">
+      <div className="flex min-w-0 items-center gap-2">
         {icon && (
-          <span className="mt-0.5 shrink-0 text-[#293B70] dark:text-blue-300">
+          <span className="flex shrink-0 items-center justify-center text-[#293B70] dark:text-blue-300 [&>svg]:size-[18px]">
             {icon}
           </span>
         )}
 
-        <h3 className="min-w-0 break-words text-lg sm:text-xl font-bold leading-snug text-[#25324B] dark:text-white">
+        <h3 className="min-w-0 break-words text-sm font-bold leading-snug text-[#25324B] dark:text-white sm:text-base">
           {step}. {title}
         </h3>
       </div>
 
       {/* DESCRIPTION */}
-      <p className="text-base sm:text-lg font-medium leading-relaxed text-[#52617D] dark:text-gray-300">
+      <p className="text-sm font-normal leading-relaxed text-[#52617D] dark:text-gray-300 sm:text-base">
         {description}
       </p>
 
       {/* ACTOR */}
       {actor && (
-        <p className="mt-auto pt-1 text-sm sm:text-base font-bold uppercase tracking-wide text-[#293B70] dark:text-blue-300">
+        <p className="mt-auto pt-1 text-xs font-bold uppercase tracking-wide text-[#293B70] dark:text-blue-300 sm:text-sm">
           {actor}
         </p>
       )}

@@ -27,9 +27,8 @@ export function AppSearch({
   return (
     <div
       className={cn(
-        'relative flex min-w-0 items-center',
-        'min-h-[48px] sm:min-h-[60px]',
-        'rounded-lg border border-[#C8CED9]',
+        'relative flex h-[51px] min-w-0 items-center',
+        'rounded-[5px] border border-[#C8CED9]',
         'bg-white dark:bg-[#1F2937]',
         'transition-all duration-200',
         'focus-within:border-[#29346F]',
@@ -41,14 +40,12 @@ export function AppSearch({
         className,
       )}
     >
-      {/* SEARCH ICON */}
       <Search
-        size={21}
+        size={18}
         strokeWidth={1.8}
-        className="ml-4 shrink-0 text-[#64748B] dark:text-gray-400 sm:ml-5"
+        className="ml-4 shrink-0 text-[#64748B] dark:text-gray-400"
       />
 
-      {/* INPUT */}
       <input
         type="search"
         value={value}
@@ -58,9 +55,10 @@ export function AppSearch({
         className={cn(
           'h-full min-w-0 flex-1',
           'bg-transparent outline-none',
-          'px-3 sm:px-4',
-          'text-base sm:text-lg font-medium',
-          'text-[#344054] placeholder:text-base placeholder:font-medium placeholder:text-[#7B8494]',
+          'px-3',
+          'text-[17px] font-normal',
+'text-[#344054]',
+'placeholder:text-[17px] placeholder:font-normal placeholder:text-[#7B8494]',
           'dark:text-white dark:placeholder:text-gray-400',
           'disabled:cursor-not-allowed',
           'border-0 focus:ring-0',
@@ -68,15 +66,14 @@ export function AppSearch({
         )}
       />
 
-      {/* CLEAR BUTTON */}
       {showClear && value && !disabled && (
         <button
           type="button"
           onClick={() => onChange('')}
           aria-label="Effacer la recherche"
-          className="mr-3 flex size-8 shrink-0 items-center justify-center rounded-full text-[#64748B] transition hover:bg-[#F0F3FA] hover:text-[#293B70] dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
+          className="mr-3 flex size-7 shrink-0 items-center justify-center rounded-full text-[#64748B] transition hover:bg-[#F0F3FA] hover:text-[#293B70] dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
         >
-          <X size={17} />
+          <X size={16} />
         </button>
       )}
     </div>

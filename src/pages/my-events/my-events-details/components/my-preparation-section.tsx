@@ -9,7 +9,6 @@ import {
   HistoryItem,
   HistorySection,
 } from '../../../../components/common/historysection';
-import { ProgressField } from '../../../../components/common/progressfield';
 
 interface MyPreparationSectionProps {
   data?: MyPreparationData;
@@ -30,43 +29,32 @@ export function MyPreparationSection({
 
   return (
     <WhiteCard
-      padding="md"
+      padding="sm"
       className="border-[#E1E6F0] dark:border-gray-700"
+      headerClassName="!pb-2"
       contentClassName="!pt-0"
-      title={
-        <div className="flex items-center gap-3">
-          <CircleCheck
-            size={25}
-            className="shrink-0 text-[#29346F] dark:text-blue-400"
-          />
-          <span>{data.title}</span>
-        </div>
+      title={data.title}
+      icon={
+        <CircleCheck
+          size={22}
+          className="text-[#29346F] dark:text-blue-400"
+        />
       }
       action={
         <AppButton
           variant="link"
+          label="Tout voir"
           size="lg"
           icon={<ChevronRight size={21} />}
           iconPosition="right"
           onClick={onViewAll}
-          className="!text-lg sm:!text-xl"
-        >
-          Tout voir
-        </AppButton>
+        />
       }
     >
-      {/* PROGRESS */}
-      <ProgressField
-        value={completedCount}
-        max={totalCount}
-        title={`${completedCount} étapes sur ${totalCount}`}
-        showPercentage
-        color="success"
-        size="md"
-        className="mb-4"
-        percentageClassName="!text-[#258675] dark:!text-emerald-400"
-        barClassName="!h-3"
-      />
+      {/* PREPARATION COUNTER */}
+      <p className="mb-2 text-sm font-medium text-[#64748B] dark:text-gray-400 sm:text-base">
+        {completedCount} étapes sur {totalCount}
+      </p>
 
       {/* PREPARATION HISTORY */}
       <HistorySection
@@ -74,7 +62,7 @@ export function MyPreparationSection({
         divider
         className="!rounded-none !bg-transparent"
         headerClassName="hidden"
-        contentClassName="!gap-0"
+        contentClassName="!gap-0 !p-0"
       >
         {data.steps.map((step) => (
           <HistoryItem
@@ -93,12 +81,12 @@ export function MyPreparationSection({
             description={step.description}
             avatar={
               step.completed ? (
-                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#15936D] text-white sm:size-10">
-                  <CircleCheck size={23} strokeWidth={2.2} />
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#15936D] text-white sm:size-9">
+                  <CircleCheck size={20} strokeWidth={2.2} />
                 </div>
               ) : (
                 <Circle
-                  size={36}
+                  size={32}
                   strokeWidth={1.5}
                   className="shrink-0 text-[#CBD2D9] dark:text-gray-500"
                 />
@@ -108,16 +96,13 @@ export function MyPreparationSection({
               !step.completed && step.actionLabel ? (
                 <AppButton
                   variant="outline"
-                  size="lg"
+                  label={step.actionLabel}
+                  size="md"
                   onClick={() => onCompleteStep?.(step.id)}
-                  className="!min-h-[48px] !px-4 !text-base sm:!text-lg"
-                >
-                  {step.actionLabel}
-                </AppButton>
+                />
               ) : undefined
             }
-            className="!items-start !gap-3 !py-4 sm:!gap-4"
-            contentClassName="!min-w-0"
+            className="flex-wrap gap-2 py-2 sm:flex-nowrap"
           />
         ))}
       </HistorySection>

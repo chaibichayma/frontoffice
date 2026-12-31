@@ -40,13 +40,11 @@ export function DeleteAccountSection({
 
           <AppButton
             variant="outline"
+            label={data.deleteButtonLabel}
             size="lg"
             icon={<X size={20} />}
             onClick={onDelete}
-            className="!border-[#E3B6BC] !text-[#A12B3A] hover:!bg-red-50 dark:!border-red-800 dark:!text-red-400 dark:hover:!bg-red-950/30"
-          >
-            {data.deleteButtonLabel}
-          </AppButton>
+          />
         </div>
       }
     >
@@ -57,8 +55,6 @@ export function DeleteAccountSection({
             key={item.id}
             icon={item.icon}
             message={item.message}
-            className="items-start"
-            iconClassName="mt-1 text-[#356A9A]"
           />
         ))}
       </div>
@@ -69,7 +65,6 @@ export function DeleteAccountSection({
         icon={<KeyRound size={26} />}
         title={data.warningTitle}
         description={data.warningDescription}
-        className="mt-5"
       />
     </DetailsCard>
   );

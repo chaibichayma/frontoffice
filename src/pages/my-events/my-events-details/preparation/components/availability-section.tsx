@@ -43,9 +43,6 @@ export function AvailabilitySection({
           icon={<Check size={19} />}
           variant="secondary"
           size="lg"
-          className="!items-start"
-          iconClassName="!text-[#64748B] dark:!text-gray-400"
-          textClassName="!font-medium"
         >
           {data.footerMessage}
         </ColoredText>
@@ -53,13 +50,11 @@ export function AvailabilitySection({
       footerAction={
         <AppButton
           variant="primary"
+          label={data.saveLabel}
           size="lg"
           icon={<Check size={20} />}
           onClick={handleSave}
-          className="!min-h-14 !px-6 !text-lg"
-        >
-          {data.saveLabel}
-        </AppButton>
+        />
       }
       footerClassName="!gap-4"
     >
@@ -69,8 +64,6 @@ export function AvailabilitySection({
         onChange={setSelectedValues}
         showCount={false}
         showLimit={false}
-        className="!gap-3"
-        optionsClassName="!gap-2.5"
       />
     </DetailsCard>
   );

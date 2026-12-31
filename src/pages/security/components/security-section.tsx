@@ -14,7 +14,6 @@ export function SecuritySection() {
       <PageHeader
         title="Sécurité"
         description="Votre email de connexion, votre mot de passe et la façon dont vous apparaissez quand vous consultez une fiche."
-        className="mb-0"
       />
 
 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">

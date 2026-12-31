@@ -1,9 +1,9 @@
-import { Heart, Package, Sun } from 'lucide-react';
 
+import { Heart, Package, Sun } from 'lucide-react';
 
 import type { FavoriteProductsProps } from '../types/favorite-product.types';
 import { WhiteCard } from '../../../components/common/whitecard';
-import { HistoryItem, HistorySection } from '../../../components/common/historysection';
+import { HistoryItem } from '../../../components/common/historysection';
 import { AppButton } from '../../../components/common/appbutton';
 
 export function FavoriteProducts({
@@ -11,21 +11,23 @@ export function FavoriteProducts({
   onRemove,
 }: FavoriteProductsProps) {
   return (
-    <WhiteCard showHeader={false} padding="lg">
-      <HistorySection
-        title="Favoris"
-        divider
-        gap="none"
-      >
-        {products.map((product) => {
+    <WhiteCard
+      title="Favoris"
+      icon={<Heart size={21} strokeWidth={1.8} />}
+      padding="sm"
+      headerClassName="!pb-2"
+      contentClassName="!pt-0 divide-y divide-[#E1E6F0] dark:divide-gray-700"
+    >
+      {products.length > 0 ? (
+        products.map((product) => {
           const Icon = product.icon === 'product' ? Package : Sun;
 
           return (
             <HistoryItem
               key={product.id}
               title={
-                <div className="flex min-w-0 flex-col items-start gap-2">
-                  <span className="rounded-lg bg-[#EAF1FA] px-3 py-1 text-sm font-bold text-[#293B70] dark:bg-blue-900/40 dark:text-blue-300">
+                <div className="flex min-w-0 flex-col items-start gap-1.5">
+                  <span className="rounded-lg bg-[#EAF1FA] px-2.5 py-1 text-xs font-bold text-[#293B70] dark:bg-blue-900/40 dark:text-blue-300">
                     {product.category}
                   </span>
 
@@ -38,7 +40,7 @@ export function FavoriteProducts({
                 </>
               }
               avatar={
-                <div className="flex size-[76px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#DCEAF5] to-[#A9C9E2] text-[#52617D] dark:from-gray-700 dark:to-gray-600 dark:text-white">
+                <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#DCEAF5] to-[#A9C9E2] text-[#52617D] dark:from-gray-700 dark:to-gray-600 dark:text-white">
                   {product.image ? (
                     <img
                       src={product.image}
@@ -46,7 +48,7 @@ export function FavoriteProducts({
                       className="size-full object-cover"
                     />
                   ) : (
-                    <Icon size={30} strokeWidth={1.6} />
+                    <Icon size={24} strokeWidth={1.6} />
                   )}
                 </div>
               }
@@ -54,20 +56,17 @@ export function FavoriteProducts({
                 <AppButton
                   variant="outline"
                   size="md"
-                  icon={<Heart size={21} />}
+                  icon={<Heart size={17} />}
                   onClick={() => onRemove?.(product)}
-                  className="shrink-0 !px-3"
                   aria-label={`Retirer ${product.name} des favoris`}
                 />
               }
-              className="flex-wrap sm:flex-nowrap"
+              className="flex-wrap gap-2 py-2.5 sm:flex-nowrap"
             />
           );
-        })}
-      </HistorySection>
-
-      {products.length === 0 && (
-        <p className="py-6 text-center text-lg font-semibold text-[#64748B]">
+        })
+      ) : (
+        <p className="py-3 text-center text-sm font-medium text-[#64748B] dark:text-gray-400">
           Aucun produit ou service dans vos favoris.
         </p>
       )}

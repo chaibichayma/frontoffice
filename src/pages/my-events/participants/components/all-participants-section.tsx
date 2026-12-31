@@ -177,7 +177,6 @@ export function AllParticipantsSection({
             resetPagination();
           }}
           placeholder="Nom, fonction, structure"
-          className="min-w-0"
         />
 
         {/* COUNTRY FILTER */}
@@ -190,8 +189,6 @@ export function AllParticipantsSection({
           }}
           options={countryOptions}
           placeholder="Tous les pays"
-          className="min-w-0"
-          selectClassName="!text-base sm:!text-lg !font-medium"
         />
 
         {/* SECTOR FILTER */}
@@ -204,8 +201,6 @@ export function AllParticipantsSection({
           }}
           options={sectorOptions}
           placeholder="Tous les secteurs"
-          className="min-w-0"
-          selectClassName="!text-base sm:!text-lg !font-medium"
         />
 
         {/* SEEKING FILTER */}
@@ -218,8 +213,6 @@ export function AllParticipantsSection({
           }}
           options={seekingFilterOptions}
           placeholder="Ce qu'ils cherchent"
-          className="min-w-0"
-          selectClassName="!text-base sm:!text-lg !font-medium"
         />
       </div>
 
@@ -232,9 +225,6 @@ export function AllParticipantsSection({
             setCommonSlotOnly(checked);
             resetPagination();
           }}
-          className="!gap-3"
-          checkboxClassName="!size-5"
-          labelClassName="!text-base sm:!text-lg !font-medium"
         />
       </div>
 
@@ -252,11 +242,10 @@ export function AllParticipantsSection({
         {hasActiveFilters && (
           <AppButton
             variant="link"
+            label="Réinitialiser les filtres"
             size="md"
             onClick={resetFilters}
-          >
-            Réinitialiser les filtres
-          </AppButton>
+          />
         )}
       </div>
 
@@ -269,7 +258,6 @@ export function AllParticipantsSection({
               {...participant}
               onMessage={() => onMessage?.(participant)}
               onAppointment={() => onAppointment?.(participant)}
-              className="h-full"
             />
           ))}
         </div>
@@ -289,12 +277,10 @@ export function AllParticipantsSection({
 
           <AppButton
             variant="outline"
+            label="Réinitialiser les filtres"
             size="md"
             onClick={resetFilters}
-            className="mt-4"
-          >
-            Réinitialiser les filtres
-          </AppButton>
+          />
         </div>
       )}
 
@@ -325,12 +311,11 @@ export function AllParticipantsSection({
           <div className="mt-6 flex justify-center">
             <AppButton
               variant="outline"
+              label="Charger plus de participants"
               size="lg"
               icon={<RefreshCw size={19} />}
               onClick={onLoadMore}
-            >
-              Charger plus de participants
-            </AppButton>
+            />
           </div>
         )}
     </WhiteCard>

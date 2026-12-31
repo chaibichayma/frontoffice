@@ -20,31 +20,38 @@ export function OrganizationSelector({
   nameClassName,
 }: OrganizationSelectorProps) {
   return (
-    <div className={cn('w-full min-w-0 space-y-2', className)}>
+    <div className={cn('w-full min-w-0 space-y-1', className)}>
       {/* LABEL */}
-      <label className="block text-lg sm:text-xl font-bold text-[#344054] dark:text-gray-200">
+      <label className="block text-base sm:text-lg font-semibold text-[#293B70] dark:text-white">
         {label}
       </label>
 
       {/* ORGANIZATION */}
       <div
         className={cn(
-          'flex min-h-[72px] w-full min-w-0 items-center gap-3',
+          'flex min-h-[64px] w-full min-w-0 items-center gap-3',
           'rounded-2xl border border-[#29346F]',
           'bg-[#EDF2FC] px-4 py-3',
           'dark:border-blue-500 dark:bg-blue-950/30',
         )}
       >
         {icon && (
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#46516F] text-white dark:bg-blue-800">
+          <div
+            className={cn(
+              'flex size-11 shrink-0 items-center justify-center',
+              'rounded-xl bg-[#46516F] text-white',
+              'dark:bg-blue-800',
+            )}
+          >
             {icon}
           </div>
         )}
 
         <span
           className={cn(
-            'min-w-0 break-words text-lg sm:text-xl',
-            'font-bold text-[#293B70] dark:text-white',
+            'min-w-0 break-words',
+            'text-base sm:text-lg font-bold',
+            'text-[#293B70] dark:text-white',
             nameClassName,
           )}
         >
@@ -54,7 +61,12 @@ export function OrganizationSelector({
 
       {/* DESCRIPTION */}
       {description && (
-        <p className="text-base sm:text-lg font-medium leading-relaxed text-[#64748B] dark:text-gray-400">
+        <p
+          className={cn(
+            'text-base sm:text-lg font-normal leading-relaxed',
+            'text-[#64748B] dark:text-gray-400',
+          )}
+        >
           {description}
         </p>
       )}

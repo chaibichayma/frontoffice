@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link2, CheckCircle2, Check } from 'lucide-react';
 
@@ -6,11 +5,16 @@ import { DetailsCard } from '@/components/common/detailscard';
 import { InputField } from '@/components/common/inputfield';
 import { AppButton } from '@/components/common/appbutton';
 
-import { initialSocialData, socialVisibilityLabel } from '../data/social.data';
+import {
+  initialSocialData,
+  socialVisibilityLabel,
+} from '../data/social.data';
+
 import type {
   SocialFormData,
   SocialSectionProps,
 } from '../types/social.types';
+
 import { ColoredText } from '../../../components/common/coloredtext';
 
 export function SocialSection({
@@ -47,15 +51,15 @@ export function SocialSection({
         />
       }
       padding="md"
-      contentClassName="flex flex-col gap-7"
+      contentClassName="-mt-8 flex flex-col gap-4"
       footer={
         <ColoredText
-  variant="success"
-  icon={<CheckCircle2 size={19} />}
-  size="md"
-  textClassName="font-medium"
-  text="Enregistré le 28 octobre"
-/>
+          variant="success"
+          icon={<CheckCircle2 size={19} />}
+          size="md"
+          textClassName="font-medium"
+          text="Enregistré le 28 octobre"
+        />
       }
       footerAction={
         <AppButton

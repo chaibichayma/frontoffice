@@ -29,9 +29,9 @@ export function PageHeader({
     <Container width="fluid" className="!px-0">
       <header
         className={cn(
-          'flex w-full min-w-0 flex-col gap-4',
+          'flex w-full min-w-0 flex-col gap-3',
           'sm:flex-row sm:items-start sm:justify-between',
-          'mb-6 sm:mb-8',
+          'mb-5 sm:mb-6',
           className,
         )}
       >
@@ -39,7 +39,7 @@ export function PageHeader({
           {eyebrow && (
             <p
               className={cn(
-                'mb-4 text-xs font-bold uppercase tracking-wider',
+                'mb-2 text-xs font-semibold uppercase tracking-wider',
                 'text-[#52617D] dark:text-gray-300',
                 eyebrowClassName,
               )}
@@ -48,23 +48,27 @@ export function PageHeader({
             </p>
           )}
 
+          {/* TITLE */}
           <h1
             className={cn(
-              'break-words text-[32px] font-bold leading-tight tracking-tight',
+              'break-words',
+              'text-[28px] sm:text-[32px] lg:text-[36px]',
+              'font-bold leading-tight tracking-tight',
               'text-[#171F45] dark:text-white',
-              'sm:text-[40px] lg:text-[48px]',
               titleClassName,
             )}
           >
             {title}
           </h1>
 
+          {/* DESCRIPTION */}
           {description && (
             <p
               className={cn(
-                'mt-4 text-base font-medium leading-relaxed',
+                'mt-2',
+                'text-base sm:text-lg lg:text-xl',
+                'font-normal leading-relaxed',
                 'text-[#52617D] dark:text-gray-300',
-                'sm:text-xl lg:text-2xl',
                 descriptionClassName,
               )}
             >
@@ -73,6 +77,7 @@ export function PageHeader({
           )}
         </div>
 
+        {/* ACTIONS */}
         {actions && (
           <div className="flex shrink-0 flex-wrap items-center gap-2 sm:justify-end">
             {actions}

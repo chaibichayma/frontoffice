@@ -73,8 +73,6 @@ export function EventParticipationSection({
             showPercentage={false}
             color="danger"
             size="md"
-            className="!block"
-            barClassName="!h-3"
           />
 
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2">
@@ -82,17 +80,11 @@ export function EventParticipationSection({
             <NumberTitle
               number={data.registered}
               title="inscrits"
-              className="!gap-x-1"
-              numberClassName="!text-xl sm:!text-2xl"
-              titleClassName="!text-base !font-medium sm:!text-lg"
             />
 
             <NumberTitle
               number={remainingPlaces}
               title="places restantes"
-              className="!gap-x-1"
-              numberClassName="!text-xl sm:!text-2xl"
-              titleClassName="!text-base !font-medium sm:!text-lg"
             />
 
           </div>
@@ -102,8 +94,6 @@ export function EventParticipationSection({
         <HistorySection
           divider
           gap="none"
-          className="!rounded-none !bg-transparent"
-          contentClassName="!gap-0"
         >
 
           {/* DEADLINE */}
@@ -123,7 +113,6 @@ export function EventParticipationSection({
                 </span>
               </div>
             }
-            className="!items-center !gap-3 !py-3 sm:!py-4"
           />
 
           {/* EVENT DAYS */}
@@ -145,7 +134,6 @@ export function EventParticipationSection({
                   </span>
                 </div>
               }
-              className="!items-center !gap-3 !py-3 sm:!py-4"
             />
           ))}
 
@@ -166,7 +154,6 @@ export function EventParticipationSection({
                 </span>
               </div>
             }
-            className="!items-center !gap-3 !py-3 sm:!py-4"
           />
 
           {/* FORMAT */}
@@ -186,7 +173,6 @@ export function EventParticipationSection({
                 </span>
               </div>
             }
-            className="!items-center !gap-3 !py-3 sm:!py-4"
           />
 
           {/* FEE */}
@@ -206,7 +192,6 @@ export function EventParticipationSection({
                 </span>
               </div>
             }
-            className="!items-center !gap-3 !py-3 sm:!py-4"
           />
 
         </HistorySection>
@@ -233,14 +218,12 @@ export function EventParticipationSection({
         {/* ACTION BUTTON */}
         <AppButton
           variant="outline"
+          label={data.buttonLabel}
           size="lg"
           fullWidth
           icon={<Landmark size={20} />}
           onClick={onViewParticipants}
-          className="!min-h-[56px] !whitespace-normal !px-3 !text-base sm:!text-lg"
-        >
-          {data.buttonLabel}
-        </AppButton>
+        />
 
       </div>
     </WhiteCard>

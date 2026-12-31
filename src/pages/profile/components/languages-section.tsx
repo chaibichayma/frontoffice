@@ -1,10 +1,10 @@
-
 import { useState } from 'react';
 import { Languages, CheckCircle2, Check } from 'lucide-react';
 
 import { DetailsCard } from '@/components/common/detailscard';
 import { SelectField } from '@/components/common/selectfield';
 import { AppButton } from '@/components/common/appbutton';
+import { ColoredText } from '../../../components/common/coloredtext';
 
 import {
   initialLanguagesData,
@@ -17,7 +17,6 @@ import type {
   LanguagesFormData,
   LanguagesSectionProps,
 } from '../types/languages.types';
-import { ColoredText } from '../../../components/common/coloredtext';
 
 export function LanguagesSection({
   initialData,
@@ -53,15 +52,15 @@ export function LanguagesSection({
         />
       }
       padding="md"
-      contentClassName="grid grid-cols-1 gap-5 sm:grid-cols-2"
+      contentClassName="-mt-8 grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2"
       footer={
         <ColoredText
-  variant="success"
-  icon={<CheckCircle2 size={19} />}
-  size="md"
-  textClassName="font-medium"
-  text="Enregistré le 28 octobre"
-/>
+          variant="success"
+          icon={<CheckCircle2 size={19} />}
+          size="md"
+          textClassName="font-medium"
+          text="Enregistré le 28 octobre"
+        />
       }
       footerAction={
         <AppButton
@@ -73,7 +72,6 @@ export function LanguagesSection({
         />
       }
     >
-      {/* INTERFACE LANGUAGE */}
       <SelectField
         id="interfaceLanguage"
         label="Langue de l’interface"
@@ -86,7 +84,6 @@ export function LanguagesSection({
         note={languageNotes.interface}
       />
 
-      {/* CONTENT LANGUAGE */}
       <SelectField
         id="contentLanguage"
         label="Langue de vos contenus"

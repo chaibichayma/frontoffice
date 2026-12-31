@@ -5,12 +5,15 @@ import {
   UserRound,
   Hourglass,
 } from 'lucide-react';
+
 import { WhiteCard } from '../../../components/common/whitecard';
-import { HistoryItem, HistorySection } from '../../../components/common/historysection';
+import {
+  HistoryItem,
+  HistorySection,
+} from '../../../components/common/historysection';
 import { favoritesData } from '../data/favorites-card.data';
 import { AppButton } from '../../../components/common/appbutton';
 import { StatusBadge } from '../../../components/common/statusbadge';
-
 
 export function FavoritesCard() {
   return (
@@ -24,9 +27,9 @@ export function FavoritesCard() {
           <span className="flex items-center gap-3">
             <Heart
               size={23}
-              className="text-[#29346F] dark:text-white"
+              className="shrink-0 text-[#29346F] dark:text-white"
             />
-            Mes favoris
+            <span>Mes favoris</span>
           </span>
         }
         action={
@@ -41,7 +44,7 @@ export function FavoritesCard() {
         }
         divider
         gap="none"
-        headerClassName="pb-2"
+        headerClassName="items-center pb-0"
       >
         {favoritesData.map((favorite) => (
           <HistoryItem

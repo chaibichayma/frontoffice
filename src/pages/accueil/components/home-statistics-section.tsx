@@ -26,9 +26,6 @@ export function HomeStatisticsSection({
         <PageHeader
           title={data.title}
           description={data.description}
-          className="!mb-8 !flex-col !gap-2"
-          titleClassName="!text-[#171F45] dark:!text-white"
-          descriptionClassName="!mt-3 !text-[#52617D] dark:!text-gray-300"
         />
 
         {/* STATISTICS GRID */}

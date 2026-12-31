@@ -47,7 +47,7 @@ export function PastEventsSection({
               padding="lg"
               contentClassName="!pt-0"
             >
-              <div className="mt-5 grid min-w-0 grid-cols-1 items-center gap-5 sm:grid-cols-[84px_minmax(0,1fr)] lg:grid-cols-[84px_minmax(0,1fr)_220px] lg:gap-5">
+              <div className="mt-5 grid min-w-0 grid-cols-1 items-start gap-5 sm:grid-cols-[84px_minmax(0,1fr)] lg:grid-cols-[84px_minmax(0,1fr)_220px] lg:gap-5">
 
                 {/* DATE */}
                 <div className="flex items-start">
@@ -55,8 +55,7 @@ export function PastEventsSection({
                     day={event.day}
                     month={event.month}
                     variant="light"
-                    size="md"
-                    className="!size-[72px] sm:!size-[78px] !bg-[#7B8494] !text-white"
+                    size="lg"
                   />
                 </div>
 
@@ -71,7 +70,6 @@ export function PastEventsSection({
                   {/* DATE AND LOCATION */}
                   <InlineMeta
                     items={[event.date, event.location]}
-                    className="text-base sm:text-lg font-medium"
                   />
 
                   {/* STATUS */}
@@ -90,15 +88,11 @@ export function PastEventsSection({
                     <NumberTitle
                       number={event.confirmedAppointments}
                       title="rendez-vous réalisés"
-                      numberClassName="!text-2xl sm:!text-3xl"
-                      titleClassName="!text-base sm:!text-lg"
                     />
 
                     <NumberTitle
                       number={event.favoriteStructures}
                       title="structures en favoris"
-                      numberClassName="!text-2xl sm:!text-3xl"
-                      titleClassName="!text-base sm:!text-lg"
                     />
                   </div>
 
@@ -108,16 +102,13 @@ export function PastEventsSection({
                 <div className="flex w-full items-center lg:justify-end">
                   <AppButton
   variant="outline"
+  label={event.actionLabel}
   size="lg"
-  fullWidth
-  className="!min-h-[56px] lg:!w-auto"
   onClick={() => {
     onReviewEvent?.(event);
     navigate(`/my-events/past/${event.id}`);
   }}
->
-  {event.actionLabel}
-</AppButton>
+/>
                 </div>
 
               </div>

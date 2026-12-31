@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { MonitorSmartphone } from 'lucide-react';
 
@@ -33,22 +34,17 @@ export function AppointmentPreferenceSection({
   return (
     <WhiteCard
       padding="lg"
-      showHeader={false}
       className="min-w-0"
+      title={data.title}
+      icon={
+        <MonitorSmartphone
+          size={25}
+          className="text-[#29346F] dark:text-blue-400"
+        />
+      }
+      headerClassName="!pb-3"
       contentClassName="!pt-0"
     >
-      {/* HEADER */}
-      <div className="mb-6">
-        <h2 className="mt-5 flex items-center gap-3 text-xl font-bold text-[#171F45] dark:text-white sm:text-2xl">
-          <MonitorSmartphone
-            size={25}
-            className="shrink-0 text-[#29346F] dark:text-blue-400"
-          />
-
-          {data.title}
-        </h2>
-      </div>
-
       {/* APPOINTMENT PREFERENCES */}
       <CategoryTabs
         items={tabs}
@@ -59,9 +55,7 @@ export function AppointmentPreferenceSection({
       {/* INFORMATION */}
       <InfoBanner
         message={data.infoMessage}
-        className="mt-4 !items-start !bg-transparent !p-0"
-        iconClassName="!hidden"
-        textClassName="!text-base !leading-relaxed !text-[#64748B] dark:!text-gray-400 sm:!text-lg"
+        className="mt-3"
       />
     </WhiteCard>
   );

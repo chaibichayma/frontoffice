@@ -5,6 +5,8 @@ export interface OpportunityResult {
   countdown: string;
   closingDate: string;
   closingLabel?: string;
+  etat?: string;
+  closingYear?: string;
   urgency?: 'default' | 'warning';
   isClosed?: boolean;
 

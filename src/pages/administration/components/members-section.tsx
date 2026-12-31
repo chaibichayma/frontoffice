@@ -121,23 +121,19 @@ export function MembersSection({
                     {!member.isAdmin && (
                       <AppButton
                         variant="outline"
+                        label="Inviter comme admin"
                         size="md"
                         icon={<KeyRound size={19} />}
                         onClick={() => onInviteAsAdmin?.(member)}
-                        className="w-full sm:w-auto"
-                      >
-                        Inviter comme admin
-                      </AppButton>
+                      />
                     )}
 
                     <AppButton
                       variant="link"
+                      label="Retirer"
                       size="md"
                       onClick={() => onRemoveMember?.(member)}
-                      className="w-full sm:w-auto text-[#356A9A] dark:text-blue-400"
-                    >
-                      Retirer
-                    </AppButton>
+                    />
                   </div>
                 ) : undefined
               }

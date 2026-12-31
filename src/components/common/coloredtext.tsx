@@ -33,16 +33,16 @@ const variantClasses: Record<ColoredTextVariant, string> = {
 };
 
 const sizeClasses = {
-  sm: 'text-sm sm:text-base font-semibold',
-  md: 'text-base sm:text-lg font-semibold',
-  lg: 'text-lg sm:text-xl font-bold',
+  sm: 'text-sm',
+  md: 'text-base',
+  lg: 'text-lg',
 };
 
 export function ColoredText({
   children,
   text,
   icon,
-  variant = 'secondary',
+  variant = 'success',
   size = 'md',
   className,
   iconClassName,
@@ -53,7 +53,8 @@ export function ColoredText({
   return (
     <div
       className={cn(
-        'flex min-w-0 items-center gap-2',
+        'inline-flex min-w-0 items-center gap-2',
+        'font-normal leading-relaxed',
         variantClasses[variant],
         sizeClasses[size],
         className,
@@ -62,7 +63,7 @@ export function ColoredText({
       {icon && (
         <span
           className={cn(
-            'flex shrink-0 items-center justify-center',
+            'flex shrink-0 items-center justify-center [&>svg]:size-4',
             iconClassName,
           )}
         >
@@ -70,7 +71,12 @@ export function ColoredText({
         </span>
       )}
 
-      <span className={cn('min-w-0 leading-relaxed font-semibold', textClassName)}>
+      <span
+        className={cn(
+          'min-w-0 font-semibold leading-relaxed',
+          textClassName,
+        )}
+      >
         {content}
       </span>
     </div>

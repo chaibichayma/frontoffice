@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   KeyRound,
@@ -60,29 +61,19 @@ export function PasswordSection({
 
   return (
     <WhiteCard
-      showHeader={false}
-      padding="lg"
-      contentClassName="!pt-5"
+      title={data.title}
+      icon={
+        <KeyRound
+          size={24}
+          className="text-[#29346F] dark:text-blue-400"
+        />
+      }
+      description={data.modifiedDate}
+      padding="md"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0"
     >
-      <form onSubmit={handleSubmit} className="space-y-7">
-        {/* HEADER */}
-        <div>
-          <div className="flex items-center gap-3">
-            <KeyRound
-              size={26}
-              className="text-[#29346F] dark:text-blue-400"
-            />
-
-            <h2 className="text-xl sm:text-2xl font-bold text-[#293B70] dark:text-white">
-              {data.title}
-            </h2>
-          </div>
-
-          <p className="mt-2 text-lg sm:text-xl font-medium text-[#64748B] dark:text-gray-400">
-            {data.modifiedDate}
-          </p>
-        </div>
-
+      <form onSubmit={handleSubmit} className="space-y-4">
         {/* CURRENT PASSWORD */}
         <InputField
           id="current-password"
@@ -90,12 +81,12 @@ export function PasswordSection({
           type="password"
           value={currentPassword}
           onChange={(event) => setCurrentPassword(event.target.value)}
-          icon={<Lock size={21} />}
+          icon={<Lock size={20} />}
           autoComplete="current-password"
         />
 
         {/* NEW PASSWORD */}
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           <div className="relative">
             <InputField
               id="new-password"
@@ -104,33 +95,38 @@ export function PasswordSection({
               type={showPassword ? 'text' : 'password'}
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
-              icon={<Lock size={21} />}
+              icon={<Lock size={20} />}
               autoComplete="new-password"
-              inputClassName="pr-28"
             />
 
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-4 top-[43px] z-10 inline-flex items-center gap-2 text-base sm:text-lg font-bold text-[#52617D] hover:text-[#29346F] dark:text-gray-300 dark:hover:text-white"
+              className="
+                absolute right-4 top-[50px] z-10
+                inline-flex items-center gap-2
+                text-sm font-semibold
+                text-[#52617D] hover:text-[#29346F]
+                dark:text-gray-300 dark:hover:text-white
+                sm:text-base
+              "
             >
               {showPassword ? (
-                <EyeOff size={20} />
+                <EyeOff size={19} />
               ) : (
-                <Eye size={20} />
+                <Eye size={19} />
               )}
-
               {showPassword ? data.hideLabel : data.showLabel}
             </button>
           </div>
 
           {/* PASSWORD STRENGTH */}
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <div className="flex gap-1.5">
               {data.requirements.map((requirement) => (
                 <div
                   key={requirement.id}
-                  className={`h-2 flex-1 rounded-full transition-colors ${
+                  className={`h-1.5 flex-1 rounded-full transition-colors ${
                     requirements[requirement.id as keyof typeof requirements]
                       ? 'bg-[#258675]'
                       : 'bg-[#E1E6F0] dark:bg-gray-700'
@@ -139,16 +135,16 @@ export function PasswordSection({
               ))}
             </div>
 
-            <p className="text-lg sm:text-xl font-medium text-[#64748B] dark:text-gray-400">
+            <p className="text-base font-normal text-[#64748B] dark:text-gray-400">
               {data.strengthLabel} :{' '}
-              <span className="font-bold text-[#293B70] dark:text-white">
+              <span className="font-semibold text-[#293B70] dark:text-white">
                 {strength}
               </span>
             </p>
           </div>
 
           {/* REQUIREMENTS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
             {data.requirements.map((requirement) => {
               const isValid =
                 requirements[
@@ -158,16 +154,16 @@ export function PasswordSection({
               return (
                 <div
                   key={requirement.id}
-                  className="flex items-start gap-3 text-base sm:text-lg font-medium"
+                  className="flex min-w-0 items-start gap-2.5 text-sm font-normal sm:text-base"
                 >
                   {isValid ? (
                     <Check
-                      size={20}
+                      size={18}
                       className="mt-0.5 shrink-0 text-[#258675]"
                     />
                   ) : (
                     <X
-                      size={20}
+                      size={18}
                       className="mt-0.5 shrink-0 text-[#64748B] dark:text-gray-400"
                     />
                   )}
@@ -188,15 +184,16 @@ export function PasswordSection({
         </div>
 
         {/* SUBMIT */}
-        <AppButton
-          type="submit"
-          variant="primary"
-          size="lg"
-          icon={<Check size={20} />}
-          disabled={!canSubmit}
-        >
-          {data.buttonLabel}
-        </AppButton>
+        <div className="pt-2">
+          <AppButton
+            type="submit"
+            label={data.buttonLabel}
+            variant="primary"
+            size="lg"
+            icon={<Check size={19} />}
+            disabled={!canSubmit}
+          />
+        </div>
       </form>
     </WhiteCard>
   );

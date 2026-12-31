@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import {
   Building2,
@@ -15,12 +16,12 @@ import { WhiteCard } from '../../../components/common/whitecard';
 import { AppButton } from '../../../components/common/appbutton';
 import { AppSearch } from '../../../components/common/appsearch';
 import { SelectField } from '../../../components/common/selectfield';
+import { CheckboxField } from '../../../components/common/checkbox-field';
 
 import type {
   StructureFiltersData,
   StructureFiltersValues,
 } from '../types/structure-filters.types';
-import { CheckboxField } from '../../../components/common/checkbox-field';
 
 interface StructureFiltersProps {
   data: StructureFiltersData;
@@ -80,67 +81,73 @@ export function StructureFilters({
     ? data.sectors
     : data.sectors.slice(0, data.initialVisibleSectors);
 
+  // SECTION TITLE
   const sectionTitle =
-    'flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[#64748B] dark:text-gray-300';
+    'flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.12em] text-[#64748B] dark:text-gray-300';
 
-  const iconClass = 'size-[18px] shrink-0 text-[#34749C] dark:text-blue-400';
+  const iconClass =
+    'size-[17px] shrink-0 text-[#34749C] dark:text-blue-400';
 
+  // CHECKBOX OPTIONS
   const renderOptions = (
     options: typeof data.types,
     field: 'types' | 'subTypes' | 'sectors',
   ) =>
     options.map((option) => (
-      <div
+      <CheckboxField
         key={option.value}
-        className="flex items-center justify-between gap-3"
-      >
-        <CheckboxField
-          label={option.label}
-          checked={values[field].includes(option.value)}
-          onChange={(checked) =>
-            toggleArrayValue(field, option.value, checked)
-          }
-          className="min-w-0 flex-1"
-        />
-
-        <span className="shrink-0 text-base font-medium text-[#64748B] dark:text-gray-400">
-          {option.count.toLocaleString('fr-FR')}
-        </span>
-      </div>
+        label={option.label}
+        count={option.count.toLocaleString('fr-FR')}
+        checked={values[field].includes(option.value)}
+        onChange={(checked) =>
+          toggleArrayValue(field, option.value, checked)
+        }
+        
+      />
     ));
+
+  // SEE MORE BUTTON
+  const seeMoreClass =
+    'self-start text-base font-bold text-[#34729F] transition-colors hover:text-[#29346F] hover:underline dark:text-blue-400 dark:hover:text-blue-300';
 
   return (
     <WhiteCard
       showHeader={false}
       padding="md"
       className={cn(
-        'w-full min-w-0 rounded-2xl border border-[#DCE3ED]',
-        'bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900',
+        'w-full min-w-0 rounded-2xl',
+        'border border-[#DCE3ED]',
+        'bg-white shadow-sm',
+        'dark:border-gray-700 dark:bg-[#1F2937]',
         className,
       )}
     >
-      <div className="flex flex-col gap-7">
+      <div className="flex flex-col gap-7 sm:gap-8">
+
         {/* HEADER */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <Filter size={20} className="text-[#171F45] dark:text-white" />
-            <h2 className="text-lg font-extrabold text-[#171F45] dark:text-white">
+            <Filter
+              size={19}
+              strokeWidth={1.8}
+              className="shrink-0 text-[#171F45] dark:text-white"
+            />
+
+            <h2 className="text-lg font-bold text-[#171F45] dark:text-white">
               Filtres
             </h2>
           </div>
 
           <AppButton
-            variant="ghost"
+            variant="link"
+            label="Tout effacer"
             size="sm"
             onClick={clearFilters}
-            className="shrink-0 !px-1 text-[#34729F]"
-          >
-            Tout effacer
-          </AppButton>
+          />
         </div>
 
         {/* KEYWORDS */}
-        <div className="flex flex-col gap-3">
+        <div className="flex min-w-0 flex-col gap-3">
           <h3 className={sectionTitle}>
             <Search className={iconClass} />
             Mots-clés
@@ -151,38 +158,39 @@ export function StructureFilters({
             value={values.keyword}
             onChange={(value) => updateField('keyword', value)}
             fullWidth
-            className="w-full"
           />
         </div>
 
         {/* TYPES */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           <h3 className={sectionTitle}>
             <Building2 className={iconClass} />
             Type de structure
           </h3>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {renderOptions(data.types, 'types')}
           </div>
         </div>
 
         {/* SUBTYPES */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           <h3 className={sectionTitle}>
             <Layers3 className={iconClass} />
             Sous-type
           </h3>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {renderOptions(visibleSubTypes, 'subTypes')}
           </div>
 
           {data.subTypes.length > data.initialVisibleSubTypes && (
             <button
               type="button"
-              onClick={() => setShowAllSubTypes((previous) => !previous)}
-              className="self-start text-sm font-bold text-[#34729F] hover:underline dark:text-blue-400"
+              onClick={() =>
+                setShowAllSubTypes((previous) => !previous)
+              }
+              className={seeMoreClass}
             >
               {showAllSubTypes
                 ? 'Voir moins'
@@ -192,7 +200,7 @@ export function StructureFilters({
         </div>
 
         {/* COUNTRY */}
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           <h3 className={sectionTitle}>
             <Globe className={iconClass} />
             Pays
@@ -202,40 +210,44 @@ export function StructureFilters({
             id="structure-country"
             aria-label="Filtrer par pays"
             value={values.country}
-            onChange={(event) => updateField('country', event.target.value)}
+            onChange={(event) =>
+              updateField('country', event.target.value)
+            }
             options={data.countries}
-            containerClassName="gap-0"
-            className="min-h-12"
-            selectClassName="text-base"
           />
         </div>
 
         {/* SECTORS */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           <h3 className={sectionTitle}>
             <Layers3 className={iconClass} />
             Secteur d'activité
           </h3>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {renderOptions(visibleSectors, 'sectors')}
           </div>
 
           {data.sectors.length > data.initialVisibleSectors && (
-            <button
-              type="button"
-              onClick={() => setShowAllSectors((previous) => !previous)}
-              className="self-start text-sm font-bold text-[#34729F] hover:underline dark:text-blue-400"
-            >
-              {showAllSectors
-                ? 'Voir moins'
-                : `Voir les ${data.sectors.length - data.initialVisibleSectors} secteurs`}
-            </button>
+            <AppButton
+  type="button"
+  variant="link"
+  size="sm"
+  onClick={() => setShowAllSectors((previous) => !previous)}
+  className={cn(
+    'hover:!underline dark:!text-blue-400',
+    seeMoreClass,
+  )}
+>
+  {showAllSectors
+    ? 'Voir moins'
+    : `Voir les ${data.sectors.length - data.initialVisibleSectors} secteurs`}
+</AppButton>
           )}
         </div>
 
         {/* SIZE */}
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           <h3 className={sectionTitle}>
             <Users className={iconClass} />
             Taille
@@ -245,34 +257,30 @@ export function StructureFilters({
             id="structure-size"
             aria-label="Filtrer par taille"
             value={values.size}
-            onChange={(event) => updateField('size', event.target.value)}
+            onChange={(event) =>
+              updateField('size', event.target.value)
+            }
             options={data.sizes}
-            containerClassName="gap-0"
-            className="min-h-12"
-            selectClassName="text-base"
           />
         </div>
 
         {/* VERIFICATION */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           <h3 className={sectionTitle}>
             <ShieldCheck className={iconClass} />
             Vérification
           </h3>
 
-          <div className="flex items-center justify-between gap-3">
-            <CheckboxField
-              label="Vérifiés uniquement"
-              checked={values.verifiedOnly}
-              onChange={(checked) => updateField('verifiedOnly', checked)}
-              className="min-w-0 flex-1"
-            />
-
-            <span className="shrink-0 text-base font-medium text-[#64748B] dark:text-gray-400">
-              {data.verifiedCount.toLocaleString('fr-FR')}
-            </span>
-          </div>
+          <CheckboxField
+            label="Vérifiés uniquement"
+            count={data.verifiedCount.toLocaleString('fr-FR')}
+            checked={values.verifiedOnly}
+            onChange={(checked) =>
+              updateField('verifiedOnly', checked)
+            }
+          />
         </div>
+
       </div>
     </WhiteCard>
   );

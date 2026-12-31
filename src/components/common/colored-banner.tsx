@@ -91,7 +91,7 @@ export function ColoredBanner({
   return (
     <div
       className={cn(
-        'flex w-full min-w-0 flex-col gap-4',
+        'flex w-full min-w-0 flex-col gap-3',
         'rounded-2xl border p-4 sm:p-5',
         'sm:flex-row sm:items-center sm:justify-between',
         colors.container,
@@ -101,7 +101,7 @@ export function ColoredBanner({
       {/* CONTENT */}
       <div
         className={cn(
-          'flex min-w-0 flex-1 items-start gap-3 sm:gap-5',
+          'flex min-w-0 flex-1 items-center gap-3 sm:gap-4',
           contentClassName,
         )}
       >
@@ -109,7 +109,7 @@ export function ColoredBanner({
         <div
           className={cn(
             'flex size-11 shrink-0 items-center justify-center',
-            'rounded-xl sm:size-14',
+            'rounded-xl sm:size-12',
             colors.icon,
           )}
         >
@@ -120,11 +120,12 @@ export function ColoredBanner({
         <div className="min-w-0 flex-1">
           <p
             className={cn(
-              'text-base leading-relaxed sm:text-lg',
+              'text-sm leading-relaxed sm:text-base',
+              'font-medium',
               colors.description,
             )}
           >
-            <span className={cn('font-extrabold', colors.title)}>
+            <span className={cn('font-bold', colors.title)}>
               {title}
             </span>
 
@@ -147,7 +148,7 @@ export function ColoredBanner({
             to={buttonTo}
             onClick={onButtonClick}
             fullWidth
-            className="min-h-12 whitespace-nowrap sm:min-w-[190px]"
+            className="min-h-11 whitespace-nowrap sm:min-w-[190px]"
           >
             {buttonLabel}
           </AppButton>

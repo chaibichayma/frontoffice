@@ -19,7 +19,7 @@ interface IconTextProps {
 }
 
 const variantClasses: Record<IconTextVariant, string> = {
-  primary: 'text-[#356A9A] dark:text-blue-400',
+  primary: 'text-[#52617D] dark:text-gray-300',
   success: 'text-[#258675] dark:text-emerald-400',
   warning: 'text-[#B7791F] dark:text-amber-400',
   danger: 'text-[#DC2626] dark:text-red-400',
@@ -38,7 +38,7 @@ export function IconText({
     <div
       className={cn(
         'inline-flex min-w-0 items-center gap-2',
-        'text-base sm:text-lg font-semibold',
+        'text-base sm:text-lg font-normal',
         variantClasses[variant],
         className,
       )}

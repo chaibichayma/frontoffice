@@ -90,13 +90,13 @@ export function DetailsCard({
           {/* ICON + TITLE + DESCRIPTION */}
           <div className="flex min-w-0 flex-1 items-start gap-3">
             {icon && (
-              <div className="flex shrink-0 items-center justify-center">
-                {icon}
-              </div>
+             <div className="flex shrink-0 items-center justify-center pt-0.5 [&>svg]:size-5 [&>svg]:stroke-[2]">
+  {icon}
+</div>
             )}
 
             <div className="flex min-w-0 flex-col gap-1">
-              <h2 className="min-w-0 break-words text-lg sm:text-xl lg:text-2xl font-bold text-[#293B70] dark:text-white">
+              <h2 className="min-w-0 break-words text-base sm:text-lg lg:text-xl font-bold text-[#293B70] dark:text-white">
                 {title}
               </h2>
 
@@ -135,7 +135,7 @@ export function DetailsCard({
             'flex flex-col gap-3',
             'sm:flex-row sm:items-center sm:justify-between',
             'border-t border-[#E1E6F0] dark:border-gray-700',
-            'bg-[#F8FAFC] dark:bg-[#182230]',
+            'bg-[#EEF4FC] dark:bg-[#202F45]',
             paddingClasses[padding],
             footerClassName,
           )}
@@ -145,7 +145,7 @@ export function DetailsCard({
               {footer}
             </div>
           ) : (
-            <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               {footerIcon && (
                 <div className="shrink-0">
                   {footerIcon}

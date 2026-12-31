@@ -69,15 +69,6 @@ export function MarketplaceOffersSection({
             onClick={handleShowMore}
             icon={<Plus size={20} />}
             iconPosition="left"
-            className={cn(
-              'min-h-[58px] min-w-[220px]',
-              'justify-center rounded-lg',
-              'border-[#C8CED9] bg-transparent',
-              'text-base font-bold text-[#344054]',
-              'hover:bg-white hover:text-[#293B70]',
-              'dark:border-gray-700 dark:text-gray-200',
-              'dark:hover:bg-gray-800',
-            )}
           >
             Afficher plus
           </AppButton>

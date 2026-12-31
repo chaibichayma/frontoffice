@@ -1,11 +1,10 @@
-
 import { Volume2 } from 'lucide-react';
 
 import type { OrganizerMessagesData } from '../types/organizer-messages.types';
 import { organizerMessagesData } from '../data/organizer-messages.data';
 
 import { WhiteCard } from '../../../../components/common/whitecard';
-import { HistoryItem, HistorySection } from '../../../../components/common/historysection';
+import { HistoryItem } from '../../../../components/common/historysection';
 
 interface OrganizerMessagesSectionProps {
   data?: OrganizerMessagesData;
@@ -20,26 +19,18 @@ export function OrganizerMessagesSection({
     <WhiteCard
       padding="md"
       className="border-[#E1E6F0] dark:border-gray-700"
-      title={
-        <div className="flex items-start gap-3">
-          <Volume2
-            size={25}
-            className="mt-1 shrink-0 text-[#29346F] dark:text-blue-400"
-          />
-          <span>{data.title}</span>
-        </div>
+      headerClassName="!pb-2"
+      contentClassName="!pt-0"
+      title={data.title}
+      icon={
+        <Volume2
+          size={25}
+          className="text-[#29346F] dark:text-blue-400"
+        />
       }
       description={data.description}
-      contentClassName="!pt-2"
     >
-      {/* ORGANIZER MESSAGES */}
-      <HistorySection
-        divider
-        gap="none"
-        headerClassName="hidden"
-        className="!rounded-none !bg-transparent"
-        contentClassName="!gap-0"
-      >
+      <div className="divide-y divide-[#E1E6F0] dark:divide-gray-700">
         {data.messages.map((message) => (
           <HistoryItem
             key={message.id}
@@ -71,11 +62,9 @@ export function OrganizerMessagesSection({
                 ? () => onMessageClick(message.id)
                 : undefined
             }
-            className="!items-center !gap-3 sm:!gap-4 !py-4"
-            contentClassName="!min-w-0"
           />
         ))}
-      </HistorySection>
+      </div>
     </WhiteCard>
   );
 }

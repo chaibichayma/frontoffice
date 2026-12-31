@@ -1,10 +1,9 @@
+
 import { CalendarDays, Heart, Info } from 'lucide-react';
-
-
 
 import type { FavoriteEventsProps } from '../types/favorite-event.types';
 import { WhiteCard } from '../../../components/common/whitecard';
-import { HistoryItem, HistorySection } from '../../../components/common/historysection';
+import { HistoryItem } from '../../../components/common/historysection';
 import { StatusBadge } from '../../../components/common/statusbadge';
 import { AppButton } from '../../../components/common/appbutton';
 
@@ -13,13 +12,15 @@ export function FavoriteEvents({
   onRemove,
 }: FavoriteEventsProps) {
   return (
-    <WhiteCard showHeader={false} padding="lg">
-      <HistorySection
-        title="Favoris"
-        divider
-        gap="none"
-      >
-        {events.map((event) => (
+    <WhiteCard
+      title="Favoris"
+      icon={<Heart size={21} strokeWidth={1.8} />}
+      padding="sm"
+      headerClassName="!pb-2"
+      contentClassName="!pt-0 divide-y divide-[#E1E6F0] dark:divide-gray-700"
+    >
+      {events.length > 0 ? (
+        events.map((event) => (
           <HistoryItem
             key={event.id}
             title={event.title}
@@ -29,17 +30,16 @@ export function FavoriteEvents({
               </>
             }
             avatar={
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#FCEAEA] text-[#781D1D] dark:bg-red-900/30 dark:text-red-300">
-                <CalendarDays size={23} strokeWidth={1.8} />
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#FCEAEA] text-[#781D1D] dark:bg-red-900/30 dark:text-red-300">
+                <CalendarDays size={20} strokeWidth={1.8} />
               </div>
             }
             action={
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <StatusBadge
                   variant={event.statusVariant}
-                  size="md"
-                  icon={<Info size={16} />}
-                  className="whitespace-nowrap"
+                  size="sm"
+                  icon={<Info size={13} />}
                 >
                   {event.status}
                 </StatusBadge>
@@ -47,20 +47,17 @@ export function FavoriteEvents({
                 <AppButton
                   variant="outline"
                   size="md"
-                  icon={<Heart size={21} />}
+                  icon={<Heart size={17} />}
                   onClick={() => onRemove?.(event)}
-                  className="!px-3"
                   aria-label={`Retirer ${event.title} des favoris`}
                 />
               </div>
             }
-            className="flex-wrap sm:flex-nowrap"
+            className="flex-wrap gap-2 py-2.5 sm:flex-nowrap"
           />
-        ))}
-      </HistorySection>
-
-      {events.length === 0 && (
-        <p className="py-6 text-center text-lg font-semibold text-[#64748B]">
+        ))
+      ) : (
+        <p className="py-3 text-center text-sm font-medium text-[#64748B] dark:text-gray-400">
           Aucun événement dans vos favoris.
         </p>
       )}

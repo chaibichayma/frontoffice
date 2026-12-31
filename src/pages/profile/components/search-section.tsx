@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Target, CheckCircle2, Check } from 'lucide-react';
 
@@ -10,6 +9,7 @@ import { AppButton } from '@/components/common/appbutton';
 
 import type { VisibilityValue } from '@/components/common/visibilitycontrol';
 import type { MultiSelectOption } from '@/components/common/multiselectfield';
+
 import { ColoredText } from '../../../components/common/coloredtext';
 
 interface SearchSectionProps {
@@ -45,9 +45,7 @@ const countryOptions: MultiSelectOption[] = [
   { value: 'tunisia', label: <><span className="fi fi-tn" /> Tunisie</> },
 ];
 
-
 export function SearchSection({ onSave }: SearchSectionProps) {
-  // FORM DATA
   const [formData, setFormData] = useState<SearchFormData>({
     objectives: ['distributor', 'funding'],
     countries: ['spain', 'italy'],
@@ -55,7 +53,6 @@ export function SearchSection({ onSave }: SearchSectionProps) {
       'Des distributeurs en Italie et en Espagne pour notre huile d’olive biologique, et un financement pour une seconde ligne de conditionnement.',
   });
 
-  // VISIBILITY
   const [objectivesVisibility, setObjectivesVisibility] =
     useState<VisibilityValue>('members');
 
@@ -90,15 +87,15 @@ export function SearchSection({ onSave }: SearchSectionProps) {
         />
       }
       padding="md"
-      contentClassName="space-y-7"
+      contentClassName="-mt-8 flex flex-col gap-4"
       footer={
         <ColoredText
-  variant="success"
-  icon={<CheckCircle2 size={19} />}
-  size="md"
-  textClassName="font-medium"
-  text="Enregistré le 28 octobre"
-/>
+          variant="success"
+          icon={<CheckCircle2 size={19} />}
+          size="md"
+          textClassName="font-medium"
+          text="Enregistré le 28 octobre"
+        />
       }
       footerAction={
         <AppButton
@@ -110,8 +107,6 @@ export function SearchSection({ onSave }: SearchSectionProps) {
         />
       }
     >
-
-
       {/* OBJECTIVES */}
       <MultiSelectField
         title="Objectifs"
@@ -150,7 +145,7 @@ export function SearchSection({ onSave }: SearchSectionProps) {
         note="Les pays où vous cherchez des partenaires."
       />
 
-      {/* DESCRIPTION IN TWO LINES */}
+      {/* DESCRIPTION */}
       <TextareaField
         title="En deux lignes"
         titleAction={

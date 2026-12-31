@@ -1,45 +1,48 @@
 
 import { Link } from 'react-router-dom';
-
 import { UserRound, ShieldCheck } from 'lucide-react';
 
 import { Container } from '@/components/common/container';
 
 export function SidebarHeader() {
   return (
-    <Container
-      width="fluid"
-      className="!px-0"
-    >
-      <div className="shrink-0 bg-[#F0F3FA] px-4 sm:px-5 lg:px-6 pt-5 sm:pt-6 lg:pt-7 pb-5 sm:pb-6 dark:bg-[#111827] transition-colors duration-200">
+    <Container width="fluid" className="!px-0 min-w-0">
+      <div className="bg-[#F0F3FA] px-3 pt-4 pb-4 transition-colors duration-200 dark:bg-[#111827] sm:px-4 sm:pt-5 sm:pb-5 lg:px-5">
 
         <Link
           to="/profile"
-          className="flex min-w-0 items-center gap-3 sm:gap-4"
+          className="flex min-w-0 items-center gap-3 sm:gap-3.5 lg:gap-4"
         >
           {/* AVATAR */}
-          <div className="flex size-14 sm:size-16 lg:size-[68px] shrink-0 items-center justify-center rounded-full bg-[#293B70] text-xl sm:text-2xl font-bold text-white">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#293B70] text-lg font-bold text-white sm:size-14 sm:text-xl lg:size-[60px]">
             JJ
           </div>
 
           {/* INFORMATIONS UTILISATEUR */}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
 
-            <span className="truncate text-xl sm:text-2xl lg:text-[26px] font-bold text-[#293B70] dark:text-white">
+            {/* NOM */}
+            <span className="truncate text-lg font-bold leading-tight text-[#293B70] dark:text-white sm:text-xl lg:text-[22px]">
               Janice Joplin
             </span>
 
             {/* RÔLE */}
-            <div className="flex min-w-0 items-center gap-2 text-base sm:text-lg font-bold text-[#293B70] dark:text-blue-300">
-              <ShieldCheck size={19} strokeWidth={2.5} className="shrink-0" />
+            <div className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-[#293B70] dark:text-blue-300 sm:gap-2 sm:text-base">
+              <ShieldCheck
+                className="size-3.5 shrink-0 sm:size-4"
+                strokeWidth={2}
+              />
               <span className="truncate">
                 Administratrice
               </span>
             </div>
 
             {/* STATUT */}
-            <div className="flex min-w-0 items-center gap-2 text-base sm:text-lg font-semibold text-[#64748B] dark:text-gray-400">
-              <UserRound size={19} strokeWidth={2.5} className="shrink-0" />
+            <div className="flex min-w-0 items-center gap-1.5 text-sm font-medium text-[#52617D] dark:text-gray-400 sm:gap-2 sm:text-base">
+              <UserRound
+                className="size-3.5 shrink-0 sm:size-4"
+                strokeWidth={2}
+              />
               <span className="truncate">
                 Membre
               </span>
@@ -49,7 +52,7 @@ export function SidebarHeader() {
         </Link>
 
         {/* SÉPARATEUR */}
-        <div className="mt-5 sm:mt-6 border-b border-[#D9DFEA] dark:border-gray-700" />
+        <div className="mt-4 border-b border-[#D9DFEA] dark:border-gray-700 sm:mt-5" />
 
       </div>
     </Container>

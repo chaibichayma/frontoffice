@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { ShieldCheck, LockKeyhole } from 'lucide-react';
 
@@ -29,12 +30,13 @@ export function TwoFactorAuthenticationSection({
       title={data.title}
       icon={
         <ShieldCheck
-          size={26}
+          size={24}
           className="text-[#29346F] dark:text-blue-400"
         />
       }
-      padding="lg"
-      contentClassName="space-y-5"
+      padding="md"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0 !space-y-3"
     >
       {/* TOGGLE */}
       <ToggleField
@@ -48,9 +50,9 @@ export function TwoFactorAuthenticationSection({
       {/* AUTHENTICATION APPLICATION */}
       <MemberCard
         title={
-          <div className="flex items-center gap-3">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF1FA] text-[#356A9A] dark:bg-blue-950/50 dark:text-blue-300">
-              <LockKeyhole size={24} />
+          <div className="flex items-center gap-2.5">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF1FA] text-[#356A9A] dark:bg-blue-950/50 dark:text-blue-300 sm:size-11">
+              <LockKeyhole size={21} />
             </div>
 
             <span>{data.applicationTitle}</span>
@@ -61,8 +63,6 @@ export function TwoFactorAuthenticationSection({
         actionVariant="primary"
         actionSize="lg"
         onAction={onActivate}
-        className="!min-h-0 !rounded-2xl !border-dashed !border-[#C8CED9] !p-5 sm:!p-6"
-        actionClassName="!w-fit"
       />
     </WhiteCard>
   );

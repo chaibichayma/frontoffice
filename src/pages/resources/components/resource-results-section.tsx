@@ -74,7 +74,6 @@ export function ResourceResultSection({
               size="lg"
               icon={<Plus size={20} />}
               onClick={handleShowMore}
-              className="min-w-[200px]"
             >
               Afficher plus
             </AppButton>

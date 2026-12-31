@@ -32,9 +32,6 @@ export function EventProgramSection({
         }
         divider={false}
         gap="lg"
-        className="!rounded-none !bg-transparent"
-        headerClassName="!pb-2"
-        contentClassName="!gap-3"
       >
         {days.length === 0 ? (
           <p className="py-3 text-base font-medium text-[#64748B] dark:text-gray-400">

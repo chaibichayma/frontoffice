@@ -108,12 +108,11 @@ export function OrganizedEventsSection({
         actions={
           <AppButton
             variant="outline"
+            label="Demander un nouvel événement"
             size="lg"
             icon={<Plus size={21} />}
             onClick={onCreate}
-          >
-            Demander un nouvel événement
-          </AppButton>
+          />
         }
       />
 

@@ -84,66 +84,101 @@ export function Header() {
   return (
     <header
       className={cn(
-        'relative z-20 w-full shrink-0',
+        'relative z-50 w-full min-w-0 max-w-full shrink-0',
+        'overflow-visible',
         'bg-[#171F45] text-white',
         'border-b border-white/10',
+        'transition-shadow duration-200',
         headerSticky && 'shadow-md',
       )}
     >
-      <Container width="fixed" className="!px-3 sm:!px-5 lg:!px-6">
-        <div className="flex min-h-[64px] flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 sm:min-h-[70px] sm:flex-nowrap sm:py-0">
-
+      <Container
+        width="fixed"
+        className="
+          mx-auto w-full min-w-0 max-w-full
+          !px-2
+          sm:!px-4
+          md:!px-5
+          lg:!px-8
+          xl:!px-10
+          2xl:!px-12
+        "
+      >
+        <div
+          className={cn(
+            'flex w-full min-w-0 items-center justify-between',
+            'gap-1.5 sm:gap-2 md:gap-3 lg:gap-4',
+            'min-h-[54px]',
+            'sm:min-h-[60px]',
+            'lg:min-h-[66px]',
+          )}
+        >
           {/* MENU MOBILE */}
           {mobileMode && (
-            <Sheet
-              open={isSidebarSheetOpen}
-              onOpenChange={setIsSidebarSheetOpen}
-            >
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  mode="icon"
-                  aria-label="Ouvrir le menu"
-                  className="size-9 shrink-0 text-white hover:bg-white/10 hover:text-white"
-                >
-                  <Menu className="size-5" />
-                </Button>
-              </SheetTrigger>
-
-              <SheetContent
-                side="left"
-                close={false}
-                className="w-[min(85vw,320px)] gap-0 overflow-hidden p-0"
+            <div className="flex shrink-0 items-center">
+              <Sheet
+                open={isSidebarSheetOpen}
+                onOpenChange={setIsSidebarSheetOpen}
               >
-                <SheetHeader className="p-0 space-y-0" />
-                <SheetBody className="h-full overflow-y-auto p-0">
-                  <SidebarMenu />
-                </SheetBody>
-              </SheetContent>
-            </Sheet>
+                <SheetTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    mode="icon"
+                    aria-label="Ouvrir le menu"
+                    className="
+                      size-8 sm:size-9
+                      text-white
+                      hover:bg-white/10 hover:text-white
+                    "
+                  >
+                    <Menu className="size-5 sm:size-[22px]" />
+                  </Button>
+                </SheetTrigger>
+
+                <SheetContent
+                  side="left"
+                  close={false}
+                  className="
+                    flex w-[min(85vw,320px)] max-w-[320px]
+                    flex-col gap-0 overflow-hidden p-0
+                    bg-[#F0F3FA] dark:bg-[#111827]
+                  "
+                >
+                  <SheetHeader className="space-y-0 p-0" />
+
+                  <SheetBody className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-0">
+                    <SidebarMenu />
+                  </SheetBody>
+                </SheetContent>
+              </Sheet>
+            </div>
           )}
 
-          {/* RÉSEAUX SOCIAUX : TOUJOURS VISIBLES */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-4 lg:gap-6">
+          {/* RÉSEAUX SOCIAUX */}
+          <div className="hidden shrink-0 items-center gap-4 lg:flex xl:gap-6">
             <a
-              href="https://facebook.com"
+              href="https://www.facebook.com"
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook"
-              className="text-xl sm:text-2xl font-bold text-white/90 transition hover:text-white"
+              className="text-white/85 transition hover:text-white"
             >
-              f
+              <svg viewBox="0 0 24 24" className="size-[19px] fill-current">
+                <path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5v3.1h2.7v8h3.2Z" />
+              </svg>
             </a>
 
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="text-base sm:text-lg font-bold text-white/90 transition hover:text-white"
+              className="text-white/85 transition hover:text-white"
             >
-              in
+              <svg viewBox="0 0 24 24" className="size-[19px] fill-current">
+                <path d="M5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM3.6 8.8h3.2V20H3.6V8.8Zm5.2 0h3.1v1.5h.1c.4-.8 1.5-1.8 3.1-1.8 3.3 0 3.9 2.1 3.9 4.8V20h-3.2v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V20H8.8V8.8Z" />
+              </svg>
             </a>
 
             <a
@@ -151,43 +186,65 @@ export function Header() {
               target="_blank"
               rel="noreferrer"
               aria-label="X"
-              className="text-xl sm:text-2xl font-bold text-white/90 transition hover:text-white"
+              className="text-white/85 transition hover:text-white"
             >
-              𝕏
+              <svg viewBox="0 0 24 24" className="size-5 fill-current">
+                <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z" />
+              </svg>
             </a>
 
             <a
-              href="https://youtube.com"
+              href="https://www.youtube.com"
               target="_blank"
               rel="noreferrer"
               aria-label="YouTube"
-              className="text-lg sm:text-xl font-bold text-white/90 transition hover:text-white"
+              className="text-white/85 transition hover:text-white"
             >
-              ▶
+              <svg viewBox="0 0 24 24" className="size-[22px] fill-current">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+              </svg>
             </a>
           </div>
 
           {/* ACTIONS À DROITE */}
-          <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-3 lg:gap-5">
-
-            {/* À PROPOS : TOUJOURS VISIBLE */}
+          <div
+            className={cn(
+              'ml-auto flex min-w-0 shrink-0 items-center justify-end',
+              'gap-0.5',
+              'sm:gap-1',
+              'md:gap-2',
+              'lg:gap-3',
+              'xl:gap-4',
+            )}
+          >
+            {/* À PROPOS */}
             <Link
               to="/about"
-              className="whitespace-nowrap text-sm sm:text-base lg:text-lg font-bold text-white transition hover:text-white/70"
+              className="
+                hidden whitespace-nowrap
+                text-sm font-medium text-white
+                transition hover:text-white/70
+                md:block lg:text-base
+              "
             >
               À propos
             </Link>
 
-            {/* CONTACT : TOUJOURS VISIBLE */}
+            {/* CONTACT */}
             <Link
               to="/contact"
-              className="whitespace-nowrap text-sm sm:text-base lg:text-lg font-bold text-white transition hover:text-white/70"
+              className="
+                hidden whitespace-nowrap
+                text-sm font-medium text-white
+                transition hover:text-white/70
+                md:block lg:text-base
+              "
             >
               Contact
             </Link>
 
             {/* LANGUE */}
-            <div className="relative shrink-0" ref={languageRef}>
+            <div className="relative z-[60] shrink-0" ref={languageRef}>
               <button
                 type="button"
                 onClick={() => setIsLanguageOpen((prev) => !prev)}
@@ -195,15 +252,16 @@ export function Header() {
                 aria-haspopup="true"
                 aria-label="Choisir la langue"
                 className={cn(
-                  'flex h-8 items-center gap-1 rounded-lg',
-                  'border border-white/20 px-2',
-                  'text-white transition hover:bg-white/10',
-                  'sm:h-10 sm:gap-2 sm:px-3 lg:h-[46px] lg:px-4',
+                  'flex h-8 items-center gap-1 rounded-lg px-1.5',
+                  'border border-white/20 text-white',
+                  'transition hover:bg-white/10',
+                  'sm:h-9 sm:gap-1.5 sm:px-2',
+                  'lg:h-10 lg:gap-2 lg:px-3',
                 )}
               >
-                <Globe className="size-3.5 sm:size-4 lg:size-[19px]" />
+                <Globe className="size-3.5 sm:size-4" />
 
-                <span className="text-sm sm:text-base font-bold">
+                <span className="text-xs font-semibold sm:text-sm">
                   {selectedLanguage}
                 </span>
 
@@ -219,15 +277,14 @@ export function Header() {
                 <div
                   className={cn(
                     'absolute right-0 top-full z-[100] mt-2',
-                    'w-[190px] sm:w-[210px]',
+                    'w-[180px] sm:w-[200px]',
                     'rounded-xl border border-[#E5E7EB]',
-                    'bg-white p-2',
+                    'bg-white p-2 text-[#344054]',
                     'shadow-[0_8px_30px_rgba(15,23,42,0.15)]',
                   )}
                 >
                   {languages.map((language) => {
-                    const isSelected =
-                      selectedLanguage === language.code;
+                    const isSelected = selectedLanguage === language.code;
 
                     return (
                       <button
@@ -236,7 +293,7 @@ export function Header() {
                         onClick={() => handleLanguageChange(language.code)}
                         className={cn(
                           'flex w-full items-center justify-between',
-                          'rounded-lg px-3 py-3',
+                          'rounded-lg px-3 py-2.5',
                           'transition-colors hover:bg-[#F0F3FA]',
                           isSelected && 'bg-[#F8FAFC]',
                         )}
@@ -244,7 +301,7 @@ export function Header() {
                         <div className="flex items-center gap-3">
                           <span
                             className={cn(
-                              'text-base sm:text-lg font-bold',
+                              'text-sm font-bold',
                               isSelected
                                 ? 'text-[#293B70]'
                                 : 'text-[#7B8494]',
@@ -255,10 +312,10 @@ export function Header() {
 
                           <span
                             className={cn(
-                              'text-base sm:text-lg',
+                              'text-sm',
                               isSelected
-  ? 'font-bold text-[#293B70]'
-  : 'font-semibold text-[#344054]',
+                                ? 'font-bold text-[#293B70]'
+                                : 'font-medium text-[#344054]',
                             )}
                           >
                             {language.label}
@@ -277,7 +334,9 @@ export function Header() {
 
             {/* TOPBAR STORE CLIENT */}
             {pathname.startsWith('/store-client') ? (
-              <StoreClientTopbar />
+              <div className="min-w-0 shrink-0">
+                <StoreClientTopbar />
+              </div>
             ) : (
               <>
                 {/* MESSAGES */}
@@ -288,11 +347,23 @@ export function Header() {
                       mode="icon"
                       shape="circle"
                       aria-label="Messages"
-                      className="relative size-8 shrink-0 text-white hover:bg-white/10 hover:text-white sm:size-10"
+                      className="
+                        relative size-8 shrink-0
+                        text-white hover:bg-white/10 hover:text-white
+                        sm:size-9 lg:size-10
+                      "
                     >
-                      <MessageCircleMore className="size-5 sm:size-6" />
+                      <MessageCircleMore className="size-[17px] sm:size-5" />
 
-                      <span className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full bg-[#258675] text-xs font-bold text-white sm:size-6 sm:text-sm">
+                      <span
+                        className="
+                          absolute -right-0.5 -top-0.5
+                          flex size-[16px] items-center justify-center
+                          rounded-full bg-[#258675]
+                          text-[9px] font-bold text-white
+                          sm:size-5 sm:text-xs
+                        "
+                      >
                         2
                       </span>
                     </Button>
@@ -307,11 +378,23 @@ export function Header() {
                       mode="icon"
                       shape="circle"
                       aria-label="Notifications"
-                      className="relative size-8 shrink-0 text-white hover:bg-white/10 hover:text-white sm:size-10"
+                      className="
+                        relative size-8 shrink-0
+                        text-white hover:bg-white/10 hover:text-white
+                        sm:size-9 lg:size-10
+                      "
                     >
-                      <Bell className="size-5 sm:size-6" />
+                      <Bell className="size-[17px] sm:size-5" />
 
-                      <span className="absolute -right-0.5 -top-0.5 flex size-5 items-center justify-center rounded-full bg-[#258675] text-xs font-bold text-white sm:size-6 sm:text-sm">
+                      <span
+                        className="
+                          absolute -right-0.5 -top-0.5
+                          flex size-[16px] items-center justify-center
+                          rounded-full bg-[#258675]
+                          text-[9px] font-bold text-white
+                          sm:size-5 sm:text-xs
+                        "
+                      >
                         3
                       </span>
                     </Button>
@@ -322,7 +405,13 @@ export function Header() {
                 <UserDropdownMenu
                   trigger={
                     <img
-                      className="size-8 shrink-0 cursor-pointer rounded-full border-2 border-success sm:size-9"
+                      className="
+                        size-8 shrink-0 cursor-pointer
+                        rounded-full border-2 border-success
+                        object-cover
+                        sm:size-9
+                        lg:size-10
+                      "
                       src={toAbsoluteUrl('/media/avatars/300-2.png')}
                       alt="User Avatar"
                     />

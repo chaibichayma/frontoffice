@@ -43,12 +43,11 @@ export function MyEventsPage() {
 
       <AppButton
         variant="outline"
+        label="Trouver un événement"
         size="lg"
         icon={<Search size={21} />}
         onClick={handleFindEvent}
-      >
-        Trouver un événement
-      </AppButton>
+      />
 
       <MyEventsCategories
         value={activeCategory}

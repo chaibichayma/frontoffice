@@ -10,10 +10,8 @@ interface InputFieldProps
   required?: boolean;
   icon?: ReactNode;
   visibilityLabel?: string;
-
   error?: string;
   note?: string;
-
   containerClassName?: string;
   labelClassName?: string;
   inputClassName?: string;
@@ -47,18 +45,15 @@ export function InputField({
             <label
               htmlFor={id}
               className={cn(
-                'text-xl sm:text-2xl font-bold',
-                'text-[#344054] dark:text-gray-200',
+                'text-base sm:text-lg font-semibold',
+                'text-[#202B45] dark:text-gray-200',
                 labelClassName,
               )}
             >
               {label}
 
               {required && (
-                <span
-                  className="ml-1 text-[#DC2626] dark:text-red-400"
-                  aria-hidden="true"
-                >
+                <span className="ml-1 text-red-600 dark:text-red-400">
                   *
                 </span>
               )}
@@ -66,10 +61,10 @@ export function InputField({
           )}
 
           {visibilityLabel && (
-            <span className="inline-flex shrink-0 items-center gap-2 text-base sm:text-lg font-bold text-[#64748B] dark:text-gray-400">
-              <Globe size={19} />
-              {visibilityLabel}
-            </span>
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-xs sm:text-sm font-bold leading-none text-[#64748B] dark:text-gray-400">
+  <Globe size={15} className="shrink-0" />
+  {visibilityLabel}
+</span>
           )}
         </div>
       )}
@@ -78,34 +73,22 @@ export function InputField({
       <div
         className={cn(
           'flex min-w-0 items-center',
-          'min-h-[48px] sm:min-h-[60px]',
-          'rounded-lg border',
+          'min-h-[42px] sm:min-h-[52px]',
+          'rounded-lg border border-[#D0D5DD]',
           'bg-white dark:bg-[#1F2937]',
           'transition-all duration-200',
-          'focus-within:ring-2',
-
-          error
-            ? [
-                'border-red-500',
-                'focus-within:ring-red-500/10',
-                'dark:border-red-400',
-              ]
-            : [
-                'border-[#C8CED9]',
-                'focus-within:border-[#29346F]',
-                'focus-within:ring-[#29346F]/10',
-                'dark:border-gray-700',
-                'dark:focus-within:border-blue-400',
-                'dark:focus-within:ring-blue-400/10',
-              ],
-
+          'focus-within:border-[#29346F]',
+          'focus-within:ring-2 focus-within:ring-[#29346F]/10',
+          'dark:border-gray-700 dark:focus-within:border-blue-400',
+          'dark:focus-within:ring-blue-400/10',
+          error && 'border-red-500 focus-within:border-red-500',
           inputProps.disabled && 'cursor-not-allowed opacity-60',
           className,
         )}
       >
         {/* ICON */}
         {icon && (
-          <span className="ml-4 flex shrink-0 items-center text-[#64748B] dark:text-gray-400 sm:ml-5">
+          <span className="ml-4 flex shrink-0 items-center text-[#64748B] dark:text-gray-400 [&>svg]:size-5">
             {icon}
           </span>
         )}
@@ -124,14 +107,16 @@ export function InputField({
                 : undefined
           }
           className={cn(
-            'h-full min-h-[46px] min-w-0 w-full flex-1',
+            'h-full min-h-[40px] sm:min-h-[50px]',
+            'min-w-0 w-full flex-1',
             'border-0 bg-transparent outline-none ring-0',
-            'px-4 text-lg sm:text-xl font-semibold',
-            'text-[#344054] placeholder:text-lg placeholder:font-medium placeholder:text-[#98A2B3]',
+            'px-3 text-base sm:text-lg font-normal',
+            'text-[#344054]',
+            'placeholder:text-base sm:placeholder:text-lg',
+            'placeholder:font-normal placeholder:text-[#98A2B3]',
             'focus:outline-none focus:ring-0',
             'dark:text-white dark:placeholder:text-gray-500',
             'disabled:cursor-not-allowed',
-            icon && 'pl-3',
             inputClassName,
           )}
         />
@@ -141,7 +126,7 @@ export function InputField({
       {note && (
         <p
           id={`${id}-note`}
-          className="text-base sm:text-lg font-semibold leading-relaxed text-[#64748B] dark:text-gray-400"
+          className="text-sm sm:text-base font-normal leading-relaxed text-[#64748B] dark:text-gray-400"
         >
           {note}
         </p>
@@ -152,7 +137,7 @@ export function InputField({
         <p
           id={`${id}-error`}
           role="alert"
-          className="text-base sm:text-lg font-semibold text-red-600 dark:text-red-400"
+          className="text-sm sm:text-base font-medium text-red-600 dark:text-red-400"
         >
           {error}
         </p>

@@ -1,4 +1,3 @@
-
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import {
@@ -55,8 +54,8 @@ export function MemberCard({
   return (
     <article
       className={cn(
-        'flex min-w-0 flex-col justify-between',
-        'min-h-[245px] rounded-2xl border p-5',
+        'flex min-w-0 flex-col gap-3',
+        'rounded-2xl border p-4 sm:p-5',
         'border-[#E1E6F0] bg-white',
         'dark:border-gray-700 dark:bg-[#1F2937]',
         'transition-colors duration-200',
@@ -68,11 +67,9 @@ export function MemberCard({
       )}
     >
       {/* INFORMATIONS + ACTION */}
-      <div className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center sm:gap-4">
-
+      <div className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-4">
         {/* IMAGE / LEADING + TEXT */}
         <div className="flex min-w-0 flex-1 items-center gap-3">
-
           {leading && (
             <div className="flex shrink-0 items-center justify-center">
               {leading}
@@ -93,7 +90,7 @@ export function MemberCard({
           <div className="min-w-0 flex-1">
             <h3
               className={cn(
-                'break-words text-lg font-bold sm:text-xl',
+                'break-words text-[15px] font-bold sm:text-base',
                 'text-[#293B70] dark:text-white',
                 titleClassName,
               )}
@@ -104,7 +101,7 @@ export function MemberCard({
             {subtitle && (
               <div
                 className={cn(
-                  'mt-1 break-words text-base sm:text-lg',
+                  'mt-1 break-words text-sm sm:text-base',
                   'font-medium leading-relaxed',
                   'text-[#64748B] dark:text-gray-400',
                   subtitleClassName,
@@ -118,7 +115,7 @@ export function MemberCard({
 
         {/* ACTION */}
         {actionLabel && (
-          <div className="mt-4 shrink-0 sm:mt-0">
+          <div className="mt-3 shrink-0 sm:mt-0">
             <AppButton
               variant={actionVariant}
               size={actionSize}
@@ -138,14 +135,14 @@ export function MemberCard({
 
       {/* DESCRIPTION */}
       {description && (
-        <div className="mt-4 text-base font-medium leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-lg">
+        <div className="text-sm font-medium leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-base">
           {description}
         </div>
       )}
 
       {/* CHILDREN */}
       {children && (
-        <div className="mt-4">
+        <div className="min-w-0">
           {children}
         </div>
       )}

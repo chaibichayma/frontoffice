@@ -1,4 +1,11 @@
-import { Handshake, Inbox, Hourglass, Pencil, CheckCircle2 } from 'lucide-react';
+
+import {
+  Handshake,
+  Inbox,
+  Hourglass,
+  Pencil,
+  CheckCircle2,
+} from 'lucide-react';
 
 import { WhiteCard } from '../../../components/common/whitecard';
 import {
@@ -27,15 +34,15 @@ const statusConfig: Record<
 > = {
   pending: {
     variant: 'warning',
-    icon: <Hourglass size={15} />,
+    icon: <Hourglass size={14} />,
   },
   closed: {
     variant: 'neutral',
-    icon: <Pencil size={15} />,
+    icon: <Pencil size={14} />,
   },
   accepted: {
     variant: 'success',
-    icon: <CheckCircle2 size={15} />,
+    icon: <CheckCircle2 size={14} />,
   },
 };
 
@@ -46,12 +53,17 @@ export function MyEventRequestsSection({
     <WhiteCard
       title={myEventRequestsData.title}
       icon={<Inbox size={23} />}
-      padding="lg"
+      padding="md"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0"
     >
       <HistorySection
-  divider
-  gap="none"
->
+        divider
+        gap="none"
+        className="!rounded-none !bg-transparent dark:!bg-transparent"
+        headerClassName="hidden"
+        contentClassName="!gap-0 !divide-y !divide-[#E1E6F0] dark:!divide-gray-700"
+      >
         {requests.map((request) => {
           const config = statusConfig[request.status];
 
@@ -61,19 +73,21 @@ export function MyEventRequestsSection({
               title={request.title}
               description={request.date}
               avatar={
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F8ECEC] text-[#762020] dark:bg-red-950/40 dark:text-red-300">
-                  <Handshake size={21} />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F8ECEC] text-[#762020] dark:bg-red-950/40 dark:text-red-300 sm:size-11">
+                  <Handshake size={20} strokeWidth={1.8} />
                 </div>
               }
               badge={
                 <StatusBadge
                   variant={config.variant}
                   icon={config.icon}
-                  size="md"
+                  size="sm"
                 >
                   {request.statusLabel}
                 </StatusBadge>
               }
+              className="!items-center !gap-3 !py-3 sm:!gap-4 sm:!py-3.5"
+              contentClassName="!min-w-0"
             />
           );
         })}

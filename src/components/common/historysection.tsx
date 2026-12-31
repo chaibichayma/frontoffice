@@ -46,7 +46,6 @@ export function HistorySection({
   divider = true,
   gap = 'none',
 }: HistorySectionProps) {
-  // Afficher le header uniquement si son contenu existe
   const hasHeader = Boolean(title || description || action);
 
   return (
@@ -59,39 +58,40 @@ export function HistorySection({
         className,
       )}
     >
-      {/* SECTION HEADER */}
+      {/* HEADER */}
       {hasHeader && (
         <div
           className={cn(
-            'flex flex-col gap-2',
-            'sm:flex-row sm:items-start sm:justify-between',
-            'pb-3 sm:pb-4',
+            'flex w-full min-w-0 flex-row items-start justify-between gap-3',
+            'pb-3',
             headerClassName,
           )}
         >
+          {/* TITLE + DESCRIPTION */}
           <div className="min-w-0 flex-1">
             {title && (
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#293B70] dark:text-white">
+              <h2 className="flex min-w-0 items-center text-base font-bold leading-tight text-[#293B70] dark:text-white sm:text-lg">
                 {title}
               </h2>
             )}
 
             {description && (
-              <div className="mt-2 text-lg sm:text-xl font-semibold leading-relaxed text-[#64748B] dark:text-gray-400">
+              <div className="mt-1.5 text-sm font-medium leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-base">
                 {description}
               </div>
             )}
           </div>
 
+          {/* ACTION - ALIGNED WITH TITLE */}
           {action && (
-            <div className="flex shrink-0 items-center sm:justify-end">
+            <div className="flex shrink-0 items-center justify-end">
               {action}
             </div>
           )}
         </div>
       )}
 
-      {/* SECTION CONTENT */}
+      {/* CONTENT */}
       <div
         className={cn(
           'flex min-w-0 flex-col',
@@ -122,35 +122,31 @@ export function HistoryItem({
 }: HistoryItemProps) {
   const content = (
     <>
-      {/* AVATAR OR ICON */}
+      {/* AVATAR */}
       {avatar && (
-        <div className="flex shrink-0 items-center justify-center">
+        <div className="flex shrink-0 items-center justify-center [&>svg]:size-6">
           {avatar}
         </div>
       )}
 
-      {/* MAIN INFORMATION */}
+      {/* TEXT */}
       <div className={cn('min-w-0 flex-1', contentClassName)}>
-        <div className="break-words text-lg sm:text-xl lg:text-2xl font-bold leading-snug text-[#293B70] dark:text-white">
+        <div className="break-words text-sm font-semibold leading-snug text-[#293B70] dark:text-white sm:text-base">
           {title}
         </div>
 
         {description && (
-          <div className="mt-2 break-words text-base sm:text-lg font-medium leading-relaxed text-[#64748B] dark:text-gray-400">
+          <div className="mt-1 break-words text-xs font-normal leading-relaxed text-[#64748B] dark:text-gray-400 sm:text-sm">
             {description}
           </div>
         )}
 
-        {badge && (
-          <div className="mt-2">
-            {badge}
-          </div>
-        )}
+        {badge && <div className="mt-1.5">{badge}</div>}
       </div>
 
-      {/* TRAILING INFORMATION */}
+      {/* DATE */}
       {trailing && (
-        <div className="shrink-0 self-center text-base sm:text-lg font-semibold text-[#64748B] dark:text-gray-400">
+        <div className="shrink-0 self-center whitespace-nowrap text-xs font-medium text-[#64748B] dark:text-gray-400 sm:text-sm">
           {trailing}
         </div>
       )}
@@ -165,8 +161,8 @@ export function HistoryItem({
   );
 
   const classes = cn(
-    'flex min-w-0 items-center gap-3 sm:gap-4',
-    'py-3 sm:py-4',
+    'flex min-w-0 items-center gap-2.5 sm:gap-3',
+    'py-4',
     showDivider && 'border-b border-[#E1E6F0] dark:border-gray-700',
     className,
   );

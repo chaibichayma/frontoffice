@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { CheckCircle2, Cookie } from 'lucide-react';
 
@@ -38,14 +39,15 @@ export function ConsentSection({
       description={data.description}
       icon={
         <CheckCircle2
-          size={25}
+          size={24}
           className="text-[#29346F] dark:text-blue-400"
         />
       }
-      padding="lg"
-      contentClassName="pt-2"
+      padding="md"
+      headerClassName="!pb-3"
+      contentClassName="!pt-0"
     >
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {data.items.map((item) => (
           <ToggleField
             key={item.id}
@@ -54,22 +56,18 @@ export function ConsentSection({
             description={item.description}
             checked={consents[item.id] ?? false}
             onChange={(enabled) => handleToggle(item.id, enabled)}
-            className="!rounded-2xl !p-4 sm:!p-5"
-            switchClassName="!h-[34px] !w-[60px]"
           />
         ))}
       </div>
 
-      <div className="mt-5">
+      <div className="mt-3">
         <AppButton
           variant="link"
+          label={data.manageCookiesLabel}
           size="md"
-          icon={<Cookie size={20} />}
+          icon={<Cookie size={19} />}
           onClick={onManageCookies}
-          className="!h-auto !whitespace-normal !text-left"
-        >
-          {data.manageCookiesLabel}
-        </AppButton>
+        />
       </div>
     </WhiteCard>
   );

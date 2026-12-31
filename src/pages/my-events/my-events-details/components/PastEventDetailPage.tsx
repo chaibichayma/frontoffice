@@ -66,8 +66,7 @@ export function PastEventDetailPage() {
               day={event.day}
               month={event.month}
               variant="light"
-              size="md"
-              className="!bg-[#414B69] !text-white dark:!bg-gray-700"
+              size="lg"
             />
           </div>
 
@@ -85,7 +84,6 @@ export function PastEventDetailPage() {
               <IconText
                 icon={<CalendarDays size={19} />}
                 variant="muted"
-                className="!text-base sm:!text-lg"
               >
                 {event.date}
               </IconText>
@@ -93,7 +91,6 @@ export function PastEventDetailPage() {
               <IconText
                 icon={<MapPin size={19} />}
                 variant="muted"
-                className="!text-base sm:!text-lg"
               >
                 {event.location}
               </IconText>
@@ -101,7 +98,6 @@ export function PastEventDetailPage() {
               <IconText
                 icon={<MonitorSmartphone size={19} />}
                 variant="muted"
-                className="!text-base sm:!text-lg"
               >
                 {event.format}
               </IconText>
@@ -110,7 +106,6 @@ export function PastEventDetailPage() {
                 variant="neutral"
                 size="sm"
                 icon={<LockKeyhole size={16} />}
-                className="!bg-[#E8EBF2] !text-[#52617D] dark:!bg-gray-800 dark:!text-gray-300"
               >
                 {event.status}
               </StatusBadge>
@@ -132,9 +127,6 @@ export function PastEventDetailPage() {
                 de rendez-vous n’est possible.
               </>
             }
-            className="!items-center !gap-3 !rounded-xl !bg-[#EDF1F9] !p-4 sm:!p-5 dark:!bg-gray-800"
-            iconClassName="!text-[#64748B] dark:!text-gray-400"
-            textClassName="!text-base sm:!text-lg !font-medium !leading-relaxed !text-[#52617D] dark:!text-gray-300"
           />
         </div>
 

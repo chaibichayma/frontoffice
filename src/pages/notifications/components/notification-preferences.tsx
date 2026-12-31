@@ -132,9 +132,6 @@ export function NotificationPreferences({
         <InfoBanner
           icon={<Bell size={21} />}
           message={data.infoMessage}
-          className="items-start"
-          iconClassName="mt-1"
-          textClassName="font-medium"
         />
 
       </div>

@@ -9,6 +9,7 @@ import {
   MessageSquare,
   ChevronRight,
   CalendarDays,
+  Handshake,
 } from 'lucide-react';
 
 import type {
@@ -87,12 +88,12 @@ export function RepresentedStructuresSection({
     >
       {/* SEARCH AND COUNT */}
       <div className="mb-5 space-y-3">
-        <p className="text-base sm:text-lg font-medium text-[#64748B] dark:text-gray-400">
-          <strong className="font-bold text-[#171F45] dark:text-white">
+        <p className="text-base sm:text-lg font-normal text-[#64748B] dark:text-gray-400">
+          <strong className="font-normal text-[#171F45] dark:text-white">
             {data.totalCount}
           </strong>{' '}
           structures ·{' '}
-          <strong className="font-bold text-[#171F45] dark:text-white">
+          <strong className="font-normal text-[#171F45] dark:text-white">
             {filteredStructures.length}
           </strong>{' '}
           affichées
@@ -102,149 +103,142 @@ export function RepresentedStructuresSection({
           value={search}
           onChange={setSearch}
           placeholder="Nom de la structure"
-          className="!min-h-[52px] sm:!min-h-[60px]"
         />
       </div>
 
       {/* STRUCTURES */}
-      {filteredStructures.length > 0 ? (
-        <div className="space-y-5">
-          {filteredStructures.map((structure) => {
-            const StructureIcon = structureIcons[structure.icon];
+{filteredStructures.length > 0 ? (
+  <div className="space-y-5">
+    {filteredStructures.map((structure) => {
+      const StructureIcon = structureIcons[structure.icon];
 
-            return (
-              <HistorySection
-                key={structure.id}
-                title={
-                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#356A9A] text-white dark:bg-blue-700">
-                        <StructureIcon size={26} />
-                      </div>
+      return (
+        <HistorySection
+          key={structure.id}
+          title={
+            <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-3">
+              {/* STRUCTURE INFO */}
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex size-[52px] shrink-0 items-center justify-center rounded-xl bg-[#356A9A] text-white dark:bg-blue-700">
+                  <StructureIcon size={26} />
+                </div>
 
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="break-words text-lg sm:text-xl font-bold text-[#171F45] dark:text-white">
-                            {structure.name}
-                          </h3>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="break-words text-lg font-bold text-[#171F45] dark:text-white sm:text-xl">
+                      {structure.name}
+                    </h3>
 
-                          {structure.verified && (
-                            <BadgeCheck
-                              size={22}
-                              className="shrink-0 fill-[#15936D] text-white"
-                            />
-                          )}
-                        </div>
-
-                        <p className="text-base sm:text-lg font-medium text-[#64748B] dark:text-gray-400">
-                          {structure.countryFlag} {structure.country} ·{' '}
-                          {structure.sector}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="shrink-0 text-base sm:text-lg text-[#64748B] dark:text-gray-400">
-                      <strong className="text-[#171F45] dark:text-white">
-                        {structure.representatives.length}
-                      </strong>{' '}
-                      {structure.representatives.length > 1
-                        ? 'représentants'
-                        : 'représentant'}
-                    </p>
+                    {structure.verified && (
+                      <BadgeCheck
+                        size={23}
+                        className="shrink-0 fill-[#15936D] text-white"
+                      />
+                    )}
                   </div>
+
+                  <p className="text-base font-medium text-[#64748B] dark:text-gray-400 sm:text-lg">
+                    {structure.countryFlag} {structure.country} ·{' '}
+                    {structure.sector}
+                  </p>
+                </div>
+              </div>
+
+              {/* REPRESENTATIVES COUNT */}
+<p className="ml-auto shrink-0 text-base font-normal text-[#64748B] dark:text-gray-400 sm:text-lg">
+  <strong className="font-normal text-[#171F45] dark:text-white">
+    {structure.representatives.length}
+  </strong>{' '}
+  {structure.representatives.length > 1
+    ? 'représentants'
+    : 'représentant'}
+</p>
+            </div>
+          }
+          divider
+          gap="md"
+        >
+          {/* REPRESENTATIVES */}
+          <div className="space-y-2 rounded-xl bg-[#F7F9FC] p-2 sm:p-3 dark:bg-gray-800/70">
+            {structure.representatives.map((representative) => (
+              <PersonAppointmentRow
+                key={representative.id}
+                name={representative.name}
+                description={representative.position}
+                actionLabel=""
+                action={
+                  <AppButton
+                    label={
+                      representative.appointmentLabel ?? 'Rendez-vous'
+                    }
+                    variant={
+                      representative.appointmentLabel
+                        ? 'outline'
+                        : 'danger'
+                    }
+                    size="md"
+                    icon={
+                      representative.appointmentLabel
+                        ? <CalendarDays size={18} />
+                        : <Handshake size={18} />
+                    }
+                    onClick={() =>
+                      onAppointment?.(structure, representative)
+                    }
+                  />
                 }
-                divider
-                gap="md"
-              >
-                {/* REPRESENTATIVES */}
-                <div className="space-y-2 rounded-xl bg-[#F7F9FC] p-2 dark:bg-gray-800/70">
-                  {structure.representatives.map((representative) => (
-                    <PersonAppointmentRow
-                      key={representative.id}
-                      name={representative.name}
-                      description={representative.position}
-                      actionLabel=""
-                      className="!border-0 !bg-transparent !px-2 !py-2"
-                      action={
-                        <AppButton
-                          variant={
-                            representative.appointmentLabel
-                              ? 'outline'
-                              : 'secondary'
-                          }
-                          size="md"
-                          icon={
-                            <CalendarDays size={18} />
-                          }
-                          onClick={() =>
-                            onAppointment?.(structure, representative)
-                          }
-                          className="!min-h-12 !px-3 !text-sm sm:!text-base"
-                        >
-                          {representative.appointmentLabel ?? 'Rendez-vous'}
-                        </AppButton>
-                      }
-                    />
-                  ))}
-                </div>
+              />
+            ))}
+          </div>
 
-                {/* STRUCTURE ACTIONS */}
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
-                  <AppButton
-                    variant="link"
-                    size="md"
-                    icon={<MessageSquare size={19} />}
-                    onClick={() => onMessageStructure?.(structure)}
-                    className="!px-1 !text-base sm:!text-lg !text-[#356A9A] dark:!text-blue-400"
-                  >
-                    Écrire à la structure
-                  </AppButton>
+          {/* STRUCTURE ACTIONS */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+            <AppButton
+              variant="link"
+              label="Écrire à la structure"
+              size="md"
+              icon={<MessageSquare size={19} />}
+              onClick={() => onMessageStructure?.(structure)}
+            />
 
-                  <AppButton
-                    variant="link"
-                    size="md"
-                    icon={<ChevronRight size={20} />}
-                    iconPosition="right"
-                    onClick={() => onViewStructure?.(structure)}
-                    className="!px-1 !text-base sm:!text-lg !text-[#356A9A] dark:!text-blue-400"
-                  >
-                    Fiche complète
-                  </AppButton>
-                </div>
-              </HistorySection>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="py-10 text-center">
-          <Building2
-            size={35}
-            className="mx-auto text-[#94A3B8] dark:text-gray-500"
-          />
+            <AppButton
+              variant="link"
+              label="Fiche complète"
+              size="md"
+              icon={<ChevronRight size={20} />}
+              iconPosition="right"
+              onClick={() => onViewStructure?.(structure)}
+            />
+          </div>
+        </HistorySection>
+      );
+    })}
+  </div>
+) : (
+  <div className="py-10 text-center">
+    <Building2
+      size={35}
+      className="mx-auto text-[#94A3B8] dark:text-gray-500"
+    />
 
-          <p className="mt-3 text-lg font-semibold text-[#64748B] dark:text-gray-400">
-            Aucune structure ne correspond à votre recherche.
-          </p>
+    <p className="mt-3 text-lg font-semibold text-[#64748B] dark:text-gray-400">
+      Aucune structure ne correspond à votre recherche.
+    </p>
 
-          <AppButton
-            variant="outline"
-            size="md"
-            onClick={() => setSearch('')}
-            className="mt-4"
-          >
-            Réinitialiser la recherche
-          </AppButton>
-        </div>
-      )}
+    <AppButton
+      variant="outline"
+      label="Réinitialiser la recherche"
+      size="md"
+      onClick={() => setSearch('')}
+    />
+  </div>
+)}
 
       {/* INFORMATION */}
       <div className="mt-6 border-t border-[#E1E6F0] pt-5 dark:border-gray-700">
         <InfoBanner
           icon={<Building2 size={19} />}
           message={data.information}
-          className="!items-start !gap-3"
-          iconClassName="!mt-1 !text-[#29346F] dark:!text-blue-400"
-          textClassName="!text-base sm:!text-lg !font-medium !text-[#52617D] dark:!text-gray-300"
         />
       </div>
     </WhiteCard>

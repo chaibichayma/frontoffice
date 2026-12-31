@@ -7,6 +7,7 @@ import { MENU_SIDEBAR } from '@/config/menu.config';
 import { useMenu } from '@/hooks/use-menu';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useSettings } from '@/providers/settings-provider';
+
 import { Container } from '@/components/common/container';
 
 import { Footer } from './components/footer';
@@ -32,6 +33,10 @@ export function Demo1Layout() {
     } else {
       bodyClass.remove('sidebar-collapse');
     }
+
+    return () => {
+      bodyClass.remove('sidebar-collapse');
+    };
   }, [settings.layouts.demo1.sidebarCollapse]);
 
   // CURRENT LAYOUT
@@ -59,43 +64,86 @@ export function Demo1Layout() {
         <title>{item?.title}</title>
       </Helmet>
 
-      <div className="flex min-h-screen w-full flex-col bg-[#F0F3FA] dark:bg-[#111827]">
-
+      <div
+        className="
+          flex min-h-dvh w-full min-w-0 max-w-full
+          flex-col overflow-x-clip
+          bg-[#F0F3FA] dark:bg-[#111827]
+        "
+      >
         {/* HEADER */}
-        <Header />
+        <header className="w-full min-w-0 max-w-full shrink-0">
+          <Header />
+        </header>
 
         {/* MAIN NAVBAR */}
-        <MainNavbar />
+        <div className="w-full min-w-0 max-w-full shrink-0">
+          <MainNavbar />
+        </div>
 
-        {/* SIDEBAR + CONTENT */}
-        <div className="flex flex-1 items-stretch bg-[#F0F3FA] dark:bg-[#111827]">
-
+        {/* MAIN CONTENT AREA */}
+        <div
+          className="
+            w-full min-w-0 max-w-full flex-1
+            overflow-x-clip
+            bg-[#F0F3FA] dark:bg-[#111827]
+          "
+        >
+          {/* CENTERED CONTAINER */}
           <Container
             width="fluid"
-            className="flex flex-1 min-w-0 items-stretch !px-0 bg-[#F0F3FA] dark:bg-[#111827]"
+            className="
+              mx-auto flex w-full min-w-0 max-w-[1350px]
+              items-stretch
+              !px-3
+              sm:!px-5
+              md:!px-6
+              lg:!px-7
+              xl:!px-8
+              2xl:!px-10
+              bg-[#F0F3FA] dark:bg-[#111827]
+            "
           >
+            {/* SIDEBAR - DESKTOP */}
+            {!isMobile && (
+              <div className="hidden w-auto shrink-0 lg:flex">
+                <Sidebar />
+              </div>
+            )}
 
-            {/* SIDEBAR */}
-            {!isMobile && <Sidebar />}
-
-            {/* MAIN CONTENT */}
-            <div className="flex min-w-0 flex-1 flex-col bg-[#F0F3FA] dark:bg-[#111827]">
-
+            {/* PAGE CONTENT */}
+            <div
+              className="
+                flex min-h-0 min-w-0 w-full max-w-full
+                flex-1 flex-col
+                overflow-x-clip
+                bg-[#F0F3FA] dark:bg-[#111827]
+              "
+            >
               <main
-                className="flex-1 min-w-0 bg-[#F0F3FA] dark:bg-[#111827] px-5 py-8 lg:px-10 lg:py-9"
                 role="main"
+                className="
+                  min-h-0 min-w-0 w-full max-w-full flex-1
+                  overflow-x-clip
+                  bg-[#F0F3FA] dark:bg-[#111827]
+                  px-2 py-5
+                  sm:px-3 sm:py-6
+                  md:px-4 md:py-7
+                  lg:px-5 lg:py-8
+                  xl:px-6 xl:py-9
+                  2xl:px-7
+                "
               >
                 <Outlet />
               </main>
-
             </div>
-
           </Container>
         </div>
 
         {/* FOOTER */}
-        <Footer />
-
+        <div className="w-full min-w-0 max-w-full shrink-0">
+          <Footer />
+        </div>
       </div>
     </>
   );

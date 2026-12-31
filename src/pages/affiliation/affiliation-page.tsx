@@ -21,7 +21,7 @@ export function AffiliationPage() {
       />
 
       {/* MAIN CONTENT */}
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[1.4fr_1fr]">
 
         {/* LEFT COLUMN */}
         <div className="min-w-0">

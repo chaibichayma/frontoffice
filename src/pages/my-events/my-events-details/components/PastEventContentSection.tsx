@@ -59,14 +59,12 @@ export function PastEventContentSection({
 
             <AppButton
               variant="link"
+              label="Page de l’événement"
               size="md"
               icon={<ExternalLink size={19} />}
               iconPosition="right"
               to={data.eventPageUrl}
-              className="!justify-start !text-base sm:!justify-center sm:!text-lg"
-            >
-              Page de l’événement
-            </AppButton>
+            />
 
           </div>
 
@@ -78,9 +76,6 @@ export function PastEventContentSection({
                 key={statistic.label}
                 number={statistic.number}
                 title={statistic.label}
-                className="!gap-x-1"
-                numberClassName="!text-2xl sm:!text-3xl"
-                titleClassName="!text-base sm:!text-lg !font-medium"
               />
             ))}
 
@@ -90,9 +85,6 @@ export function PastEventContentSection({
           <InfoBanner
             icon={<Info size={19} />}
             message={data.description}
-            className="!items-start !gap-2 !bg-transparent !p-0"
-            iconClassName="!hidden"
-            textClassName="!text-base !font-medium !leading-relaxed !text-[#52617D] sm:!text-lg dark:!text-gray-300"
           />
 
         </div>
@@ -135,19 +127,14 @@ export function PastEventContentSection({
                   description={`${document.format} · ${document.size}`}
                   initials="PDF"
                   avatarClassName="!size-11 !rounded-lg !bg-[#F0F3FA] dark:!bg-gray-700"
-                  nameClassName="!text-base sm:!text-lg"
-                  descriptionClassName="!text-sm sm:!text-base !font-medium"
-                  className="!rounded-xl !px-3 !py-3 sm:!px-4"
                   action={
                     <AppButton
                       variant="link"
+                      label="Télécharger"
                       size="md"
                       icon={<Download size={20} />}
                       onClick={() => handleDownload(document)}
-                      className="!px-1 !text-sm sm:!text-base"
-                    >
-                      Télécharger
-                    </AppButton>
+                    />
                   }
                 />
               ))}

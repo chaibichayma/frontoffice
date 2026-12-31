@@ -285,8 +285,6 @@ export const latestNewsData: LatestNewsSectionData = {
       id: 'accord-origine-agroalimentaire',
       image: '/media/events/rencontres-btp.jpeg',
       imageAlt: 'Actualités agroalimentaires méditerranéennes',
-      day: '18',
-      month: 'OCT.',
       dateLabel: '18 octobre 2026',
       title: "Agroalimentaire : ce que change le nouvel accord d'origine",
       description:
@@ -297,8 +295,6 @@ export const latestNewsData: LatestNewsSectionData = {
       id: 'janice-joplin-sahel-agri',
       image: '/media/events/rencontres-btp.jpeg',
       imageAlt: 'Actualité de la coopérative Sahel Agri Coop',
-      day: '11',
-      month: 'OCT.',
       dateLabel: '11 octobre 2026',
       title: 'Trois questions à Janice Joplin, Sahel Agri Coop',
       description:
@@ -309,8 +305,6 @@ export const latestNewsData: LatestNewsSectionData = {
       id: 'bilan-forum-medtech',
       image: '/media/events/rencontres-btp.jpeg',
       imageAlt: 'Forum MedTech',
-      day: '02',
-      month: 'OCT.',
       dateLabel: '2 octobre 2026',
       title: 'Bilan du Forum MedTech : 312 rendez-vous en deux jours',
       description:

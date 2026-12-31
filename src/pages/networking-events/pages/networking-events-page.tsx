@@ -50,37 +50,35 @@ export function NetworkingEventsPage() {
         <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5 lg:px-8 xl:px-10">
 
           {/* PAGE HEADER */}
-          <PageHeader
-            title={data.title}
-            description={data.description}
-            className="!mb-4"
-            titleClassName="!text-2xl sm:!text-3xl md:!text-[40px] lg:!text-[48px]"
-            descriptionClassName="!text-sm sm:!text-base lg:!text-xl"
-            actions={
-              <div className="w-full min-w-0 sm:w-[260px] lg:w-[290px]">
-                <SelectField
-                  options={data.sortOptions ?? []}
-                  value={sortBy}
-                  onChange={(event) =>
-                    setSortBy(event.target.value as SortOption)
-                  }
-                  icon={<ListFilter size={20} />}
-                  placeholder="Trier les événements"
-                  className="!min-h-[46px] sm:!min-h-[52px]"
-                  selectClassName="!text-sm sm:!text-base lg:!text-lg"
-                  containerClassName="!gap-0"
-                />
-              </div>
-            }
-          />
+          {/* PAGE HEADER */}
+<PageHeader
+  title={data.title}
+  description={data.description}
+/>
 
-          {/* OPEN EVENTS COUNT */}
-          <p className="mt-3 text-sm font-semibold text-[#64748B] dark:text-gray-400 sm:text-base lg:text-lg">
-            <span className="font-bold text-[#171F45] dark:text-white">
-              {data.openEventsCount}
-            </span>{' '}
-            événements ouverts aux inscriptions
-          </p>
+{/* OPEN EVENTS COUNT + SORT */}
+<div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+  <p className="text-sm font-semibold text-[#64748B] dark:text-gray-400 sm:text-base lg:text-lg">
+    <span className="font-bold text-[#171F45] dark:text-white">
+      {data.openEventsCount}
+    </span>{' '}
+    événements ouverts aux inscriptions
+  </p>
+
+  <div className="w-full min-w-0 sm:w-[260px] lg:w-[290px]">
+    <SelectField
+      options={data.sortOptions ?? []}
+      value={sortBy}
+      onChange={(event) =>
+        setSortBy(event.target.value as SortOption)
+      }
+      icon={<ListFilter size={20} />}
+      placeholder="Trier les événements"
+    />
+  </div>
+</div>
+
+         
 
           {/* MAIN GRID */}
           <div className="mt-5 grid grid-cols-1 items-start gap-5 sm:mt-7 sm:gap-6 lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">

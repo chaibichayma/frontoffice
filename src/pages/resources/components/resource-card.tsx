@@ -1,4 +1,5 @@
-import { FileText, Lock } from 'lucide-react';
+
+import { FileText, Lock, Video } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
@@ -34,23 +35,32 @@ export function ResourceCard({
     isLocked = true,
   } = resource;
 
+  const isVideo = format.toLowerCase().includes('vidéo');
+
   return (
     <WhiteCard
-      padding="md"
+      padding="lg"
+      showHeader={false}
       className={cn(
         'w-full min-w-0 overflow-hidden',
-        'border border-[#DCE3ED] bg-white',
-        'shadow-sm transition-all duration-200',
-        'hover:-translate-y-0.5 hover:shadow-md',
+        'rounded-2xl border border-[#DCE3ED]',
+        'bg-white shadow-sm',
+        'transition-shadow duration-200 hover:shadow-md',
         'dark:border-gray-700 dark:bg-[#1F2937]',
         className,
       )}
-      contentClassName="w-full min-w-0"
-      showHeader={false}
+      contentClassName="!p-5 sm:!p-6"
     >
-      <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:gap-5">
+      <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:gap-6">
+
         {/* IMAGE */}
-        <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-xl bg-[#EAF1FA] sm:h-[170px] sm:w-[170px]">
+        <div
+          className={cn(
+            'relative h-44 w-full shrink-0 overflow-hidden',
+            'rounded-xl bg-[#EAF1FA]',
+            'sm:size-[170px]',
+          )}
+        >
           <img
             src={image}
             alt={imageAlt}
@@ -63,7 +73,11 @@ export function ResourceCard({
             <StatusBadge
               variant={formatVariant}
               size="sm"
-              icon={<FileText size={15} />}
+              icon={
+                isVideo
+                  ? <Video size={15} />
+                  : <FileText size={15} />
+              }
               className="!rounded-lg !bg-white !text-[#293B70] shadow-sm"
             >
               {format.split(' · ')[0]}
@@ -73,6 +87,7 @@ export function ResourceCard({
 
         {/* CONTENT */}
         <div className="flex min-w-0 flex-1 flex-col">
+
           {/* BADGES */}
           <div className="flex flex-wrap items-center gap-2">
             <StatusBadge variant={typeVariant} size="sm">
@@ -85,20 +100,43 @@ export function ResourceCard({
           </div>
 
           {/* TITLE */}
-          <h3 className="mt-3 break-words text-lg font-extrabold leading-snug text-[#171F45] dark:text-white sm:text-xl">
+          <h3
+            className={cn(
+              'mt-3 break-words',
+              'text-lg font-bold leading-snug',
+              'text-[#171F45] dark:text-white',
+              'sm:text-xl',
+            )}
+          >
             {title}
           </h3>
 
           {/* DESCRIPTION */}
-          <p className="mt-2 text-sm leading-relaxed text-[#64748B] dark:text-gray-300 sm:text-base">
+          <p
+            className={cn(
+              'mt-2 break-words',
+              'text-base font-normal leading-relaxed',
+              'text-[#596579] dark:text-gray-300',
+            )}
+          >
             {description}
           </p>
 
           {/* METADATA */}
-          <InlineMeta
-            items={metaItems}
-            className="mt-3 gap-x-3 gap-y-2 text-sm sm:text-base"
-          />
+          <div
+            className={cn(
+              'mt-4 flex min-w-0 flex-wrap items-center',
+              'gap-x-5 gap-y-2',
+              'text-base text-[#596579] dark:text-gray-300',
+              '[&>*]:inline-flex [&>*]:min-w-0',
+              '[&>*]:items-center [&>*]:gap-2',
+            )}
+          >
+            <InlineMeta
+              items={metaItems}
+              className="flex flex-wrap items-center gap-x-5 gap-y-2"
+            />
+          </div>
 
           {/* ACTION */}
           <div className="mt-4 flex justify-start sm:mt-auto sm:justify-end">
@@ -107,12 +145,13 @@ export function ResourceCard({
               size="md"
               to={to}
               onClick={onClick}
-              icon={
-                isLocked
-                  ? <Lock size={17} />
-                  : undefined
-              }
-              className="!px-0 font-bold text-[#34729F] dark:text-blue-300"
+              icon={isLocked ? <Lock size={17} /> : undefined}
+              className={cn(
+                '!h-auto !min-h-0 !px-0 !py-1',
+                'text-base font-bold',
+                'text-[#34729F] hover:text-[#234B6D]',
+                'dark:text-blue-300 dark:hover:text-blue-200',
+              )}
             >
               {buttonLabel}
             </AppButton>

@@ -47,7 +47,7 @@ export function OngoingEventsSection({
               padding="lg"
               contentClassName="!pt-0"
             >
-              <div className="mt-5 grid min-w-0 grid-cols-1 items-center gap-5 sm:grid-cols-[84px_minmax(0,1fr)] lg:grid-cols-[84px_minmax(0,1fr)_220px] lg:gap-5">
+              <div className="mt-5 grid min-w-0 grid-cols-1 items-start gap-5 sm:grid-cols-[84px_minmax(0,1fr)] lg:grid-cols-[84px_minmax(0,1fr)_220px] lg:gap-5">
 
                 {/* DATE */}
                 <div className="flex items-start">
@@ -55,8 +55,7 @@ export function OngoingEventsSection({
                     day={event.day}
                     month={event.month}
                     variant="primary"
-                    size="md"
-                    className="!size-[72px] sm:!size-[78px]"
+                    size="lg"
                   />
                 </div>
 
@@ -71,7 +70,6 @@ export function OngoingEventsSection({
                   {/* DATE AND LOCATION */}
                   <InlineMeta
                     items={[event.date, event.location]}
-                    className="text-base sm:text-lg font-medium"
                   />
 
                   {/* STATUS */}
@@ -89,9 +87,6 @@ export function OngoingEventsSection({
                   <InfoBanner
                     icon={<Info size={18} />}
                     message={event.information}
-                    className="items-start !gap-2"
-                    iconClassName="mt-1"
-                    textClassName="text-base sm:text-lg font-medium"
                   />
 
                 </div>
@@ -100,6 +95,7 @@ export function OngoingEventsSection({
                 <div className="flex w-full items-center lg:justify-end">
                   <AppButton
   variant="outline"
+  label={event.actionLabel}
   size="lg"
   fullWidth
   className="!min-h-[56px] lg:!w-auto"
@@ -107,9 +103,7 @@ export function OngoingEventsSection({
     onOpenEvent?.(event);
     navigate(`/events/${event.id}`);
   }}
->
-  {event.actionLabel}
-</AppButton>
+/>
                 </div>
 
               </div>

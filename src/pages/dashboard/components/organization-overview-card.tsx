@@ -21,6 +21,7 @@ export function OrganizationOverviewCard() {
   return (
     <DetailsCard
       title={data.name}
+      headerClassName="!pb-0"
       icon={
         <Building2
           size={23}
@@ -59,7 +60,7 @@ export function OrganizationOverviewCard() {
       footerClassName="bg-[#F8FAFC] dark:bg-[#182230]"
     >
 
-      <div className="space-y-6">
+      <div className="space-y-5 -mt-3">
 
         {/* AFFILIATION REQUESTS */}
         {data.pendingRequests > 0 && (

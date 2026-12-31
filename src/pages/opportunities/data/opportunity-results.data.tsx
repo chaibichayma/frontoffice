@@ -1,3 +1,4 @@
+
 import {
   Award,
   FileText,
@@ -54,7 +55,8 @@ export const opportunityResultsData: OpportunityResultsData = {
     {
       id: '3',
       countdown: 'J-73',
-      closingDate: '10 janv. 2027',
+      closingDate: '10 janv.',
+      closingYear: '2027',
       closingLabel: 'Clôture',
       category: "Appel d'offres",
       categoryIcon: <FileText size={15} />,
@@ -72,9 +74,10 @@ export const opportunityResultsData: OpportunityResultsData = {
     },
     {
       id: '4',
-      countdown: 'Clôturée',
+      countdown: '',
       closingDate: '31 oct.',
       closingLabel: '',
+      etat: 'Clôturée',
       isClosed: true,
       category: "Appel d'offres",
       categoryIcon: <FileText size={15} />,

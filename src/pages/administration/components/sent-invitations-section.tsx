@@ -50,20 +50,17 @@ export function SentInvitationsSection({
           <ColoredText
             variant="muted"
             size="md"
-            textClassName="font-medium"
           >
             Les invitations acceptées rejoignent la liste des membres.
           </ColoredText>
 
           <AppButton
             variant="outline"
+            label="Inviter un collègue"
             size="md"
             icon={<Plus size={20} />}
             onClick={onInviteColleague}
-            className="w-full sm:w-auto"
-          >
-            Inviter un collègue
-          </AppButton>
+          />
         </div>
       }
     >
@@ -100,16 +97,12 @@ export function SentInvitationsSection({
                 invitation.status === 'pending' ? (
                   <AppButton
                     variant="link"
+                    label="Annuler"
                     size="md"
                     onClick={() => onCancelInvitation?.(invitation)}
-                    className="text-[#356A9A] dark:text-blue-400"
-                  >
-                    Annuler
-                  </AppButton>
+                  />
                 ) : undefined
               }
-              className="flex-wrap sm:flex-nowrap !py-4"
-              contentClassName="min-w-0"
               divider
             />
           ))

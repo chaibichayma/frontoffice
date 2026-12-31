@@ -32,16 +32,13 @@ export function LatestNewsSection({
         <PageHeader
           title={data.title}
           description={data.description}
-          className="mb-8 sm:mb-10"
           actions={
             <AppButton
               to={data.buttonTo}
+              label={data.buttonLabel}
               variant="outline"
               size="lg"
-              className="!min-h-[52px] whitespace-nowrap"
-            >
-              {data.buttonLabel}
-            </AppButton>
+            />
           }
         />
 
@@ -52,23 +49,17 @@ export function LatestNewsSection({
               key={item.id}
               image={item.image}
               imageAlt={item.imageAlt}
-              day={item.day}
-              month={item.month}
-              showDateBadge={false}
               showButton={false}
-              title={item.title}
               information={[
                 {
                   id: 'date',
                   icon: <CalendarDays size={18} />,
                   message: item.dateLabel,
                 },
-                {
-  id: 'description',
-  icon: null,
-  message: item.description,
-},
               ]}
+              title={item.title}
+              description={item.description}
+              
               buttonTo={item.to}
               className={cn(
                 'h-full min-w-0',

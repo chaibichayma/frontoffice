@@ -1,6 +1,7 @@
 
 import { Link } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
+
 import { toAbsoluteUrl } from '@/lib/helpers';
 import { Container } from '@/components/common/container';
 
@@ -63,40 +64,80 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-[#171F45] text-white">
+    <footer className="relative w-full overflow-hidden bg-[#171F45] text-white">
 
-      <Container width="fixed" className="!px-5 lg:!px-6">
-
+      <Container
+        width="fixed"
+        className="
+          w-full min-w-0
+          !px-4 sm:!px-5
+          lg:!px-6 xl:!px-8
+          2xl:!px-10
+        "
+      >
         {/* MAIN FOOTER */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-16 py-14 lg:py-16">
-
+        <div
+          className="
+            grid grid-cols-1
+            gap-9
+            py-10
+            sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 sm:py-12
+            lg:grid-cols-4 lg:gap-10 lg:py-14
+            xl:gap-14 xl:py-16
+            2xl:gap-16
+          "
+        >
           {/* BRAND COLUMN */}
-          <div className="flex flex-col items-start">
+          <div className="flex min-w-0 flex-col items-start">
 
             {/* LOGO */}
-            <Link to="/" className="inline-flex mb-8">
+            <Link
+              to="/"
+              className="mb-5 inline-flex sm:mb-6 lg:mb-8"
+            >
               <img
                 src={toAbsoluteUrl('/media/app/logobcd.png')}
                 alt="Business Country Desk"
-                className="h-[68px] w-auto object-contain"
+                className="
+                  h-[48px] w-auto max-w-[190px] object-contain
+                  sm:h-[56px]
+                  lg:h-[62px]
+                  xl:h-[68px]
+                "
               />
             </Link>
 
             {/* DESCRIPTION */}
-            <p className="text-[17px] leading-[1.9] text-[#C5CCDF] max-w-[340px]">
+            <p
+              className="
+                max-w-[340px]
+                text-sm leading-7
+                text-[#C5CCDF]
+                sm:text-base sm:leading-8
+                lg:text-[16px]
+                xl:text-[17px] xl:leading-[1.9]
+              "
+            >
               La plateforme de mise en relation économique entre acteurs
               de la Méditerranée et du reste du monde.
             </p>
 
             {/* SOCIAL MEDIA */}
-            <div className="flex items-center gap-3 mt-7">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
 
               <a
                 href="https://facebook.com"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="size-[50px] rounded-full bg-[#242E55] flex items-center justify-center text-[#D7DEEF] font-bold text-2xl hover:bg-[#344477] transition-colors"
+                className="
+                  flex size-10 items-center justify-center
+                  rounded-full bg-[#242E55]
+                  text-xl font-bold text-[#D7DEEF]
+                  transition-colors hover:bg-[#344477]
+                  sm:size-11 sm:text-2xl
+                  lg:size-[46px]
+                "
               >
                 f
               </a>
@@ -106,7 +147,14 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="size-[50px] rounded-full bg-[#242E55] flex items-center justify-center text-[#D7DEEF] font-bold text-lg hover:bg-[#344477] transition-colors"
+                className="
+                  flex size-10 items-center justify-center
+                  rounded-full bg-[#242E55]
+                  text-base font-bold text-[#D7DEEF]
+                  transition-colors hover:bg-[#344477]
+                  sm:size-11 sm:text-lg
+                  lg:size-[46px]
+                "
               >
                 in
               </a>
@@ -116,7 +164,14 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X"
-                className="size-[50px] rounded-full bg-[#242E55] flex items-center justify-center text-[#D7DEEF] text-2xl hover:bg-[#344477] transition-colors"
+                className="
+                  flex size-10 items-center justify-center
+                  rounded-full bg-[#242E55]
+                  text-xl text-[#D7DEEF]
+                  transition-colors hover:bg-[#344477]
+                  sm:size-11 sm:text-2xl
+                  lg:size-[46px]
+                "
               >
                 𝕏
               </a>
@@ -126,7 +181,14 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
-                className="size-[50px] rounded-full bg-[#242E55] flex items-center justify-center text-[#D7DEEF] text-lg hover:bg-[#344477] transition-colors"
+                className="
+                  flex size-10 items-center justify-center
+                  rounded-full bg-[#242E55]
+                  text-base text-[#D7DEEF]
+                  transition-colors hover:bg-[#344477]
+                  sm:size-11 sm:text-lg
+                  lg:size-[46px]
+                "
               >
                 ▶
               </a>
@@ -136,60 +198,93 @@ export function Footer() {
 
           {/* NAVIGATION COLUMNS */}
           {footerColumns.map((column) => (
-            <div key={column.title} className="flex flex-col">
-
-              <h3 className="text-[15px] font-bold tracking-[1.5px] text-white mb-5">
+            <div
+              key={column.title}
+              className="flex min-w-0 flex-col"
+            >
+              <h3
+                className="
+                  mb-4 text-xs font-bold
+                  tracking-[1.5px] text-white
+                  sm:mb-5 sm:text-sm
+                  lg:text-[15px]
+                "
+              >
                 {column.title}
               </h3>
 
-              <ul className="flex flex-col gap-3.5">
-
+              <ul className="flex flex-col gap-3 sm:gap-3.5">
                 {column.links.map((link) => (
-                  <li key={link.path}>
+                  <li key={link.path} className="min-w-0">
                     <Link
                       to={link.path}
-                      className="text-[17px] text-[#C5CCDF] hover:text-white transition-colors"
+                      className="
+                        break-words text-sm
+                        text-[#C5CCDF]
+                        transition-colors hover:text-white
+                        sm:text-[15px]
+                        lg:text-base
+                        xl:text-[17px]
+                      "
                     >
                       {link.label}
                     </Link>
                   </li>
                 ))}
-
               </ul>
             </div>
           ))}
-
         </div>
 
         {/* BOTTOM FOOTER */}
-        <div className="border-t border-white/10 py-6">
+        <div className="border-t border-white/10 py-5 sm:py-6">
 
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-5">
-
+          <div
+            className="
+              flex flex-col items-center
+              justify-between gap-4
+              lg:flex-row lg:gap-5
+            "
+          >
             {/* COPYRIGHT */}
-            <p className="text-[16px] text-[#C5CCDF] text-center lg:text-left">
+            <p
+              className="
+                text-center text-xs
+                text-[#C5CCDF]
+                sm:text-sm
+                lg:text-left lg:text-base
+              "
+            >
               © {currentYear} Business Country Desk
             </p>
 
             {/* LEGAL LINKS */}
-            <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3">
-
+            <div
+              className="
+                flex flex-wrap items-center
+                justify-center gap-x-4 gap-y-3
+                sm:gap-x-5
+                lg:justify-end lg:gap-x-6
+              "
+            >
               {legalLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="text-[15px] text-[#C5CCDF] hover:text-white transition-colors"
+                  className="
+                    text-center text-xs
+                    text-[#C5CCDF]
+                    transition-colors hover:text-white
+                    sm:text-sm
+                    lg:text-[15px]
+                  "
                 >
                   {link.label}
                 </Link>
               ))}
-
             </div>
-
           </div>
-
         </div>
-
       </Container>
 
       {/* BACK TO TOP */}
@@ -197,11 +292,19 @@ export function Footer() {
         type="button"
         onClick={scrollToTop}
         aria-label="Retour en haut"
-        className="absolute right-5 lg:right-8 bottom-[90px] size-[60px] rounded-full bg-[#293B70] hover:bg-[#344477] text-white flex items-center justify-center shadow-lg transition-all duration-200"
+        className="
+          fixed bottom-5 right-4 z-40
+          flex size-10 items-center justify-center
+          rounded-full bg-[#293B70]
+          text-white shadow-lg
+          transition-all duration-200
+          hover:bg-[#344477]
+          sm:bottom-6 sm:right-6 sm:size-12
+          lg:bottom-8 lg:right-8 lg:size-[52px]
+        "
       >
-        <ArrowUp size={24} />
+        <ArrowUp className="size-5 sm:size-6" />
       </button>
-
     </footer>
   );
 }

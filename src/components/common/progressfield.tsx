@@ -29,9 +29,9 @@ const colorClasses = {
 };
 
 const sizeClasses = {
-  sm: 'h-2.5',
-  md: 'h-4',
-  lg: 'h-5',
+  sm: 'h-1.5',
+  md: 'h-2',
+  lg: 'h-2.5',
 };
 
 export function ProgressField({
@@ -49,6 +49,7 @@ export function ProgressField({
   size = 'md',
 }: ProgressFieldProps) {
   const safeMax = max > 0 ? max : 100;
+
   const percentage = Math.min(
     100,
     Math.max(0, (value / safeMax) * 100),
@@ -59,36 +60,39 @@ export function ProgressField({
   return (
     <div
       className={cn(
-        'flex w-full min-w-0 items-center gap-4 sm:gap-6',
+        'flex w-full min-w-0 flex-col gap-2',
         className,
       )}
     >
-      {/* PERCENTAGE */}
-      {showPercentage && (
-        <div
-          className={cn(
-            'flex shrink-0 items-baseline gap-1',
-            'text-[#29346F] dark:text-white',
-            percentageClassName,
-          )}
-        >
-          <span className="text-4xl sm:text-5xl lg:text-6xl font-bold tabular-nums">
-            {displayedValue}
-          </span>
+      {/* MAIN ROW: PERCENTAGE + TITLE + PROGRESS BAR */}
+      <div className="flex w-full min-w-0 flex-row items-center gap-3 sm:gap-4">
+        {/* PERCENTAGE */}
+        {showPercentage && (
+          <div
+            className={cn(
+              'flex shrink-0 items-baseline gap-1',
+              'text-[#29346F] dark:text-white',
+              percentageClassName,
+            )}
+          >
+            <span className="text-xl font-bold leading-none tabular-nums sm:text-xl">
+              {displayedValue}
+            </span>
 
-         <span className="text-xl sm:text-2xl font-bold">
-            %
-          </span>
-        </div>
-      )}
+            <span className="text-sm font-semibold sm:text-base">
+  %
+</span>
+          </div>
+        )}
 
-      {/* PROGRESS INFORMATION */}
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        {/* TITLE */}
         {title && (
           <h3
             className={cn(
-              'text-xl sm:text-2xl lg:text-3xl font-bold',
-              'text-[#293B70] dark:text-white',
+              'shrink-0 whitespace-nowrap',
+              'text-sm font-normal leading-none',
+              'text-[#64748B] dark:text-gray-400',
+              'sm:text-base',
               titleClassName,
             )}
           >
@@ -99,7 +103,7 @@ export function ProgressField({
         {/* PROGRESS BAR */}
         <div
           className={cn(
-            'w-full overflow-hidden rounded-full',
+            'h-2 min-w-0 flex-1 overflow-hidden rounded-full',
             'bg-[#E5E9F1] dark:bg-gray-700',
             sizeClasses[size],
             barClassName,
@@ -108,7 +112,9 @@ export function ProgressField({
           aria-valuenow={displayedValue}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-label={typeof title === 'string' ? title : 'Progression'}
+          aria-label={
+            typeof title === 'string' ? title : 'Progression'
+          }
         >
           <div
             className={cn(
@@ -119,19 +125,21 @@ export function ProgressField({
             style={{ width: `${percentage}%` }}
           />
         </div>
-
-        {description && (
-          <p
-            className={cn(
-              'text-lg sm:text-xl font-semibold leading-relaxed',
-              'text-[#64748B] dark:text-gray-400',
-              descriptionClassName,
-            )}
-          >
-            {description}
-          </p>
-        )}
       </div>
+
+      {/* DESCRIPTION */}
+      {description && (
+        <p
+          className={cn(
+            'text-sm font-medium leading-relaxed',
+            'text-[#64748B] dark:text-gray-400',
+            'sm:text-base',
+            descriptionClassName,
+          )}
+        >
+          {description}
+        </p>
+      )}
     </div>
   );
 }

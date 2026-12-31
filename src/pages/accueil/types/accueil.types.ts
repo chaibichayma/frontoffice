@@ -129,13 +129,12 @@ export interface RecentEvent {
   image: string;
   imageAlt: string;
 
-  day: string;
-  month: string;
 
   status: RecentEventBadge;
   format: RecentEventBadge;
 
   title: string;
+  description?: string;
   information: RecentEventInformation[];
 
   buttonLabel: string;
@@ -155,8 +154,6 @@ export interface LatestNewsItem {
   id: string;
   image: string;
   imageAlt: string;
-  day: string;
-  month: string;
   title: string;
   description: string;
   dateLabel: string;

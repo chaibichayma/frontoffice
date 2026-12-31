@@ -82,14 +82,6 @@ export function EventOrganizersSection({
               <OrganizationLogo logo={organizer.logo} />
             }
             onAction={() => onOrganizerClick?.(organizer)}
-            className={cn(
-              '!min-h-[104px] !flex-row !items-center !justify-start',
-              '!rounded-2xl !p-4 sm:!p-5',
-              'hover:border-[#C8CED9] dark:hover:border-gray-600',
-              onOrganizerClick && 'cursor-pointer',
-            )}
-            titleClassName="!text-base sm:!text-lg"
-            subtitleClassName="!mt-0 !text-sm sm:!text-base !font-semibold !tracking-wide"
           />
         ))}
       </div>
@@ -119,13 +111,6 @@ export function EventOrganizersSection({
                 />
               }
               onAction={() => onPartnerClick?.(partner)}
-              className={cn(
-                '!min-h-[104px] !items-center !justify-center',
-                '!rounded-xl !p-4',
-                'hover:border-[#C8CED9] dark:hover:border-gray-600',
-                onPartnerClick && 'cursor-pointer',
-              )}
-              titleClassName="hidden"
             />
           ))}
         </div>

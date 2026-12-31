@@ -53,9 +53,9 @@ export function ToggleField({
   return (
     <div
       className={cn(
-        'flex w-full min-w-0 items-start justify-between gap-4',
-        'rounded-2xl border p-4 sm:p-5',
-        'border-[#E1E6F0] bg-[#F8FAFC]',
+        'flex w-full min-w-0 items-start justify-between gap-3',
+        'rounded-xl border border-[#E1E6F0]',
+        'bg-[#F8FAFC] p-3 sm:p-4',
         'dark:border-gray-700 dark:bg-[#1F2937]',
         'transition-colors duration-200',
         disabled && 'opacity-60',
@@ -68,7 +68,7 @@ export function ToggleField({
           htmlFor={id}
           className={cn(
             'block cursor-pointer',
-            'text-xl sm:text-2xl font-bold',
+            'text-base font-bold leading-snug sm:text-lg',
             'text-[#293B70] dark:text-white',
             disabled && 'cursor-not-allowed',
           )}
@@ -77,7 +77,7 @@ export function ToggleField({
         </label>
 
         {description && (
-          <p className="mt-2 text-lg sm:text-xl font-semibold leading-relaxed text-[#52617D] dark:text-gray-400">
+          <p className="mt-1 text-sm font-normal leading-relaxed text-[#52617D] dark:text-gray-300 sm:text-base">
             {description}
           </p>
         )}
@@ -94,8 +94,8 @@ export function ToggleField({
         name={name}
         onClick={handleChange}
         className={cn(
-          'relative mt-0.5 inline-flex h-[34px] w-[60px] shrink-0',
-          'items-center rounded-full p-[4px]',
+          'relative mt-0.5 inline-flex h-[30px] w-[52px] shrink-0',
+          'items-center rounded-full p-[3px]',
           'transition-colors duration-200',
           'focus-visible:outline-none focus-visible:ring-2',
           'focus-visible:ring-[#258675] focus-visible:ring-offset-2',
@@ -109,10 +109,10 @@ export function ToggleField({
       >
         <span
           className={cn(
-            'block size-[26px] rounded-full',
+            'block size-[24px] rounded-full',
             'bg-white shadow-sm',
             'transition-transform duration-200',
-            isChecked ? 'translate-x-[26px]' : 'translate-x-0',
+            isChecked ? 'translate-x-[22px]' : 'translate-x-0',
           )}
         />
       </button>

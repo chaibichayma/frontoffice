@@ -82,8 +82,6 @@ function EventHistoryCard({ event }: { event: EventHistory }) {
           </div>
         }
         onClick={() => navigate(`/events/${event.id}`)}
-        className="!min-h-[130px] !items-start !px-5 !py-6 sm:!px-7 sm:!py-7"
-        contentClassName="!space-y-1"
       />
     </WhiteCard>
   );

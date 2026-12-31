@@ -15,11 +15,11 @@ import { AppButton } from '@/components/common/appbutton';
 function RequestAvatar({ request }: { request: AffiliationRequest }) {
   return (
     <div
-      className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-full"
+      className="flex size-10 shrink-0 items-center justify-center rounded-full sm:size-12"
       style={{ backgroundColor: request.avatarBackground }}
     >
       <UserRound
-        size={27}
+        size={23}
         strokeWidth={1.8}
         style={{ color: request.avatarColor }}
       />
@@ -37,18 +37,18 @@ export function AffiliationRequests({
       title="Demandes d’affiliation"
       icon={
         <Inbox
-          size={25}
+          size={23}
           className="shrink-0 text-[#293B70] dark:text-white"
         />
       }
       description={`${requests.length} personnes souhaitent rejoindre la structure. Elles seront notifiées de votre réponse.`}
       padding="lg"
-      headerClassName="!pb-4"
+      headerClassName="!pb-3"
       contentClassName="!pt-0"
     >
       <div className="flex min-w-0 flex-col">
         {requests.length === 0 ? (
-          <p className="py-5 text-base sm:text-lg font-semibold text-[#64748B] dark:text-gray-400">
+          <p className="py-3 text-sm font-medium text-[#64748B] dark:text-gray-400">
             Aucune demande d’affiliation pour le moment.
           </p>
         ) : (
@@ -67,37 +67,40 @@ export function AffiliationRequests({
               }
               badge={
                 request.message ? (
-                  <p className="text-base sm:text-lg italic font-medium leading-relaxed text-[#64748B] dark:text-gray-400">
+                  <p className="text-sm italic font-normal leading-relaxed text-[#64748B] dark:text-gray-400">
                     « {request.message} »
                   </p>
                 ) : undefined
               }
-              className="flex-col items-stretch gap-3 py-4 sm:flex-row sm:items-center sm:gap-4"
-              contentClassName="flex-1"
+              className="
+                flex-col items-stretch gap-2
+                border-b border-[#E1E6F0] py-3
+                last:border-b-0
+                dark:border-gray-700
+                sm:flex-row sm:items-center sm:gap-3
+              "
+              contentClassName="min-w-0 flex-1"
               action={
-                <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row">
+                <div className="flex w-full shrink-0 flex-row gap-2 sm:w-auto">
                   <AppButton
                     variant="outline"
+                    label="Refuser"
                     size="md"
-                    icon={<X size={20} />}
+                    icon={<X size={17} />}
                     onClick={() => onRefuse?.(request)}
-                    className="w-full sm:w-auto"
-                  >
-                    Refuser
-                  </AppButton>
+                    fullWidth
+                  />
 
                   <AppButton
                     variant="primary"
+                    label="Accepter"
                     size="md"
-                    icon={<Check size={20} />}
+                    icon={<Check size={17} />}
                     onClick={() => onAccept?.(request)}
-                    className="w-full sm:w-auto"
-                  >
-                    Accepter
-                  </AppButton>
+                    fullWidth
+                  />
                 </div>
               }
-              divider
             />
           ))
         )}

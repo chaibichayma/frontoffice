@@ -38,17 +38,6 @@ export function MarketplacePage() {
           <PageHeader
             title={data.title}
             description={data.description}
-            className="mb-3"
-            titleClassName={cn(
-              'text-4xl font-extrabold',
-              'text-[#171F45] dark:text-white',
-              'sm:text-5xl lg:text-5xl',
-            )}
-            descriptionClassName={cn(
-              'mt-3 text-lg font-medium',
-              'text-[#52617D] dark:text-gray-300',
-              'sm:text-xl',
-            )}
           />
 
           {/* RESULTS COUNT + SORT */}
@@ -72,9 +61,6 @@ export function MarketplacePage() {
                 options={data.sortOptions}
                 icon={<List size={20} strokeWidth={2} />}
                 placeholder="Trier par"
-                containerClassName="gap-0"
-                className="min-h-[52px] sm:min-h-[60px]"
-                selectClassName="text-base font-medium sm:text-lg"
               />
             </div>
           </div>

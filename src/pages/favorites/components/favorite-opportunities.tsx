@@ -1,3 +1,4 @@
+
 import {
   Heart,
   BriefcaseBusiness,
@@ -6,11 +7,9 @@ import {
   XCircle,
 } from 'lucide-react';
 
-
-
 import type { FavoriteOpportunitiesProps } from '../types/favorite-opportunity.types';
 import { WhiteCard } from '../../../components/common/whitecard';
-import { HistoryItem, HistorySection } from '../../../components/common/historysection';
+import { HistoryItem } from '../../../components/common/historysection';
 import { StatusBadge } from '../../../components/common/statusbadge';
 import { AppButton } from '../../../components/common/appbutton';
 
@@ -19,13 +18,15 @@ export function FavoriteOpportunities({
   onRemove,
 }: FavoriteOpportunitiesProps) {
   return (
-    <WhiteCard showHeader={false} padding="lg">
-      <HistorySection
-        title="Favoris"
-        divider
-        gap="none"
-      >
-        {opportunities.map((opportunity) => {
+    <WhiteCard
+      title="Favoris"
+      icon={<Heart size={21} strokeWidth={1.8} />}
+      padding="sm"
+      headerClassName="!pb-2"
+      contentClassName="!pt-0 divide-y divide-[#E1E6F0] dark:divide-gray-700"
+    >
+      {opportunities.length > 0 ? (
+        opportunities.map((opportunity) => {
           const StatusIcon =
             opportunity.statusType === 'closing'
               ? Hourglass
@@ -43,17 +44,16 @@ export function FavoriteOpportunities({
                 </>
               }
               avatar={
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF1FA] text-[#293B70] dark:bg-blue-900/40 dark:text-blue-300">
-                  <BriefcaseBusiness size={23} strokeWidth={1.8} />
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#EAF1FA] text-[#293B70] dark:bg-blue-900/40 dark:text-blue-300">
+                  <BriefcaseBusiness size={20} strokeWidth={1.8} />
                 </div>
               }
               action={
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 items-center gap-1.5">
                   <StatusBadge
                     variant={opportunity.statusVariant}
-                    size="md"
-                    icon={<StatusIcon size={16} />}
-                    className="whitespace-nowrap"
+                    size="sm"
+                    icon={<StatusIcon size={13} />}
                   >
                     {opportunity.status}
                   </StatusBadge>
@@ -61,21 +61,18 @@ export function FavoriteOpportunities({
                   <AppButton
                     variant="outline"
                     size="md"
-                    icon={<Heart size={21} />}
+                    icon={<Heart size={17} />}
                     onClick={() => onRemove?.(opportunity)}
-                    className="!px-3"
                     aria-label={`Retirer ${opportunity.title} des favoris`}
                   />
                 </div>
               }
-              className="flex-wrap sm:flex-nowrap"
+              className="flex-wrap gap-2 py-2.5 sm:flex-nowrap"
             />
           );
-        })}
-      </HistorySection>
-
-      {opportunities.length === 0 && (
-        <p className="py-6 text-center text-lg font-semibold text-[#64748B]">
+        })
+      ) : (
+        <p className="py-3 text-center text-sm font-medium text-[#64748B] dark:text-gray-400">
           Aucune opportunité dans vos favoris.
         </p>
       )}

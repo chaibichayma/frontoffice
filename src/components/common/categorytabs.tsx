@@ -68,9 +68,9 @@ export function CategoryTabs({
             aria-selected={isActive}
             onClick={() => handleChange(item.value)}
             className={cn(
-              'flex min-h-[46px] shrink-0 items-center justify-center',
-              'gap-2 rounded-lg px-3 sm:px-4 lg:px-5',
-              'text-base sm:text-lg font-bold',
+              'flex min-h-[42px] shrink-0 items-center justify-center',
+              'gap-1.5 rounded-lg px-1.5',
+              'text-base sm:text-lg font-semibold',
               'transition-all duration-200',
               'focus-visible:outline-none focus-visible:ring-2',
               'focus-visible:ring-[#29346F] focus-visible:ring-offset-2',
@@ -91,8 +91,8 @@ export function CategoryTabs({
             )}
           >
             <Icon
-              size={18}
-              strokeWidth={1.9}
+              size={17}
+              strokeWidth={1.8}
               className="shrink-0"
             />
 

@@ -20,15 +20,15 @@ export function NumberTitle({
   return (
     <div
       className={cn(
-        'inline-flex flex-wrap items-baseline gap-x-2 gap-y-1',
-        'min-w-0',
+        'inline-flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1',
         className,
       )}
     >
+      {/* NUMBER */}
       <span
         className={cn(
-          'text-3xl sm:text-4xl lg:text-5xl font-bold',
-          'text-[#171F45] dark:text-white',
+          'text-xl sm:text-xl font-bold leading-none',
+          'text-[#293B70] dark:text-white',
           'tabular-nums',
           numberClassName,
         )}
@@ -36,11 +36,11 @@ export function NumberTitle({
         {number}
       </span>
 
+      {/* TITLE */}
       <span
         className={cn(
-          'text-lg sm:text-xl lg:text-2xl',
-          'font-semibold',
-          'text-[#52617D] dark:text-gray-400',
+          'text-base sm:text-lg font-normal leading-relaxed',
+          'text-[#52617D] dark:text-gray-300',
           titleClassName,
         )}
       >
